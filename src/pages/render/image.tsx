@@ -18,15 +18,27 @@ import { ImageWrapper, RenderedImage } from '@/shared/styles/pages/render-image.
 export default function RenderImage() {
     const router = useRouter();
     const { t } = useI18n();
-    const { data } = router.query;
+    const { data, source } = router.query;
 
     const [imageDataUrl, setImageDataUrl] = useState('');
     const [imageExtension, setImageExtension] = useState('png');
+    const [imageSourceUrl, setImageSourceUrl] = useState('');
     const [error, setError] = useState(false);
     const [isReady, setIsReady] = useState(false);
 
     useEffect(() => {
         if (typeof window === 'undefined') return;
+
+        const sourceUrl = typeof source === 'string' ? source : '';
+        if (sourceUrl) {
+            const extension = sourceUrl.split('?')[0].split('.').pop() || 'png';
+            setImageSourceUrl(sourceUrl);
+            setImageExtension(extension);
+            setImageDataUrl('');
+            setError(false);
+            setIsReady(true);
+            return;
+        }
 
         const hash = window.location.hash || '';
         const hashData = hash.startsWith('#data=') ? hash.slice('#data='.length) : '';
@@ -51,6 +63,14 @@ export default function RenderImage() {
     }, [data]);
 
     const handleDownload = () => {
+        if (imageSourceUrl) {
+            const link = document.createElement('a');
+            link.href = imageSourceUrl;
+            link.download = getImageFileName(imageExtension);
+            link.click();
+            return;
+        }
+
         if (!imageDataUrl) return;
         const link = document.createElement('a');
         link.href = imageDataUrl;
@@ -113,8 +133,8 @@ export default function RenderImage() {
 
                 <Card>
                     <ImageWrapper>
-                        {imageDataUrl ? (
-                            <RenderedImage src={imageDataUrl} alt={t('renderImage.title')} />
+                        {imageSourceUrl || imageDataUrl ? (
+                            <RenderedImage src={imageSourceUrl || imageDataUrl} alt={t('renderImage.title')} />
                         ) : (
                             <p>{t('render.error')}</p>
                         )}
