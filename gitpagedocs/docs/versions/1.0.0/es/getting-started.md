@@ -1,44 +1,40 @@
 # Primeros pasos
 
-Usa esta guia para ejecutar `git-page-link-create` en local y validar el flujo completo de enlaces.
+Esta guia lleva el proyecto desde cero hasta docs corriendo.
 
 ## Requisitos
 
 - Node.js 20+
-- npm 10+ (pnpm tambien funciona)
+- npm 10+ (o pnpm)
 
-## Instalar y ejecutar
+## Setup local
 
 1. Instala dependencias:
    - `npm install`
-2. Inicia servidor de desarrollo:
+2. Genera/actualiza artefactos de docs:
+   - `npm run gitpagedocs`
+3. Inicia desarrollo:
    - `npm run dev`
-3. Abre:
-   - `http://localhost:3000`
-
-## Validacion de produccion
-
-1. Build:
+4. Build + ejecucion local de produccion:
    - `npm run build`
-2. Servidor de produccion:
    - `npm start`
-3. Export estatico opcional:
-   - `npm run export`
 
-## Checklist inicial
+## Comportamiento de la CLI
 
-- Generar enlace HTML o Markdown en `/create`
-- Abrir enlaces generados en `/r/` y `/ra/`
-- Generar y abrir enlace hash de imagen o PDF
-- Generar short URL en `/shorturl-create`
-- Validar recuperacion con `/s/<code>`
-- Crear y compartir un chat en `/chat-link/`
+`npx gitpagedocs` (o `npm run gitpagedocs`) genera artefactos en la carpeta oficial `gitpagedocs/`.
 
-## Scripts disponibles
+- Genera solo markdown/json
+- No genera `index.html`
+- No genera `index.js`
+- No ejecuta comandos de instalacion
 
-- `npm run dev` - desarrollo local
-- `npm run build` - build de produccion
-- `npm run export` - export estatico para hosts como GitHub Pages
-- `npm run deploy` - build mas export
-- `npm run lint` - lint
-- `npm run type-check` - validacion TypeScript
+## Modo de busqueda por repositorio
+
+En local, se controla por variable:
+
+- `GITPAGEDOCS_REPOSITORY_SEARCH=true`
+- `GITPAGEDOCS_REPOSITORY_SEARCH=false`
+
+En build de GitHub Pages (`GITHUB_ACTIONS=true`), la busqueda de repositorio siempre esta activa.
+
+> Version (ES): 1.0.0
