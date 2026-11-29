@@ -1,6 +1,6 @@
 # git-page-link-create: Contexto e fluxos do projeto
 
-GitPageDocs **0.0.30** · 1.0.0 · 2026-11-24
+GitPageDocs **0.0.32** · 1.0.0 · 2026-11-28
 
 ## Contexto
 
@@ -35,7 +35,7 @@ Base64URL/gzip não criptografam dados. Não coloque credenciais ou informação
 
 ## Execução, testes e operação
 
-Instale com pnpm usando pnpm-lock.yaml; use dev para desenvolvimento e build para exportação. Rode test, lint e type-check separadamente: next.config.js permite erros de lint/tipos durante o build. Os scripts export/deploy ainda usam next export, removido no Next.js 14; use build, que já respeita output: export. Verifique Unicode, payload inválido, links profundos, arquivos grandes e renderização sem rede. A atualização desta documentação não altera o workflow deploy.yml, não publica o app e não publica o GitPageDocs.
+Instale com pnpm usando pnpm-lock.yaml; use dev para desenvolvimento e build para exportação. Rode test, lint e type-check separadamente: next.config.js permite erros de lint/tipos durante o build. Os scripts export/deploy ainda usam next export, removido no Next.js 14; use build, que já respeita output: export. Verifique Unicode, payload inválido, links profundos, arquivos grandes e renderização sem rede. Esta atualização não altera o código do aplicativo nem publica uma nova versão do GitPageDocs. Um push para main aciona deploy.yml e republica o site do aplicativo.
 
 ## Referência completa
 
@@ -63,9 +63,9 @@ Dependências, comandos, endpoints, variáveis, contratos e testes estão na [re
 
 - [Next.js static export](https://nextjs.org/docs/app/guides/static-exports)
 
-## Navegação da documentação com GitPageDocs 0.0.30
+## Navegação da documentação com GitPageDocs 0.0.32
 
-Este guia descreve o runtime GitPageDocs **0.0.30**. A versão documental deste projeto continua **1.0.0**. Atualizar o texto e a configuração não atualiza, por si só, o runtime publicado pelo workflow.
+Este guia descreve o runtime GitPageDocs **0.0.32**. A versão documental deste projeto continua **1.0.0**. O visualizador oficial do GitPageDocs fornece o runtime; este repositório armazena o conteúdo e a configuração da documentação.
 
 ### Índice por tags
 
@@ -87,7 +87,7 @@ Com a rolagem do índice desbloqueada, o item ativo é centralizado, inclusive a
 
 Ao validar em celular, confira o menu recolhido, alvos de toque, foco por teclado, tabelas e blocos de código com rolagem horizontal. Em dispositivos dobráveis, repita a navegação com a tela dobrada e aberta, nas duas orientações, e confirme que o item ativo permanece acessível após a mudança de largura. Use o controle de pausa quando houver efeitos animados e respeite a preferência de movimento reduzido.
 
-O GitPageDocs 0.0.30 usa `performance.mode: "auto"` nos efeitos dos temas: reduz moderadamente a densidade no desktop e usa um orçamento menor abaixo de 768px, mantendo as camadas do tema. Partículas ocultas ficam pausadas e retomam a mesma fase ao mudar a largura. Para manter a densidade completa, mescle `site.backgroundEffects.overrides.performance: { "mode": "full" }` em `gitpagedocs/config.json`; a mesma opção pode ser definida em `site.backgroundEffects.themes[themeId].performance`. Um override explícito de `layers` mantém a contagem completa quando não há mode definido nos overrides. Use `"auto"` explicitamente para aplicar o orçamento também às camadas personalizadas.
+O GitPageDocs 0.0.32 usa `performance.mode: "auto"` nos efeitos dos temas: reduz moderadamente a densidade no desktop e usa um orçamento menor abaixo de 768px, mantendo as camadas do tema. Partículas ocultas ficam pausadas e retomam a mesma fase ao mudar a largura. Para manter a densidade completa, mescle `site.backgroundEffects.overrides.performance: { "mode": "full" }` em `gitpagedocs/config.json`; a mesma opção pode ser definida em `site.backgroundEffects.themes[themeId].performance`. Um override explícito de `layers` mantém a contagem completa quando não há mode definido nos overrides. Use `"auto"` explicitamente para aplicar o orçamento também às camadas personalizadas.
 
 ## Família de tema fixa e modo claro/escuro
 
@@ -109,7 +109,7 @@ Na 0.0.29, Anterior, Próximo e Voltar ao topo ficam dentro do cartão Markdown,
 
 O ícone padrão do modo foco é `LuScanEye`, diferente do ícone de tela cheia. Configurações explícitas de ícone ou texto continuam disponíveis em `site.icons.FocusMode`. Foco por teclado, preferência de movimento reduzido, traduções e regras de acesso ao conteúdo são preservados. Ao alterar a configuração, confira os três alinhamentos, o último parágrafo e os limites da navegação no desktop e no celular.
 
-## Arquivos de código fonte e navegação da árvore no GitPageDocs 0.0.30
+## Arquivos de código fonte e navegação da árvore no GitPageDocs 0.0.32
 
 Desde a 0.0.30, Código fonte reconhece arquivos UTF-16LE e UTF-16BE pela marca de ordem de bytes (BOM). O visualizador remove a marca inicial e preserva acentos, texto de alfabetos não latinos e emoji. Arquivos sem BOM de UTF-16 continuam sendo decodificados como UTF-8, incluindo arquivos UTF-8 com BOM. Isso corrige a exibição de arquivos como um `.gitignore` em UTF-16 sem alterar o arquivo do repositório.
 
