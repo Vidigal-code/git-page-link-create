@@ -2,6 +2,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { useI18n, type Locale } from '@/shared/lib/i18n';
 import { readCaptionFile } from '../lib/captions';
 import { useObjectUrl } from '../model/useObjectUrl';
+import { Select } from '@/shared/ui/Select';
 
 interface MediaPreviewProps {
     source: string;
@@ -104,10 +105,8 @@ export function MediaPreview({ source, type }: Readonly<MediaPreviewProps>): Rea
             <p>{captionFile && captionUrl === loadedCaptionUrl ? captionFile.name : t('create.captionsMissing')}</p>
             <label htmlFor={uploadId}>{t('create.captionsUpload')}</label>
             <input id={uploadId} type="file" accept=".vtt,text/vtt" onChange={handleUpload} />
-            <label htmlFor={`${uploadId}-language`}>{t('create.captionsLanguage')}</label>
-            <select id={`${uploadId}-language`} value={language} onChange={(event) => setLanguage(event.target.value as Locale)}>
-                {CAPTION_LANGUAGES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
-            </select>
+            <Select id={`${uploadId}-language`} label={t('create.captionsLanguage')} value={language}
+                options={CAPTION_LANGUAGES} onChange={(event) => setLanguage(event.target.value as Locale)} />
             {captionFile && <button type="button" onClick={removeCaptions}>{t('create.captionsRemove')}</button>}
             <p>{t('create.captionsLocalOnly')}</p>
             {error && <p role="alert">{error}</p>}

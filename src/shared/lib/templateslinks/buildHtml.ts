@@ -1,14 +1,15 @@
 import { LinksTemplate, SocialLinkInput, TemplateLinksFormData, TemplateMode } from './types';
 import { getSocialPlatformLabel, isValidHttpUrl, normalizeSocialLink } from './socialPlatforms';
 import { buildRichTextFontsCss, formatRichTextHtml } from '@/shared/lib/richTextFormatting';
+import { RICH_TEXT_FONT_STYLESHEET } from '@/shared/lib/richTextFontAssets';
 
 function escapeHtml(value: string): string {
     return value
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
 }
 
 function resolveMode(mode: TemplateMode): 'light' | 'dark' | 'auto' {
@@ -89,6 +90,7 @@ export function buildTemplateLinksHtml(
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>${name}</title>
+${RICH_TEXT_FONT_STYLESHEET}
 <style>
 :root{
   --bg:${light.background};--surface:${light.surface};--text:${light.text};--muted:${light.mutedText};

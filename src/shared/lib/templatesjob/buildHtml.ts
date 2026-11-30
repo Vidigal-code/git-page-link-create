@@ -1,5 +1,6 @@
 import { JobSalaryCurrency, JobTemplate, JobTemplateFormData, JobWorkModel } from './types';
 import { buildRichTextFontsCss, formatRichTextHtml } from '@/shared/lib/richTextFormatting';
+import { RICH_TEXT_FONT_STYLESHEET } from '@/shared/lib/richTextFontAssets';
 
 function escapeHtml(value: string): string {
     return value
@@ -208,6 +209,7 @@ export function buildJobTemplateHtml(
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>${title}</title>
+${RICH_TEXT_FONT_STYLESHEET}
 <style>
 :root{
   --bg:${light.background};--surface:${light.surface};--text:${light.text};--muted:${light.mutedText};

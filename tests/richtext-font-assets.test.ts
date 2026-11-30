@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import linksTemplateJson from '../public/layouts/templateslinks/template-01.json';
+import jobTemplateJson from '../public/layouts/templatesjob/template-01.json';
+import { buildTemplateLinksHtml } from '../src/shared/lib/templateslinks/buildHtml';
+import { buildJobTemplateHtml } from '../src/shared/lib/templatesjob/buildHtml';
+import type { LinksTemplate } from '../src/shared/lib/templateslinks/types';
+import type { JobTemplate } from '../src/shared/lib/templatesjob/types';
+
+function assertWebFonts(html: string): void {
+    const head = html.slice(html.indexOf('<head>'), html.indexOf('</head>'));
+    const stylesheet = /<link rel="stylesheet" href="([^"]+)"\s*\/>/.exec(head)?.[1];
+    assert.ok(stylesheet, 'Generated documents need their own font stylesheet');
+    const url = new URL(stylesheet.replaceAll('&amp;', '&'));
+    assert.equal(url.origin, 'https://fonts.googleapis.com');
+    assert.equal(url.pathname, '/css2');
+    assert.equal(url.searchParams.get('display'), 'swap');
+    assert.deepEqual(url.searchParams.getAll('family').sort(), [
+        'Inter:ital,wght@0,400;0,700;1,400;1,700',
+        'Montserrat:ital,wght@0,400;0,700;1,400;1,700',
+        'Poppins:ital,wght@0,400;0,700;1,400;1,700',
+        'Roboto:ital,wght@0,400;0,700;1,400;1,700',
+    ]);
+}
+
+test('link documents load every web font with bold and italic variants', () => {
+    const html = buildTemplateLinksHtml(linksTemplateJson as LinksTemplate, {
+        profileName: 'Name', profileBio: 'Bio', bioFonts: ['9'], avatarUrl: '',
+        websiteUrl: '', websiteLabel: '', mode: 'auto', links: [],
+    });
+    assertWebFonts(html);
+});
+
+test('job documents load every web font with bold and italic variants', () => {
+    const html = buildJobTemplateHtml(jobTemplateJson as JobTemplate, {
+        mode: 'auto', companyName: '', companyWebsiteUrl: '', recruiterWhatsapp: '', recruiterEmail: '',
+        jobTitle: '', jobDescription: 'Description', descriptionFonts: ['12'], workModel: 'remote',
+        customWorkModel: '', contractModel: '', workSchedule: '', salary: '', salaryCurrency: 'USD',
+        salaryCustomCurrency: '', applyUrl: '', applyLabel: '', coverImageUrl: '', tags: [],
+    });
+    assertWebFonts(html);
+});

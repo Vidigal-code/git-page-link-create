@@ -11,11 +11,9 @@ test('single selected font applies to whole content', () => {
     assert.equal(html, '<span class="rt-font-3">hello <strong>world</strong></span>');
 });
 
-test('single selected font does not apply per-chunk font markers', () => {
+test('font markers override the selected default font', () => {
     const html = formatRichTextHtml('A /*3*chunk*/ B', ['4']);
-    assert.ok(html.startsWith('<span class="rt-font-4">'));
-    assert.ok(html.includes('/*3*chunk*/'));
-    assert.ok(!html.includes('class="rt-font-3"'));
+    assert.equal(html, '<span class="rt-font-4">A <span class="rt-font-3">chunk</span> B</span>');
 });
 
 test('multiple selected fonts allow per-chunk font markers', () => {
@@ -27,6 +25,40 @@ test('multiple selected fonts allow per-chunk font markers', () => {
 test('inline bold and italic still work', () => {
     const html = formatRichTextHtml('**bold** and /*italic*/', []);
     assert.equal(html, '<strong>bold</strong> and <em>italic</em>');
+});
+
+test('bold, italic and font markers compose without breaking their nesting', () => {
+    const html = formatRichTextHtml('**Bold /*12*Inter /*italic*/ text*/ end**');
+    assert.equal(html, '<strong>Bold <span class="rt-font-12">Inter <em>italic</em> text</span> end</strong>');
+});
+
+test('font selections accept only catalog IDs and deduplicate the default', () => {
+    assert.equal(formatRichTextHtml('safe', ['3', '3', '13', '" onclick="alert(1)']), '<span class="rt-font-3">safe</span>');
+    assert.equal(formatRichTextHtml('safe', ['" onclick="alert(1)']), 'safe');
+});
+
+test('unknown and incomplete font markers remain visible as text', () => {
+    assert.equal(formatRichTextHtml('/*13*unknown*/ /*0*zero*/ /*01*zero prefix*/'), '/*13*unknown*/ /*0*zero*/ /*01*zero prefix*/');
+    assert.equal(formatRichTextHtml('**open /*12*unfinished'), '**open /*12*unfinished');
+});
+
+for (let fontId = 1; fontId <= 12; fontId += 1) {
+    test(`font ${fontId} works as a default and as a marker with any selection`, () => {
+        const id = String(fontId);
+        assert.equal(formatRichTextHtml('Text', [id]), `<span class="rt-font-${id}">Text</span>`);
+        for (const selection of [[], ['1'], ['2', '12']]) {
+            const content = `<span class="rt-font-${id}"><strong>Bold</strong> <em>italic</em></span>`;
+            const expected = selection.length === 1 ? `<span class="rt-font-1">${content}</span>` : content;
+            assert.equal(formatRichTextHtml(`/*${id}***Bold** /*italic*/*/`, selection), expected);
+        }
+    });
+}
+
+test('formatting escapes HTML and preserves line breaks and unpaired delimiters', () => {
+    assert.equal(formatRichTextHtml('/*12*<script>"&\'</script>*/\r\n**bold**\n/*italic*/\r*/'),
+        '<span class="rt-font-12">&lt;script&gt;&quot;&amp;&#39;&lt;/script&gt;</span><br /><strong>bold</strong><br /><em>italic</em><br />*/');
+    assert.equal(formatRichTextHtml(''), '');
+    assert.equal(formatRichTextHtml('/*a **b*/ c**'), '/*a <strong>b*/ c</strong>');
 });
 
 const palette = {
