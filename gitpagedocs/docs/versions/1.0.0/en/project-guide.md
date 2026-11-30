@@ -39,7 +39,7 @@ Markdown and converted DOCX are filtered with a shared sanitize-html policy befo
 
 ## Setup, testing and operations
 
-Use Node.js 22.20 or Node.js 24 for development; CI uses Node.js 24. The dependency graph requires at least Node.js 20.19.
+Use Node.js 22.20 or Node.js 24 for development; CI uses Node.js 24. The dependency graph requires at least Node.js 22.12.0.
 
 Install with `pnpm install --frozen-lockfile`; use `pnpm run dev` for development and `pnpm run build` for static export. The `export` and `deploy` scripts delegate to the build; they do not upload files. `next export` was removed in Next.js 14, and `next start` does not serve an `output: "export"` application: serve `out/` with a static host at the configured base path. Run `pnpm test`, `pnpm run lint` and `pnpm run type-check`. CI runs these checks before building and publishing; type errors also fail the build. ESLint remains a separate explicit check. A push to `main` triggers `deploy.yml` and republishes the application. Check Unicode, malformed payloads, deep links and untrusted documents before publishing.
 

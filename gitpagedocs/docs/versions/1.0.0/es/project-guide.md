@@ -39,7 +39,7 @@ Markdown y DOCX convertido pasan por una política compartida de sanitize-html a
 
 ## Ejecución, pruebas y operación
 
-Use Node.js 22.20 o Node.js 24 para desarrollo; CI usa Node.js 24. Las dependencias requieren al menos Node.js 20.19.
+Use Node.js 22.20 o Node.js 24 para desarrollo; CI usa Node.js 24. Las dependencias requieren al menos Node.js 22.12.0.
 
 Instale con `pnpm install --frozen-lockfile`; use `pnpm run dev` para desarrollo y `pnpm run build` para exportación estática. Los scripts `export` y `deploy` delegan al build; no suben archivos al alojamiento. `next export` se eliminó en Next.js 14 y `next start` no sirve una aplicación con `output: "export"`: sirva `out/` en un alojamiento estático bajo la ruta base configurada. Ejecute `pnpm test`, `pnpm run lint` y `pnpm run type-check`. CI ejecuta estas comprobaciones antes de generar y publicar el sitio; los errores de tipos también interrumpen el build. ESLint sigue siendo una comprobación explícita separada. Un push a `main` activa `deploy.yml` y vuelve a publicar la aplicación. Compruebe Unicode, payloads inválidos, rutas profundas y documentos no confiables antes de publicar.
 

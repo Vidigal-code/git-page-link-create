@@ -6,7 +6,7 @@ Source reference maintained with the working tree and linked to `main`. GitPageD
 
 ## Dependencies and tooling
 
-Use Node.js 22.20 or Node.js 24 for development; CI uses Node.js 24. The dependency graph requires at least Node.js 20.19.
+Use Node.js 22.20 or Node.js 24 for development; CI uses Node.js 24. The dependency graph requires at least Node.js 22.12.0.
 
 | Package | Declared version | Source |
 | --- | --- | --- |

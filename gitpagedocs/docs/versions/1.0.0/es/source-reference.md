@@ -6,7 +6,7 @@ Referencia mantenida con el árbol de trabajo y enlazada a `main`. GitPageDocs: 
 
 ## Dependencias y herramientas
 
-Use Node.js 22.20 o Node.js 24 para desarrollo; CI usa Node.js 24. Las dependencias requieren al menos Node.js 20.19.
+Use Node.js 22.20 o Node.js 24 para desarrollo; CI usa Node.js 24. Las dependencias requieren al menos Node.js 22.12.0.
 
 | Paquete | Versión declarada | Origen |
 | --- | --- | --- |
