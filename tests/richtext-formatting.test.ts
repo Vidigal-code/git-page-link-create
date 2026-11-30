@@ -16,6 +16,12 @@ test('font markers override the selected default font', () => {
     assert.equal(html, '<span class="rt-font-4">A <span class="rt-font-3">chunk</span> B</span>');
 });
 
+test('font and bold markers work together in the compact syntax', () => {
+    assert.equal(formatRichTextHtml('/*1**OI**/'), '<span class="rt-font-1"><strong>OI</strong></span>');
+    assert.equal(formatRichTextHtml('/*12**fontes**/'), '<span class="rt-font-12"><strong>fontes</strong></span>');
+    assert.equal(formatRichTextHtml('**bold**/'), '<strong>bold</strong>/');
+});
+
 test('multiple selected fonts allow per-chunk font markers', () => {
     const html = formatRichTextHtml('A /*3*chunk*/ and /*12*next*/', ['3', '12']);
     assert.ok(html.includes('<span class="rt-font-3">chunk</span>'));
@@ -40,6 +46,7 @@ test('font selections accept only catalog IDs and deduplicate the default', () =
 test('unknown and incomplete font markers remain visible as text', () => {
     assert.equal(formatRichTextHtml('/*13*unknown*/ /*0*zero*/ /*01*zero prefix*/'), '/*13*unknown*/ /*0*zero*/ /*01*zero prefix*/');
     assert.equal(formatRichTextHtml('**open /*12*unfinished'), '**open /*12*unfinished');
+    assert.equal(formatRichTextHtml('/*1**unfinished'), '/*1**unfinished');
 });
 
 for (let fontId = 1; fontId <= 12; fontId += 1) {

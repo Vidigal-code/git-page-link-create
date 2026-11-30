@@ -24,6 +24,9 @@ async function expectFormattedContent(content: Locator): Promise<void> {
     }
     await expect(content.getByText('nested bold', { exact: true })).toHaveCSS('font-weight', /^(700|800|900)$/);
     await expect(content.getByText('nested italic', { exact: true })).toHaveCSS('font-style', 'italic');
+    const compactFontAndBold = content.getByText('OI', { exact: true });
+    await expectFont(compactFontAndBold, 'Arial');
+    await expect(compactFontAndBold).toHaveCSS('font-weight', /^(700|800|900)$/);
     await expect(content).not.toContainText('/*');
     await expect(content).not.toContainText('**');
 }
@@ -55,7 +58,7 @@ for (const editor of EDITORS) {
         }
         const markers = FONT_FAMILIES.map((_, index) => `/*${index + 1}*Font ${index + 1}*/`).join('\n');
         await page.getByLabel(editor.input, { exact: true }).fill(
-            `**bold** /*italic*/\n${markers}\n/*12***nested bold** /*nested italic*/*/`,
+            `**bold** /*italic*/\n${markers}\n/*12***nested bold** /*nested italic*/*/\n/*1**OI**/`,
         );
         await expectFormattedContent(page.frameLocator('iframe').locator(editor.output));
         await page.getByRole('button', { name: 'Generate final HTML', exact: true }).click();

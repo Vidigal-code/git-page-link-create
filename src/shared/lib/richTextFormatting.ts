@@ -37,6 +37,22 @@ interface OpenMarker {
     closeTag: string;
 }
 
+interface InlineFormattingState {
+    chunks: string[];
+    openMarkers: OpenMarker[];
+    lastIndex: number;
+}
+
+interface InlineMarkerToken {
+    value: string;
+    marker: string;
+    index: number;
+    compactFontId?: string;
+    fontId?: string;
+}
+
+const COMPACT_FONT_BOLD_CLOSING_MARKER = '**/';
+
 function ensureUniqueFontIds(fontIds: string[]): string[] {
     return [...new Set(fontIds)].filter((id) => FONT_IDS.has(id));
 }
@@ -53,30 +69,83 @@ function getMarkerTags(marker: string, fontId: string | undefined): Pick<OpenMar
         : { openTag: '<em>', closeTag: '</em>', closingMarker: '*/' };
 }
 
+function closeOpenMarker(state: InlineFormattingState, marker: string): boolean {
+    const openMarker = state.openMarkers.at(-1);
+    if (openMarker?.closingMarker !== marker) return false;
+
+    state.openMarkers.pop();
+    state.chunks[openMarker.chunkIndex] = openMarker.openTag;
+    state.chunks.push(openMarker.closeTag);
+    return true;
+}
+
+function openCompactFontBold(state: InlineFormattingState, token: InlineMarkerToken): void {
+    const fontId = token.compactFontId;
+    if (!fontId) return;
+
+    state.openMarkers.push({
+        chunkIndex: state.chunks.length,
+        closingMarker: COMPACT_FONT_BOLD_CLOSING_MARKER,
+        openTag: `<span class="rt-font-${fontId}">`,
+        closeTag: '</span>',
+    });
+    state.chunks.push(escapeHtml(token.marker));
+    state.openMarkers.push({
+        chunkIndex: state.chunks.length,
+        closingMarker: COMPACT_FONT_BOLD_CLOSING_MARKER,
+        openTag: '<strong>',
+        closeTag: '</strong>',
+    });
+    state.chunks.push('');
+}
+
+function isCompactFontBoldClose(state: InlineFormattingState, token: InlineMarkerToken): boolean {
+    return token.marker === '**'
+        && state.openMarkers.at(-1)?.closingMarker === COMPACT_FONT_BOLD_CLOSING_MARKER
+        && token.value[token.index + token.marker.length] === '/';
+}
+
+function openRegularMarker(state: InlineFormattingState, token: InlineMarkerToken): void {
+    if (token.marker === '*/') return;
+    state.openMarkers.push({
+        chunkIndex: state.chunks.length,
+        ...getMarkerTags(token.marker, token.fontId),
+    });
+}
+
+function processInlineMarker(state: InlineFormattingState, token: InlineMarkerToken): void {
+    state.chunks.push(escapeHtml(token.value.slice(state.lastIndex, token.index)));
+    const isCompactBoldClose = isCompactFontBoldClose(state, token);
+
+    if (token.compactFontId) {
+        openCompactFontBold(state, token);
+    } else if (isCompactBoldClose) {
+        closeOpenMarker(state, COMPACT_FONT_BOLD_CLOSING_MARKER);
+        closeOpenMarker(state, COMPACT_FONT_BOLD_CLOSING_MARKER);
+    } else if (!closeOpenMarker(state, token.marker)) {
+        openRegularMarker(state, token);
+        state.chunks.push(escapeHtml(token.marker));
+    }
+
+    state.lastIndex = token.index + token.marker.length + Number(isCompactBoldClose);
+}
+
 function formatInlineText(value: string): string {
-    const chunks: string[] = [];
-    const openMarkers: OpenMarker[] = [];
-    let lastIndex = 0;
-    const markerPattern = /\/\*(?:(\d+)\*)?|\*\*|\*\//g;
+    const state: InlineFormattingState = { chunks: [], openMarkers: [], lastIndex: 0 };
+    const markerPattern = /\/\*(1[0-2]|[1-9])\*\*(?!\*)|\/\*(?:(\d+)\*)?|\*\*|\*\//g;
 
     for (const match of value.matchAll(markerPattern)) {
-        chunks.push(escapeHtml(value.slice(lastIndex, match.index)));
-        const marker = match[0];
-        const openMarker = openMarkers.at(-1);
-        if (openMarker?.closingMarker === marker) {
-            openMarkers.pop();
-            chunks[openMarker.chunkIndex] = openMarker.openTag;
-            chunks.push(openMarker.closeTag);
-        } else {
-            if (marker !== '*/') {
-                openMarkers.push({ chunkIndex: chunks.length, ...getMarkerTags(marker, match[1]) });
-            }
-            chunks.push(escapeHtml(marker));
-        }
-        lastIndex = match.index + marker.length;
+        processInlineMarker(state, {
+            value,
+            marker: match[0],
+            index: match.index,
+            compactFontId: match[1],
+            fontId: match[2],
+        });
     }
-    chunks.push(escapeHtml(value.slice(lastIndex)));
-    return chunks.join('').replace(/\r\n|\r|\n/g, '<br />');
+
+    state.chunks.push(escapeHtml(value.slice(state.lastIndex)));
+    return state.chunks.join('').replace(/\r\n|\r|\n/g, '<br />');
 }
 
 export function buildRichTextFontsCss(): string {
