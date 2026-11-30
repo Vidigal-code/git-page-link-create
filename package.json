@@ -12,24 +12,27 @@
     "start": "next start",
     "lint": "eslint .",
     "type-check": "tsc --noEmit",
-    "test": "node --import tsx --test \"tests/**/*.test.ts\""
+    "test": "tsx --tsconfig tests/tsconfig.json --test \"tests/**/*.test.ts\"",
+    "test:browser": "playwright test",
+    "test:coverage": "c8 --all --src src --include \"src/**/*.{ts,tsx}\" --reporter=lcov --reporter=text tsx --tsconfig tests/tsconfig.json --test \"tests/**/*.test.ts\""
   },
   "dependencies": {
     "jszip": "^3.10.1",
     "mammoth": "^1.11.0",
     "marked": "^15.0.7",
-    "next": "^15.1.7",
+    "next": "~15.5.29",
     "pako": "^2.1.0",
     "papaparse": "^5.5.3",
     "qrcode": "^1.5.4",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "react": "~19.2.9",
+    "react-dom": "~19.2.9",
     "react-icons": "^5.4.0",
     "sanitize-html": "^2.18.2",
     "styled-components": "^6.3.11",
-    "xlsx": "^0.18.5"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
+    "@playwright/test": "1.60.0",
     "@types/node": "^22.13.4",
     "@types/pako": "^2.0.4",
     "@types/papaparse": "^5.5.2",
@@ -37,10 +40,22 @@
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
     "@types/sanitize-html": "^2.16.2",
-    "babel-plugin-styled-components": "^2.1.4",
-    "eslint": "^9.20.1",
-    "eslint-config-next": "^15.1.7",
-    "tsx": "^4.21.0",
+    "c8": "12.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "~15.5.29",
+    "tsx": "^4.23.15",
     "typescript": "^5.7.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "postcss@>=8 <8.5.23": "8.5.34",
+      "brace-expansion@>=1 <1.1.21": "1.1.22",
+      "brace-expansion@>=5 <5.0.12": "5.0.13",
+      "picomatch@>=2 <2.3.2": "2.3.2",
+      "picomatch@>=4 <4.0.4": "4.0.4",
+      "test-exclude@8.0.0>glob": "14.0.6",
+      "test-exclude@8.0.0>minimatch": "11.0.9",
+      "@typescript-eslint/typescript-estree@8.57.0>minimatch": "11.0.9"
+    }
   }
 }

@@ -34,7 +34,7 @@ import {
 } from '@/shared/styles/pages/create-links.styles';
 
 const createInitialLink = (): SocialLinkInput => ({
-    id: `social-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    id: `social-${crypto.randomUUID()}`,
     platform: 'instagram',
     url: '',
 });

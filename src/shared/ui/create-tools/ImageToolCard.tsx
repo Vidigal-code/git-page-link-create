@@ -95,7 +95,7 @@ export function ImageToolCard({
     onGenerateRenderAll,
     onClear,
     onCopyLink,
-}: ImageToolCardProps) {
+}: Readonly<ImageToolCardProps>) {
     return (
         <Card title={title}>
             <ImageSection>

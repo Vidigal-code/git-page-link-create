@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import Head from 'next/head';
 import styled from 'styled-components';
-import { Button } from '@/shared/ui/Button';
+import { Button, LinkButton } from '@/shared/ui/Button';
 import { useI18n } from '@/shared/lib/i18n';
 import { BASE_PATH, withBasePath } from '@/shared/lib/basePath';
 import { SHORTURL_REF_CODES } from '@/shared/lib/shorturl/refcodes';
@@ -47,69 +46,48 @@ const SHORTURL_CODE_SET = Object.freeze(
 function isLikelyShortUrlCode(slug: string): boolean {
   const s = (slug || '').trim();
   if (!s) return false;
-  if (/^AT[0-9A-Za-z]/i.test(s)) return true;
+  if (/^AT[0-9a-z]/i.test(s)) return true;
   const m = /^([a-z0-9]{1,3})-/i.exec(s);
   if (!m?.[1]) return false;
   return SHORTURL_CODE_SET.has(m[1].toLowerCase());
 }
 
+const RECOVERY_PREFIXES = ['/render-all/', '/ra/', '/render/', '/r/', '/shorturl/', '/s/'];
+
+function getRecoveryPathname(pathname: string): string {
+  const cleanBase = BASE_PATH.replace(/\/$/, '');
+  const path = cleanBase && pathname.startsWith(cleanBase + '/') ? pathname.slice(cleanBase.length) : pathname;
+  return path.startsWith('/') ? path : '/' + path;
+}
+
+function getShortUrlRecoveryTarget(slug: string, z: string | null): string {
+  const zQuery = z === '1' || z === '0' ? '?z=' + z : '';
+  return withBasePath('/shorturl/' + zQuery + '#c=' + slug);
+}
+
+function getReferenceRecoveryTarget(slug: string, z: string | null): string {
+  const reference = slug.trim().replace(/^@/, '');
+  const zQuery = z === '0' ? '0' : '1';
+  return withBasePath('/s/v?z=' + zQuery + '&ref=' + encodeURIComponent(reference));
+}
+
 function getRecoveryTargetFromWindowLocation(): string | null {
   if (typeof window === 'undefined') return null;
-
-  const normalizedBase = BASE_PATH.startsWith('/') ? BASE_PATH : `/${BASE_PATH}`;
-  const cleanBase = normalizedBase.endsWith('/') ? normalizedBase.slice(0, -1) : normalizedBase;
-  let path = window.location.pathname;
-  const searchParams = new URLSearchParams(window.location.search || '');
-  const z = searchParams.get('z'); // silent/instant flag for shared links (z=1 or z=0)
-
-  if (cleanBase && path.startsWith(cleanBase)) {
-    path = path.slice(cleanBase.length);
-  }
-
-  if (!path.startsWith('/')) {
-    path = `/${path}`;
-  }
-
-  const isRenderAll = path.startsWith('/render-all/') || path.startsWith('/ra/');
-  const isRender = path.startsWith('/render/') || path.startsWith('/r/');
-  const isShortUrl = path.startsWith('/shorturl/');
-  const isShortUrlCompact = path.startsWith('/s/');
-  const prefix = isRenderAll ? (path.startsWith('/ra/') ? '/ra/' : '/render-all/') : isRender ? (path.startsWith('/r/') ? '/r/' : '/render/') : '';
-
-  if (!prefix && !isShortUrl && !isShortUrlCompact) return null;
-
-  const slug = (
-    isShortUrlCompact
-      ? path.slice('/s/'.length)
-      : isShortUrl
-        ? path.slice('/shorturl/'.length)
-        : path.slice(prefix.length)
-  ).replace(/\/$/, '');
+  const path = getRecoveryPathname(window.location.pathname);
+  const prefix = RECOVERY_PREFIXES.find((candidate) => path.startsWith(candidate));
+  if (!prefix) return null;
+  const slug = path.slice(prefix.length).replace(/\/$/, '');
   if (!slug) return null;
+  const z = new URLSearchParams(window.location.search).get('z');
 
-  if (isShortUrl || isShortUrlCompact) {
-    // `/s/<slug>` is the compact shorturl path, but we also want `/s/<ReferenceName>`
-    // for link register lookups. Decide based on token shape + known refcodes.
-    if (isShortUrlCompact && slug.trim().startsWith('@')) {
-      const ref = slug.trim().slice(1);
-      const zQuery = z === '0' ? '0' : '1';
-      return withBasePath(`/s/v?z=${zQuery}&ref=${encodeURIComponent(ref)}`);
-    }
-    if (isShortUrlCompact && !isLikelyShortUrlCode(slug)) {
-      // Default to silent mode for link-register references (instant redirect when unique).
-      const zQuery = z === '0' ? '0' : '1';
-      return withBasePath(`/s/v?z=${zQuery}&ref=${encodeURIComponent(slug)}`);
-    }
-
-    // Never put the code in the query string (can hit URI length limits on large payloads).
-    // Keep `z` in query (small) and put the code in the hash (not sent to server).
-    const zQuery = z === '1' || z === '0' ? `?z=${z}` : '';
-    return withBasePath(`/shorturl/${zQuery}#c=${slug}`);
+  if (prefix === '/s/' && (slug.trim().startsWith('@') || !isLikelyShortUrlCode(slug))) {
+    return getReferenceRecoveryTarget(slug, z);
   }
+  if (prefix === '/s/' || prefix === '/shorturl/') return getShortUrlRecoveryTarget(slug, z);
 
-  // Prefer shortest alias targets
-  const renderSuffix = z === '1' || z === '0' ? `&z=${z}` : '';
-  return withBasePath(`/${isRenderAll ? 'ra/' : 'r/'}?d=${slug}${renderSuffix}`);
+  const target = prefix === '/ra/' || prefix === '/render-all/' ? '/ra/' : '/r/';
+  const suffix = z === '1' || z === '0' ? '&z=' + z : '';
+  return withBasePath(target + '?d=' + slug + suffix);
 }
 
 export default function Custom404() {
@@ -151,9 +129,7 @@ export default function Custom404() {
                 <Button onClick={() => window.history.back()} variant="secondary">
                     {t('notFound.goBack')}
                 </Button>
-                <Link href="/" passHref legacyBehavior>
-                    <Button as="a">{t('notFound.backHome')}</Button>
-                </Link>
+                <LinkButton href="/">{t('notFound.backHome')}</LinkButton>
             </ButtonGroup>
         </Container>
     );

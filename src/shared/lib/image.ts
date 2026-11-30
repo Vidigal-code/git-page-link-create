@@ -45,7 +45,7 @@ export function encodeImageDataUrl(dataUrl: string): string {
         const binary = atob(base64);
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i += 1) {
-            bytes[i] = binary.charCodeAt(i);
+            bytes[i] = (binary.codePointAt(i) ?? 0);
         }
         return encodeTypedBytesPayload(typeId, bytes);
     } catch {
@@ -99,6 +99,29 @@ export interface ImageCompressionOptions {
     onProgress?: (progress: number) => void;
 }
 
+interface LoadedImage {
+    source: CanvasImageSource;
+    width: number;
+    height: number;
+    dispose?: () => void;
+}
+
+async function loadImage(file: File, objectUrl: string): Promise<LoadedImage> {
+    if ('createImageBitmap' in window) {
+        const bitmap = await createImageBitmap(file);
+        return { source: bitmap, width: bitmap.width, height: bitmap.height, dispose: () => bitmap.close() };
+    }
+    const image = new Image();
+    image.src = objectUrl;
+    await image.decode();
+    return { source: image, width: image.naturalWidth, height: image.naturalHeight };
+}
+
+function encodeCanvas(canvas: HTMLCanvasElement, mimeType: string, quality: number): string {
+    const dataUrl = canvas.toDataURL(mimeType, quality);
+    return dataUrl && dataUrl !== 'data:,' ? dataUrl : canvas.toDataURL('image/jpeg', quality);
+}
+
 export async function compressImageFile(file: File, options: ImageCompressionOptions = {}): Promise<string> {
     const {
         maxWidth = 1920,
@@ -110,28 +133,11 @@ export async function compressImageFile(file: File, options: ImageCompressionOpt
     } = options;
 
     const objectUrl = URL.createObjectURL(file);
+    let image: LoadedImage | undefined;
 
     try {
-        let width = 0;
-        let height = 0;
-        let bitmap: ImageBitmap | null = null;
-
-        if ('createImageBitmap' in window) {
-            bitmap = await createImageBitmap(file);
-            width = bitmap.width;
-            height = bitmap.height;
-        } else {
-            const image = new Image();
-            image.src = objectUrl;
-            await image.decode();
-            width = image.naturalWidth;
-            height = image.naturalHeight;
-            bitmap = image as unknown as ImageBitmap;
-        }
-
-        const targetBytes = targetUrlLength
-            ? Math.max(0, Math.floor(targetUrlLength / 1.37))
-            : 0;
+        image = await loadImage(file, objectUrl);
+        const { width, height, source } = image;
 
         const sizes = [1, 0.85, 0.7, 0.55];
         const qualities = [quality, 0.75, 0.65, 0.55, 0.45];
@@ -154,38 +160,30 @@ export async function compressImageFile(file: File, options: ImageCompressionOpt
                 throw new Error('Canvas not supported');
             }
 
-            ctx.drawImage(bitmap as CanvasImageSource, 0, 0, targetWidth, targetHeight);
+            ctx.drawImage(source, 0, 0, targetWidth, targetHeight);
 
             for (const qualityStep of qualities) {
                 attempt += 1;
-                if (onProgress) {
-                    onProgress(Math.min(99, Math.round((attempt / totalAttempts) * 100)));
-                }
+                onProgress?.(Math.min(99, Math.round((attempt / totalAttempts) * 100)));
 
-                let dataUrl = canvas.toDataURL(mimeType, qualityStep);
-                if (!dataUrl || dataUrl === 'data:,') {
-                    dataUrl = canvas.toDataURL('image/jpeg', qualityStep);
-                }
+                const dataUrl = encodeCanvas(canvas, mimeType, qualityStep);
 
                 if (!bestDataUrl || dataUrl.length < bestDataUrl.length) {
                     bestDataUrl = dataUrl;
                 }
 
                 if (targetUrlLength && dataUrl.length <= targetUrlLength) {
-                    if (onProgress) {
-                        onProgress(100);
-                    }
+                    onProgress?.(100);
                     return dataUrl;
                 }
             }
         }
 
-        if (onProgress) {
-            onProgress(100);
-        }
+        onProgress?.(100);
 
         return bestDataUrl || (await fileToDataUrl(file));
     } finally {
+        image?.dispose?.();
         URL.revokeObjectURL(objectUrl);
     }
 }

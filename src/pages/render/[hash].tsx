@@ -1,17 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import Link from 'next/link';
 import { renderMarkdown } from '@/shared/lib/contentHtml';
-import Papa from 'papaparse';
-import * as XLSX from 'xlsx';
 import { Card } from '@/shared/ui/Card';
-import { Button } from '@/shared/ui/Button';
+import { Button, LinkButton } from '@/shared/ui/Button';
 import { useI18n } from '@/shared/lib/i18n';
 import { decompress } from '@/shared/lib/compression';
 import { downloadFile, getMimeType, getFileExtension } from '@/shared/lib/download';
 import { decodePlatformType } from '@/shared/lib/shorturl/typeCodes';
 import { prepareHtmlForIframe } from '@/shared/lib/html';
+import { useContentHash } from '@/features/render/model/useContentHash';
+import { DataTableContent } from '@/shared/ui/DataTableContent';
+import { readTableContent } from '@/features/render/lib/tableContent';
+import type { TableValue } from '@/entities/content/lib/table';
 import {
     RenderContainer,
     IframeContainer,
@@ -26,8 +27,6 @@ import {
     ButtonGroup,
 } from '@/shared/styles/pages/render.styles';
 
-type TableCell = string | number | null;
-type TableData = TableCell[][];
 
 export default function Render() {
     const router = useRouter();
@@ -45,15 +44,7 @@ export default function Render() {
     const resolvedHash = [hash, router.query.d, data]
         .find((value): value is string => typeof value === 'string') ?? '';
 
-    const [fragmentData, setFragmentData] = useState<string>('');
-
-    useEffect(() => {
-        // Look for data in hash (fragment)
-        const currentHash = window.location.hash;
-        if (currentHash.startsWith('#data=')) setFragmentData(currentHash.substring('#data='.length));
-        else if (currentHash.startsWith('#d=')) setFragmentData(currentHash.substring('#d='.length));
-    }, [hash, data]);
-
+    const fragmentData = useContentHash();
     const finalHash = fragmentData || resolvedHash;
 
     useEffect(() => {
@@ -94,7 +85,9 @@ export default function Render() {
     }, [resolvedSource, resolvedType]);
 
     useEffect(() => {
-        if (!finalHash || resolvedSource) return;
+        if (!router.isReady || resolvedSource) return;
+        setError(false);
+        setIsLoading(true);
 
         // The hash format is now: [type]-[compressed_content]
         const separatorIndex = finalHash.indexOf('-');
@@ -139,7 +132,7 @@ export default function Render() {
             setError(true);
             setIsLoading(false);
         }
-    }, [finalHash, resolvedSource]);
+    }, [finalHash, resolvedSource, router]);
 
     const handleDownloadOriginal = async () => {
         if (!content || !contentType) return;
@@ -219,19 +212,11 @@ export default function Render() {
         }
 
         if (contentType === 'csv' || contentType === 'xlsx') {
-            let parsedData: TableData = [];
+            let parsedData: TableValue[][] = [];
 
             try {
-                if (contentType === 'csv') {
-                    const strContent = typeof content === 'string' ? content : new TextDecoder().decode(content);
-                    const result = Papa.parse<TableCell[]>(strContent);
-                    parsedData = result.data as TableData;
-                } else {
-                    const workbook = XLSX.read(content, { type: 'array' });
-                    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-                    parsedData = XLSX.utils.sheet_to_json(firstSheet, { header: 1 }) as TableData;
-                }
-            } catch {
+                parsedData = readTableContent(content, contentType);
+        } catch {
                 return (
                     <RenderContainer>
                         <ErrorContainer>
@@ -242,9 +227,7 @@ export default function Render() {
                                 <Button onClick={() => window.history.back()} variant="secondary">
                                     {t('notFound.goBack')}
                                 </Button>
-                                <Link href="/" passHref legacyBehavior>
-                                    <Button as="a">{t('notFound.backHome')}</Button>
-                                </Link>
+                                <LinkButton href="/">{t('notFound.backHome')}</LinkButton>
                             </ButtonGroup>
                         </ErrorContainer>
                     </RenderContainer>
@@ -256,22 +239,7 @@ export default function Render() {
                     <ScrollableContent>
                         <TableContainer>
                             <StyledTable>
-                                <thead>
-                                    <tr>
-                                        {parsedData[0]?.map((header, i) => (
-                                            <th key={i}>{header}</th>
-                                        ))}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {parsedData.slice(1).map((row, i) => (
-                                        <tr key={i}>
-                                            {row.map((cell, j) => (
-                                                <td key={j}>{cell}</td>
-                                            ))}
-                                        </tr>
-                                    ))}
-                                </tbody>
+                                <DataTableContent data={parsedData} />
                             </StyledTable>
                         </TableContainer>
                     </ScrollableContent>
@@ -308,9 +276,7 @@ export default function Render() {
                             <Button onClick={() => window.history.back()} variant="secondary">
                                 {t('notFound.goBack')}
                             </Button>
-                            <Link href="/" passHref legacyBehavior>
-                                <Button as="a">{t('notFound.backHome')}</Button>
-                            </Link>
+                            <LinkButton href="/">{t('notFound.backHome')}</LinkButton>
                         </ButtonGroup>
                     </ErrorContainer>
                 </RenderContainer>

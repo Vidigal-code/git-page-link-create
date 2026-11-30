@@ -60,6 +60,15 @@ test('resolveShortUrlTarget decodes a known raw compact token with an empty dict
     assert.equal(resolveShortUrlTarget('AT3AGh0dHBzOi8vZXhhbXBsZS5jb20'), 'https://example.com');
 });
 
+test('existing dictionary entry 17 preserves local development links', () => {
+    const target = new URL(resolveShortUrlTarget('AT3ETMwMDAv'));
+
+    assert.equal(target.protocol, 'http:');
+    assert.equal(target.hostname, '0.0.0.0');
+    assert.equal(target.port, '3000');
+    assert.equal(target.pathname, '/');
+});
+
 test('resolveShortUrlTarget rejects malformed compact payloads', () => {
     assert.throws(() => resolveShortUrlTarget('AT3%%%'), /bad base64url payload/);
     assert.throws(() => resolveShortUrlTarget('AT3AA'), /not a valid URL/);
@@ -83,4 +92,17 @@ test('normalizeComparableUrl keeps render aliases compatible', () => {
     const a = normalizeComparableUrl('https://site.com/render/#data=abc');
     const b = normalizeComparableUrl('/r#d=abc');
     assert.equal(a, b);
+});
+
+test('instant rendering adds a direct content link while redirect mode preserves encoded routes', () => {
+    const origin = 'https://example.com';
+    const inputUrl = `${origin}/ra#d=h-example`;
+    const options = { origin, inputUrl, silentFlagSuffix: '?z=0' as const };
+    const instant = buildShortUrlCandidates({ ...options, instantRenderer: true });
+    const redirects = buildShortUrlCandidates({ ...options, instantRenderer: false });
+    const directLink = `${origin}/ra/#d=h-example`;
+
+    assert.ok(instant.some((candidate) => candidate.link === directLink));
+    assert.equal(redirects.some((candidate) => candidate.link === directLink), false);
+    assert.ok(redirects.every((candidate) => new URL(candidate.link).searchParams.get('z') === '0'));
 });

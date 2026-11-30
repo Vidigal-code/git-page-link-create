@@ -35,7 +35,7 @@ import {
     PortfolioTemplateFormData,
 } from '@/shared/lib/templatesportfolio';
 
-const createId = () => `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+const createId = (): string => crypto.randomUUID();
 
 const createSocial = (): PortfolioSocialLink => ({ id: createId(), label: '', url: '' });
 const createEducation = (): PortfolioEducationItem => ({ id: createId(), title: '', institution: '', period: '', description: '', imageUrl: '' });

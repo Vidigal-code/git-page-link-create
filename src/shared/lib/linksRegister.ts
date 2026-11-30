@@ -1,4 +1,4 @@
-import { withBasePath } from '@/shared/lib/basePath';
+import { trimTrailingSlashes, withBasePath } from '@/shared/lib/basePath';
 import { SHORTURL_REF_CODES } from '@/shared/lib/shorturl/refcodes';
 
 export type LinksRegisterEntry = {
@@ -66,7 +66,7 @@ const SHORTURL_CODE_SET = Object.freeze(
 function isLikelyShortUrlCode(slug: string): boolean {
     const s = (slug || '').trim();
     if (!s) return false;
-    if (/^AT[0-9A-Za-z]/i.test(s)) return true;
+    if (/^AT[0-9a-z]/i.test(s)) return true;
     const m = /^([a-z0-9]{1,3})-/i.exec(s);
     if (!m?.[1]) return false;
     return SHORTURL_CODE_SET.has(m[1].toLowerCase());
@@ -89,7 +89,7 @@ export function buildLinksRegisterReferencePath(referenceName: string, z?: '0' |
 export function buildLinksRegisterReferenceUrl(origin: string, referenceName: string, z?: '0' | '1'): string {
     const basePath = buildLinksRegisterReferencePath(referenceName, z);
     if (!origin) return basePath;
-    const cleanOrigin = origin.replace(/\/+$/, '');
+    const cleanOrigin = trimTrailingSlashes(origin);
     return `${cleanOrigin}${basePath}`;
 }
 

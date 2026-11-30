@@ -13,7 +13,6 @@ import {
     LinkDisplay,
     ResultSection,
     StyledCheckbox,
-    VideoFrame,
     VideoPlaceholder,
     VideoPreview,
     VideoSection,
@@ -24,6 +23,7 @@ interface VideoToolCardProps {
     description: string;
     uploadLabel: string;
     previewHint: string;
+    previewNode: React.ReactNode;
     compressLabel: string;
     urlLabel: string;
     urlPlaceholder: string;
@@ -62,6 +62,7 @@ export function VideoToolCard({
     description,
     uploadLabel,
     previewHint,
+    previewNode,
     compressLabel,
     urlLabel,
     urlPlaceholder,
@@ -93,7 +94,7 @@ export function VideoToolCard({
     onGenerateRenderAll,
     onClear,
     onCopyLink,
-}: VideoToolCardProps) {
+}: Readonly<VideoToolCardProps>) {
     return (
         <Card title={title}>
             <VideoSection>
@@ -110,7 +111,7 @@ export function VideoToolCard({
                 </FileInputLabel>
                 <VideoPreview>
                     {videoDataUrl ? (
-                        <VideoFrame controls src={videoDataUrl} />
+                        previewNode
                     ) : (
                         <VideoPlaceholder>{previewHint}</VideoPlaceholder>
                     )}

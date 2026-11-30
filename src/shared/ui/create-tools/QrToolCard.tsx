@@ -14,6 +14,8 @@ import {
     QrSection,
 } from '@/shared/styles/pages/create.styles';
 
+type QrCorrection = 'L' | 'M' | 'Q' | 'H';
+
 interface QrToolCardProps {
     title: string;
     inputLabel: string;
@@ -46,11 +48,11 @@ interface QrToolCardProps {
     qrIsProcessing: boolean;
     qrSize: number;
     qrMargin: number;
-    qrCorrection: 'L' | 'M' | 'Q' | 'H';
+    qrCorrection: QrCorrection;
     onInputChange: (value: string) => void;
     onSizeChange: (value: number) => void;
     onMarginChange: (value: number) => void;
-    onCorrectionChange: (value: 'L' | 'M' | 'Q' | 'H') => void;
+    onCorrectionChange: (value: QrCorrection) => void;
     onGenerate: () => void;
     onDownload: () => void;
     onDownloadSvg: () => void;
@@ -110,7 +112,7 @@ export function QrToolCard({
     onGenerateRenderAllLink,
     onClear,
     onCopyLink,
-}: QrToolCardProps) {
+}: Readonly<QrToolCardProps>) {
     return (
         <Card title={title}>
             <QrSection>

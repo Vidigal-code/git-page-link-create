@@ -16,7 +16,7 @@ type Theme = ReturnType<typeof useTheme>;
 type TFn = ReturnType<typeof useI18n>['t'];
 
 function parseQueryParamFromAsPath(asPath: string, key: string): string {
-    const safeKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const safeKey = key.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
     const m = new RegExp(`[?&]${safeKey}=([^&#]+)`, 'i').exec(asPath);
     if (!m?.[1]) return '';
     try {
@@ -44,7 +44,7 @@ function LinksRegisterMatchCard({
     t,
     theme,
     siteOrigin,
-}: LinksRegisterMatchCardProps) {
+}: Readonly<LinksRegisterMatchCardProps>) {
     const key = `${entry.ReferenceName}-${index}`;
     const isCopied = copiedKey === key;
     const isRefCopied = copiedKey === `${key}-ref`;
@@ -151,7 +151,7 @@ export default function LinksRegisterVPage() {
     const asPath = router.asPath || '';
     const refFromQuery = useMemo(() => {
         const qRef = router.query.ref;
-        const fromQuery = typeof qRef === 'string' ? qRef : Array.isArray(qRef) ? qRef[0] : '';
+        const fromQuery = Array.isArray(qRef) ? qRef[0] : qRef;
         return (fromQuery || parseQueryParamFromAsPath(asPath, 'ref') || '').trim();
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [router.query.ref, asPath]);
@@ -209,7 +209,6 @@ export default function LinksRegisterVPage() {
         if (m.length === 1) {
             setIsRedirecting(true);
             safeLocationReplace(m[0]!.LinkOriginal);
-            return;
         }
         // duplicates: render list below
     };
@@ -287,7 +286,7 @@ export default function LinksRegisterVPage() {
                                     </div>
                                     <div style={{ marginTop: 6, opacity: 0.75 }}>
                                         {t('linksRegister.duplicatesInfoSource')}{' '}
-                                        <span style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace' }}>
+                                        <span style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace' }}>
                                             LinksRegister.json
                                         </span>
                                     </div>

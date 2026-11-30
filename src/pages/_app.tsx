@@ -71,11 +71,8 @@ export default function App({ Component, pageProps }: AppProps) {
         );
     const zParam = router.query.z;
     const zFromAsPath = /[?&]z=([01])\b/i.exec(asPath)?.[1];
-    const z = typeof zParam === 'string'
-        ? zParam
-        : Array.isArray(zParam)
-            ? zParam[0]
-            : zFromAsPath;
+    const firstZParam = Array.isArray(zParam) ? zParam[0] : zParam;
+    const z = firstZParam ?? zFromAsPath;
     const isShortUrlSilent = (() => {
         // Global: shared-link flag wins
         if (z === '1') return true;

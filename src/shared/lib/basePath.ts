@@ -20,7 +20,7 @@ export function withBasePath(path: string): string {
     // Special case: empty basePath in dev should behave like "no prefix"
     // while still normalizing `path` to start with `/`.
     const rawBase = (BASE_PATH || '').trim();
-    const normalizedBase = rawBase ? (rawBase.startsWith('/') ? rawBase : `/${rawBase}`) : '';
+    const normalizedBase = rawBase && !rawBase.startsWith('/') ? `/${rawBase}` : rawBase;
     const cleanBase = normalizedBase.endsWith('/') ? normalizedBase.slice(0, -1) : normalizedBase;
 
     // Ensure path starts with /
@@ -36,4 +36,10 @@ export function withBasePath(path: string): string {
     }
 
     return `${cleanBase}${normalizedPath}`;
+}
+
+export function trimTrailingSlashes(value: string): string {
+    let end = value.length;
+    while (end > 0 && value[end - 1] === '/') end -= 1;
+    return value.slice(0, end);
 }

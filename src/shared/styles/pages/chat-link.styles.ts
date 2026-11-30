@@ -22,12 +22,15 @@ function parseToRgba(color: string): Rgba | null {
   }
 
   // rgb()/rgba()
-  const rgb = /^rgba?\(\s*([0-9]{1,3})\s*,\s*([0-9]{1,3})\s*,\s*([0-9]{1,3})(?:\s*,\s*([0-9.]+))?\s*\)$/i.exec(c);
-  if (rgb) {
-    const r = Math.max(0, Math.min(255, Number(rgb[1])));
-    const g = Math.max(0, Math.min(255, Number(rgb[2])));
-    const b = Math.max(0, Math.min(255, Number(rgb[3])));
-    const a = rgb[4] != null ? clamp01(Number(rgb[4])) : 1;
+  const rgb = /^rgba?\(([\s\S]*)\)$/i.exec(c);
+  const channels = rgb?.[1].split(',').map((channel) => channel.trim());
+  if (channels && (channels.length === 3 || channels.length === 4)
+    && channels.slice(0, 3).every((channel) => /^\d{1,3}$/.test(channel))
+    && (channels.length === 3 || /^[\d.]+$/.test(channels[3]))) {
+    const r = Math.max(0, Math.min(255, Number(channels[0])));
+    const g = Math.max(0, Math.min(255, Number(channels[1])));
+    const b = Math.max(0, Math.min(255, Number(channels[2])));
+    const a = channels[3] === undefined ? 1 : clamp01(Number(channels[3]));
     return { r, g, b, a };
   }
 

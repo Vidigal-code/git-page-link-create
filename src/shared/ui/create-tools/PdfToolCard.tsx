@@ -61,7 +61,7 @@ export function PdfToolCard({
     onGenerateRenderAll,
     onClear,
     onCopyLink,
-}: PdfToolCardProps) {
+}: Readonly<PdfToolCardProps>) {
     return (
         <Card title={title}>
             <PdfSection>

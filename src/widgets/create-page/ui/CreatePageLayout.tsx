@@ -37,7 +37,7 @@ type CreatePageLayoutProps = {
     previewNode: React.ReactNode;
 };
 
-export function CreatePageLayout(props: CreatePageLayoutProps) {
+export function CreatePageLayout(props: Readonly<CreatePageLayoutProps>) {
     return (
         <Container>
             <SplitView>

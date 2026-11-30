@@ -26,24 +26,26 @@ export async function resolveDataUrlForEncoding(value: string): Promise<string> 
     return v;
 }
 
+const EXTENSION_BY_MIME: Readonly<Record<string, string>> = {
+    'application/pdf': '.pdf',
+    'image/jpeg': '.jpg',
+    'image/jpg': '.jpg',
+    'image/png': '.png',
+    'image/gif': '.gif',
+    'image/webp': '.webp',
+    'image/svg+xml': '.svg',
+    'video/webm': '.webm',
+    'video/mp4': '.mp4',
+    'audio/ogg': '.ogg',
+    'audio/wav': '.wav',
+    'audio/mpeg': '.mp3',
+    'text/html': '.html',
+    'text/markdown': '.md',
+    'text/csv': '.csv',
+    'text/plain': '.txt',
+};
+
 export function getExtensionFromMimeType(mimeType: string): string {
-    const m = (mimeType || '').toLowerCase().trim();
-    if (!m) return '';
-    if (m === 'application/pdf') return '.pdf';
-    if (m === 'image/jpeg') return '.jpg';
-    if (m === 'image/jpg') return '.jpg';
-    if (m === 'image/png') return '.png';
-    if (m === 'image/gif') return '.gif';
-    if (m === 'image/webp') return '.webp';
-    if (m === 'image/svg+xml') return '.svg';
-    if (m === 'video/webm') return '.webm';
-    if (m === 'video/mp4') return '.mp4';
-    if (m === 'audio/ogg') return '.ogg';
-    if (m === 'audio/wav') return '.wav';
-    if (m === 'audio/mpeg') return '.mp3';
-    if (m === 'text/html') return '.html';
-    if (m === 'text/markdown') return '.md';
-    if (m === 'text/csv') return '.csv';
-    if (m === 'text/plain') return '.txt';
-    return '';
+    const mime = (mimeType || '').toLowerCase().trim();
+    return Object.hasOwn(EXTENSION_BY_MIME, mime) ? EXTENSION_BY_MIME[mime] : '';
 }

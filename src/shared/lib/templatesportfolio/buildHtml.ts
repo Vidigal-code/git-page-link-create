@@ -1,12 +1,15 @@
 import { PortfolioTemplate, PortfolioTemplateFormData } from './types';
 
+const ITEM_PAGE_SIZE = 1;
+const SKILLS_PAGE_SIZE = 12;
+
 function escapeHtml(value: string): string {
     return value
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
 }
 
 function isValidHttpUrl(value: string): boolean {
@@ -57,6 +60,27 @@ interface BuildPortfolioLocaleTexts {
     educationFilterPlaceholder?: string;
 }
 
+function buildPortfolioContact(contact: PortfolioTemplateFormData['contact']): string {
+    const contactEmail = contact.email.trim();
+    const contactPhone = contact.phone.trim();
+    const contactLocation = contact.location.trim();
+    const contactWebsite = contact.website.trim();
+    const contactWebsiteLabel = contact.websiteLabel.trim();
+    const websiteDisplayText = contactWebsiteLabel || contactWebsite;
+    return [
+        contactEmail ? `<p><strong>E-mail:</strong> ${escapeHtml(contactEmail)}</p>` : '',
+        contactPhone ? `<p><strong>Phone:</strong> ${escapeHtml(contactPhone)}</p>` : '',
+        contactLocation ? `<p><strong>Location:</strong> ${escapeHtml(contactLocation)}</p>` : '',
+        isValidHttpUrl(contactWebsite) ? `<p><strong>Website:</strong> <a href="${escapeHtml(contactWebsite)}" target="_blank" rel="noopener noreferrer">${escapeHtml(websiteDisplayText)}</a></p>` : '',
+    ].filter(Boolean).join('');
+}
+
+function buildPortfolioHeroImage(formData: PortfolioTemplateFormData, title: string): string {
+    return isValidHttpUrl(formData.heroImageUrl)
+        ? `<div class="hero-media"><img class="hero-image" src="${escapeHtml(formData.heroImageUrl)}" alt="${title}" loading="lazy" /></div>`
+        : '';
+}
+
 export function buildPortfolioTemplateHtml(
     template: PortfolioTemplate,
     formData: PortfolioTemplateFormData,
@@ -79,7 +103,6 @@ export function buildPortfolioTemplateHtml(
     const sectionExperience = escapeHtml(localeTexts.sectionExperience || 'Experience');
     const sectionContact = escapeHtml(localeTexts.sectionContact || 'Contact');
     const currentLabel = escapeHtml(localeTexts.currentLabel || 'Current');
-    const emptySkills = escapeHtml(localeTexts.emptySkills || 'No skills added');
     const toggleTitle = escapeHtml(localeTexts.toggleTitle || 'Toggle color theme');
     const switchToLight = escapeHtml(localeTexts.switchToLight || 'Switch to light mode');
     const switchToDark = escapeHtml(localeTexts.switchToDark || 'Switch to dark mode');
@@ -93,9 +116,7 @@ export function buildPortfolioTemplateHtml(
     const educationFilterLabel = escapeHtml(localeTexts.educationFilterLabel || 'Filter certifications');
     const educationFilterPlaceholder = escapeHtml(localeTexts.educationFilterPlaceholder || 'Search certifications');
 
-    const imageHtml = isValidHttpUrl(formData.heroImageUrl)
-        ? `<div class="hero-media"><img class="hero-image" src="${escapeHtml(formData.heroImageUrl)}" alt="${title}" loading="lazy" /></div>`
-        : '';
+    const imageHtml = buildPortfolioHeroImage(formData, title);
 
     const socialHtml = formData.socialLinks
         .map((item) => ({
@@ -115,20 +136,21 @@ export function buildPortfolioTemplateHtml(
             imageUrl: item.imageUrl.trim(),
         }))
         .filter((item) => item.title || item.institution || item.period || item.description || item.imageUrl);
-    const educationPages = paginate(educationItems, 1);
+    const educationPages = paginate(educationItems, ITEM_PAGE_SIZE);
     const hasEducation = educationItems.length > 0;
     const educationHtml = educationPages
         .map((pageItems, pageIndex) => `
           <div class="page-item" data-page="${pageIndex + 1}">
             ${pageItems.map((item) => {
                 const searchSource = `${item.title} ${item.institution} ${item.period} ${item.description}`.toLowerCase();
+                const imageAlt = item.title ? escapeHtml(item.title) : 'Certificate';
                 return `
               <article class="item-card">
                 <div data-search="${escapeHtml(searchSource)}"></div>
                 ${item.title ? `<h3>${escapeHtml(item.title)}</h3>` : ''}
                 ${item.institution ? `<p class="item-meta">${escapeHtml(item.institution)}</p>` : ''}
                 ${item.period ? `<p class="item-period">${escapeHtml(item.period)}</p>` : ''}
-                ${isValidHttpUrl(item.imageUrl) ? `<div class="item-image-wrap"><img class="item-image" src="${escapeHtml(item.imageUrl)}" alt="${item.title ? escapeHtml(item.title) : 'Certificate'}" loading="lazy" /></div>` : ''}
+                ${isValidHttpUrl(item.imageUrl) ? `<div class="item-image-wrap"><img class="item-image" src="${escapeHtml(item.imageUrl)}" alt="${imageAlt}" loading="lazy" /></div>` : ''}
                 ${item.description ? `<p>${escapeHtml(item.description)}</p>` : ''}
               </article>`;
             }).join('')}
@@ -144,18 +166,19 @@ export function buildPortfolioTemplateHtml(
             current: item.current,
         }))
         .filter((item) => item.role || item.company || item.period || item.description);
-    const experiencePages = paginate(experienceItems, 1);
+    const experiencePages = paginate(experienceItems, ITEM_PAGE_SIZE);
     const hasExperience = experienceItems.length > 0;
     const experienceHtml = experiencePages
         .map((pageItems, pageIndex) => {
             const item = pageItems[0];
             const searchSource = `${item.role} ${item.company} ${item.period} ${item.description}`.toLowerCase();
+            const currentSuffix = item.current ? ` • ${currentLabel}` : '';
             return `
           <div class="page-item" data-page="${pageIndex + 1}" data-search="${escapeHtml(searchSource)}">
             <article class="item-card">
               ${item.role ? `<h3>${escapeHtml(item.role)}</h3>` : ''}
               ${item.company ? `<p class="item-meta">${escapeHtml(item.company)}</p>` : ''}
-              ${(item.period || item.current) ? `<p class="item-period">${escapeHtml(item.period || '')}${item.current ? ` • ${currentLabel}` : ''}</p>` : ''}
+              ${(item.period || item.current) ? `<p class="item-period">${escapeHtml(item.period || '')}${currentSuffix}</p>` : ''}
               ${item.description ? `<p>${escapeHtml(item.description)}</p>` : ''}
             </article>
           </div>`;
@@ -165,7 +188,7 @@ export function buildPortfolioTemplateHtml(
     const skills = formData.skills
         .map((skill) => skill.trim())
         .filter(Boolean);
-    const skillsPages = paginate(skills, 12);
+    const skillsPages = paginate<string>(skills, SKILLS_PAGE_SIZE);
     const hasSkills = skills.length > 0;
     const skillsHtml = skillsPages
         .map((pageItems, pageIndex) => {
@@ -179,24 +202,41 @@ export function buildPortfolioTemplateHtml(
         })
         .join('');
 
-    const contactEmail = formData.contact.email.trim();
-    const contactPhone = formData.contact.phone.trim();
-    const contactLocation = formData.contact.location.trim();
-    const contactWebsite = formData.contact.website.trim();
-    const contactWebsiteLabel = formData.contact.websiteLabel.trim();
-    const websiteDisplayText = contactWebsiteLabel || contactWebsite;
-    const contactHtml = [
-        contactEmail ? `<p><strong>E-mail:</strong> ${escapeHtml(contactEmail)}</p>` : '',
-        contactPhone ? `<p><strong>Phone:</strong> ${escapeHtml(contactPhone)}</p>` : '',
-        contactLocation ? `<p><strong>Location:</strong> ${escapeHtml(contactLocation)}</p>` : '',
-        isValidHttpUrl(contactWebsite) ? `<p><strong>Website:</strong> <a href="${escapeHtml(contactWebsite)}" target="_blank" rel="noopener noreferrer">${escapeHtml(websiteDisplayText)}</a></p>` : '',
-    ].filter(Boolean).join('');
+    const contactHtml = buildPortfolioContact(formData.contact);
     const hasContact = Boolean(contactHtml);
     const hasAbout = Boolean(about || socialHtml);
 
     const hasEducationPagination = educationPages.length > 1;
     const hasSkillsPagination = skillsPages.length > 1;
     const hasExperiencePagination = experiencePages.length > 1;
+
+    const educationFilterHtml = hasEducationPagination ? `<div class="filter-row">
+            <label for="education-search">${educationFilterLabel}</label>
+            <input id="education-search" class="filter-input section-search" type="search" placeholder="${educationFilterPlaceholder}" />
+          </div>` : '';
+    const educationControlsHtml = hasEducationPagination ? `<div class="pager-controls">
+            <button type="button" class="pager-button" data-prev>${previousLabel}</button>
+            <span class="page-indicator-wrap">${pageLabel}: <span class="page-indicator"></span></span>
+            <button type="button" class="pager-button" data-next>${nextLabel}</button>
+          </div>` : '';
+    const skillsFilterHtml = hasSkillsPagination ? `<div class="filter-row">
+            <label for="skills-search">${skillsFilterLabel}</label>
+            <input id="skills-search" class="filter-input section-search" type="search" placeholder="${skillsFilterPlaceholder}" />
+          </div>` : '';
+    const skillsControlsHtml = hasSkillsPagination ? `<div class="pager-controls">
+            <button type="button" class="pager-button" data-prev>${previousLabel}</button>
+            <span class="page-indicator-wrap">${pageLabel}: <span class="page-indicator"></span></span>
+            <button type="button" class="pager-button" data-next>${nextLabel}</button>
+          </div>` : '';
+    const experienceFilterHtml = hasExperiencePagination ? `<div class="filter-row">
+            <label for="experience-search">${experienceFilterLabel}</label>
+            <input id="experience-search" class="filter-input section-search" type="search" placeholder="${experienceFilterPlaceholder}" />
+          </div>` : '';
+    const experienceControlsHtml = hasExperiencePagination ? `<div class="pager-controls">
+            <button type="button" class="pager-button" data-prev>${previousLabel}</button>
+            <span class="page-indicator-wrap">${pageLabel}: <span class="page-indicator"></span></span>
+            <button type="button" class="pager-button" data-next>${nextLabel}</button>
+          </div>` : '';
 
     return `<!doctype html>
 <html lang="${lang}" data-theme="${mode}">
@@ -306,48 +346,27 @@ h1{margin:0;font-size:clamp(1.8rem,3vw,2.6rem)}
       <section class="sections">
         ${hasEducation ? `<article class="section pager-section" data-section="education">
           <h2>${sectionEducation}</h2>
-          ${hasEducationPagination ? `<div class="filter-row">
-            <label for="education-search">${educationFilterLabel}</label>
-            <input id="education-search" class="filter-input section-search" type="search" placeholder="${educationFilterPlaceholder}" />
-          </div>` : ''}
+          ${educationFilterHtml}
           <div class="pager-body">
             ${educationHtml}
           </div>
-          ${hasEducationPagination ? `<div class="pager-controls">
-            <button type="button" class="pager-button" data-prev>${previousLabel}</button>
-            <span class="page-indicator-wrap">${pageLabel}: <span class="page-indicator"></span></span>
-            <button type="button" class="pager-button" data-next>${nextLabel}</button>
-          </div>` : ''}
+          ${educationControlsHtml}
         </article>` : ''}
         ${hasSkills ? `<article class="section pager-section" data-section="skills">
           <h2>${sectionSkills}</h2>
-          ${hasSkillsPagination ? `<div class="filter-row">
-            <label for="skills-search">${skillsFilterLabel}</label>
-            <input id="skills-search" class="filter-input section-search" type="search" placeholder="${skillsFilterPlaceholder}" />
-          </div>` : ''}
+          ${skillsFilterHtml}
           <div class="pager-body">
             ${skillsHtml}
           </div>
-          ${hasSkillsPagination ? `<div class="pager-controls">
-            <button type="button" class="pager-button" data-prev>${previousLabel}</button>
-            <span class="page-indicator-wrap">${pageLabel}: <span class="page-indicator"></span></span>
-            <button type="button" class="pager-button" data-next>${nextLabel}</button>
-          </div>` : ''}
+          ${skillsControlsHtml}
         </article>` : ''}
         ${hasExperience ? `<article class="section pager-section" data-section="experience">
           <h2>${sectionExperience}</h2>
-          ${hasExperiencePagination ? `<div class="filter-row">
-            <label for="experience-search">${experienceFilterLabel}</label>
-            <input id="experience-search" class="filter-input section-search" type="search" placeholder="${experienceFilterPlaceholder}" />
-          </div>` : ''}
+          ${experienceFilterHtml}
           <div class="pager-body">
             ${experienceHtml}
           </div>
-          ${hasExperiencePagination ? `<div class="pager-controls">
-            <button type="button" class="pager-button" data-prev>${previousLabel}</button>
-            <span class="page-indicator-wrap">${pageLabel}: <span class="page-indicator"></span></span>
-            <button type="button" class="pager-button" data-next>${nextLabel}</button>
-          </div>` : ''}
+          ${experienceControlsHtml}
         </article>` : ''}
         ${hasContact ? `<article class="section">
           <h2>${sectionContact}</h2>

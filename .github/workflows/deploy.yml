@@ -49,6 +49,12 @@ jobs:
         
       - name: Build
         run: pnpm run build
+
+      - name: Install browser
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Test browser workflows
+        run: pnpm run test:browser
         
       - name: Add .nojekyll
         run: touch out/.nojekyll

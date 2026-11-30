@@ -1,4 +1,4 @@
-import React, { InputHTMLAttributes, TextareaHTMLAttributes } from 'react';
+import React, { useId, InputHTMLAttributes, TextareaHTMLAttributes } from 'react';
 import { StyledInput, StyledTextArea, InputLabel } from './Input.styles';
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -9,8 +9,9 @@ interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
     label?: string;
 }
 
-export const Input: React.FC<InputProps> = ({ label, id, ...props }) => {
-    const inputId = id || `input-${Math.random().toString(36).substr(2, 9)}`;
+export const Input: React.FC<Readonly<InputProps>> = ({ label, id, ...props }) => {
+    const generatedId = useId();
+    const inputId = id || generatedId;
 
     return (
         <div>
@@ -20,8 +21,9 @@ export const Input: React.FC<InputProps> = ({ label, id, ...props }) => {
     );
 };
 
-export const TextArea: React.FC<TextAreaProps> = ({ label, id, ...props }) => {
-    const textareaId = id || `textarea-${Math.random().toString(36).substr(2, 9)}`;
+export const TextArea: React.FC<Readonly<TextAreaProps>> = ({ label, id, ...props }) => {
+    const generatedId = useId();
+    const textareaId = id || generatedId;
 
     return (
         <div>

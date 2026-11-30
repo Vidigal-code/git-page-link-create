@@ -2,7 +2,7 @@ const BASE = 10_000_000; // 1e7 (fits safely in JS number operations we do)
 const BASE_DIGITS = 7;
 
 function trimLeadingZerosLE(n: number[]): void {
-    while (n.length > 0 && n[n.length - 1] === 0) n.pop();
+    while (n.length > 0 && n.at(-1) === 0) n.pop();
 }
 
 function isZeroLE(n: number[]): boolean {
@@ -21,8 +21,8 @@ export function bytesToDecimalString(bytes: Uint8Array): string {
     // limbs little-endian in base BASE
     const limbs: number[] = [0];
 
-    for (let idx = 0; idx < bytes.length; idx += 1) {
-        let carry = bytes[idx];
+    for (const byte of bytes) {
+        let carry = byte;
         for (let i = 0; i < limbs.length; i += 1) {
             const x = limbs[i] * 256 + carry;
             limbs[i] = x % BASE;
@@ -35,7 +35,7 @@ export function bytesToDecimalString(bytes: Uint8Array): string {
     }
 
     // Convert limbs -> string
-    let out = String(limbs[limbs.length - 1] ?? 0);
+    let out = String(limbs.at(-1) ?? 0);
     for (let i = limbs.length - 2; i >= 0; i -= 1) {
         out += String(limbs[i]).padStart(BASE_DIGITS, '0');
     }

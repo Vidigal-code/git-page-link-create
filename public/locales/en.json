@@ -117,6 +117,13 @@
         "urlTooLong": "The transcript is too large for a safe link. Clear the chat or reduce messages."
     },
     "create": {
+        "captionsUpload": "Add captions (.vtt)",
+        "captionsLanguage": "Caption language",
+        "captionsMissing": "No captions provided. Add a WebVTT file to display captions in this local preview.",
+        "captionsLocalOnly": "Captions apply to this preview only and are not included in shared links.",
+        "captionsInvalid": "Choose a valid WebVTT file with caption cues.",
+        "captionsRemove": "Remove captions",
+        "captionsLoadError": "The browser could not load these captions.",
         "navTitle": "Create",
         "title": "Create New Link",
         "toolSelectorTitle": "Choose your tool",

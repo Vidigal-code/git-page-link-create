@@ -8,7 +8,7 @@ Static app for creating and sharing URL-based content: HTML, Markdown, tables, m
 
 ## Stack and architecture
 
-Next.js 15.5.12 Pages Router, React 19.2.4, TypeScript 5.9.3 and styled-components 6.3.11 (resolved in pnpm-lock.yaml). `output: "export"` generates `out/`. Pako compresses, Marked parses Markdown, sanitize-html filters rendered Markdown and DOCX, PapaParse/XLSX read tables, Mammoth reads DOCX, JSZip handles archives and qrcode generates codes. `src/pages` contains route entries; `features`, `entities`, `widgets` and `shared` separate workflows, domain contracts, composed UI and reusable utilities.
+Next.js 15.5.29 Pages Router, React 19.2.9, TypeScript 5.9.3 and styled-components 6.3.11 (resolved in pnpm-lock.yaml). `output: "export"` generates `out/`. Pako compresses, Marked parses Markdown, sanitize-html filters rendered Markdown and DOCX, PapaParse/XLSX read tables, Mammoth reads DOCX, JSZip handles archives and qrcode generates codes. `src/pages` contains route entries; `features`, `entities`, `widgets` and `shared` separate workflows, domain contracts, composed UI and reusable utilities.
 
 ```mermaid
 flowchart LR
@@ -42,6 +42,10 @@ Markdown and converted DOCX are filtered with a shared sanitize-html policy befo
 Use Node.js 22.20 or Node.js 24 for development; CI uses Node.js 24. The dependency graph requires at least Node.js 22.12.0.
 
 Install with `pnpm install --frozen-lockfile`; use `pnpm run dev` for development and `pnpm run build` for static export. The `export` and `deploy` scripts delegate to the build; they do not upload files. `next export` was removed in Next.js 14, and `next start` does not serve an `output: "export"` application: serve `out/` with a static host at the configured base path. Run `pnpm test`, `pnpm run lint` and `pnpm run type-check`. CI runs these checks before building and publishing; type errors also fail the build. ESLint remains a separate explicit check. A push to `main` triggers `deploy.yml` and republishes the application. Check Unicode, malformed payloads, deep links and untrusted documents before publishing.
+
+Run `pnpm run test:coverage` to generate `coverage/lcov.info` with c8. For browser checks, build first, install Chromium with `pnpm exec playwright install chromium`, then run `pnpm run test:browser`. Playwright serves the exported `out/` directory and checks hash navigation, sanitization and local caption handling in Chromium. The deployment workflow runs the unit suite, lint, type checking and build, then installs Chromium with its system dependencies and requires the browser suite to pass before uploading the site. Unit and component tests use the automatic React JSX runtime through `tests/tsconfig.json`.
+
+Next.js and React stay on their current compatible release lines with updated patch versions. SheetJS CE 0.20.3 comes from the [official SheetJS distribution](https://docs.sheetjs.com/docs/getting-started/installation/nodejs/), because the public npm `xlsx` package does not carry that release. The pnpm override selects PostCSS 8.5.34 for older PostCSS 8 dependencies, incorporating parser and source-map fixes while preserving PostCSS 8 compatibility; see the [upstream changelog](https://github.com/postcss/postcss/blob/main/CHANGELOG.md). Next.js uses its native styled-components compiler support; no separate Babel plugin is required.
 
 ## Complete reference
 

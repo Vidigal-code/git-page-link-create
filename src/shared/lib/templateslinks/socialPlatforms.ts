@@ -57,7 +57,7 @@ export function normalizeSocialLink(input: SocialLinkInput): SocialLinkInput {
     if (!rawUrl) return { ...input, url: '' };
 
     const config = SOCIAL_PLATFORMS.find((item) => item.key === input.platform);
-    let normalized = rawUrl;
+    let normalized: string;
 
     if (input.platform === 'whatsapp') {
         normalized = normalizeWhatsapp(rawUrl);

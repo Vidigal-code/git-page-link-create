@@ -117,6 +117,13 @@
         "urlTooLong": "El historial es demasiado grande para un enlace seguro. Limpia el chat o reduce los mensajes."
     },
     "create": {
+        "captionsUpload": "Añadir subtítulos (.vtt)",
+        "captionsLanguage": "Idioma de los subtítulos",
+        "captionsMissing": "No se proporcionaron subtítulos. Añade un archivo WebVTT para mostrarlos en esta vista previa local.",
+        "captionsLocalOnly": "Los subtítulos solo se aplican a esta vista previa y no se incluyen en los enlaces compartidos.",
+        "captionsInvalid": "Elige un archivo WebVTT válido con segmentos de subtítulos.",
+        "captionsRemove": "Eliminar subtítulos",
+        "captionsLoadError": "El navegador no pudo cargar estos subtítulos.",
         "navTitle": "Crear",
         "title": "Crear Nuevo Enlace",
         "toolSelectorTitle": "Elige tu herramienta",

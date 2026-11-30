@@ -104,7 +104,10 @@ export function OfficeToolCard({
     getViewerUrl,
     isValidUrl,
     officeFile,
-}: OfficeToolCardProps) {
+}: Readonly<OfficeToolCardProps>) {
+    const sourcePreview = officeSourceUrl && isValidUrl(officeSourceUrl)
+        ? <OfficeFrame title={title} src={getViewerUrl(officeSourceUrl)} />
+        : <OfficePlaceholder>{previewHint}</OfficePlaceholder>;
     return (
         <Card title={title}>
             <OfficeSection>
@@ -150,14 +153,7 @@ export function OfficeToolCard({
                                 {uploadedReadyLabel}
                             </div>
                         </div>
-                    ) : officeSourceUrl && isValidUrl(officeSourceUrl) ? (
-                        <OfficeFrame
-                            title={title}
-                            src={getViewerUrl(officeSourceUrl)}
-                        />
-                    ) : (
-                        <OfficePlaceholder>{previewHint}</OfficePlaceholder>
-                    )}
+                    ) : sourcePreview}
                 </OfficePreview>
                 <ButtonGroup>
                     <Button

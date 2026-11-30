@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { StyledSelect, SelectLabel, SelectWrapper, SelectIcon } from './Select.styles';
 
 interface SelectOption {
@@ -12,12 +12,14 @@ interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
     configKey?: 'languageSelect' | 'themeSelect';
 }
 
-export const Select: React.FC<SelectProps> = ({ options, label, configKey, ...props }) => {
+export const Select: React.FC<Readonly<SelectProps>> = ({ options, label, configKey, id, ...props }) => {
+    const generatedId = useId();
+    const selectId = id || generatedId;
     return (
         <div>
-            {label && <SelectLabel>{label}</SelectLabel>}
+            {label && <SelectLabel htmlFor={selectId}>{label}</SelectLabel>}
             <SelectWrapper>
-                <StyledSelect $configKey={configKey} {...props}>
+                <StyledSelect id={selectId} $configKey={configKey} {...props}>
                     {options.map((option) => (
                         <option
                             key={option.value}

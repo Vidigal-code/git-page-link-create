@@ -12,6 +12,12 @@ Markdown e DOCX convertido passam por uma política compartilhada de sanitize-ht
 
 Links aceitam os esquemas HTTP, HTTPS, mailto e tel, além de URLs relativas. Imagens preservam fontes HTTP/HTTPS e relativas; imagens data inline ficam limitadas a PNG, JPEG, GIF, WebP, AVIF e BMP em base64. Imagens data de SVG e HTML são removidas. As prévias de templates também usam sandbox sem acesso de mesma origem.
 
+## Navegação e prévias de mídia acessíveis
+
+Os visualizadores `/r` e `/ra` respondem a mudanças do hash e à navegação de voltar/avançar do navegador. Substituir ou remover um payload limpa o conteúdo anterior. Valores de tabelas aparecem como texto, inclusive linhas repetidas e células com conteúdo parecido com HTML.
+
+As prévias de áudio e vídeo em `/create` aceitam um arquivo local de legendas `.vtt`. É possível escolher o idioma, substituir ou remover as legendas sem alterar a mídia. O navegador carrega a faixa; arquivos inválidos e falhas de carregamento exibem um erro. A prévia de áudio também mostra a legenda ativa em texto. As legendas pertencem somente à prévia local e não entram nos links gerados. As URLs de objetos são liberadas ao substituir ou remover o recurso.
+
 ## Código e navegação
 
 - [src/pages/create.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/pages/create.tsx)

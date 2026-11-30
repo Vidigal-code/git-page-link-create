@@ -28,7 +28,7 @@ interface HeaderProps {
     hideThemeSelector?: boolean;
 }
 
-export const Header: React.FC<HeaderProps> = ({
+export const Header: React.FC<Readonly<HeaderProps>> = ({
     currentTheme,
     availableThemes,
     onThemeChange,
@@ -46,19 +46,6 @@ export const Header: React.FC<HeaderProps> = ({
         const value = tl(key);
         return !value || value === key ? fallback : value;
     };
-    const createDropdownValue = (
-        router.pathname === '/shorturl-create'
-            ? '/shorturl-create'
-            : router.pathname === '/create-links'
-                ? '/create-links'
-                : router.pathname === '/create-jobs'
-                    ? '/create-jobs'
-                    : router.pathname === '/create-portfolio'
-                        ? '/create-portfolio'
-                        : router.pathname === '/create'
-                            ? '/create'
-                            : '__create-menu__'
-    );
     const createDropdownOptions = [
         { value: '__create-menu__', label: tlOr('create.navTitle', 'Create') },
         { value: '/create', label: tlOr('headerDropdown.createPage', 'Create Content') },
@@ -67,6 +54,9 @@ export const Header: React.FC<HeaderProps> = ({
         { value: '/create-jobs', label: tlOr('headerDropdown.createJobsPage', 'Create Jobs') },
         { value: '/create-portfolio', label: tlOr('headerDropdown.createPortfolioPage', 'Create Portfolio') },
     ];
+    const createDropdownValue = createDropdownOptions.some((option) => option.value === router.pathname)
+        ? router.pathname
+        : '__create-menu__';
 
     const toggleMobileMenu = () => {
         setIsMobileMenuOpen(!isMobileMenuOpen);

@@ -3,11 +3,11 @@ import { buildRichTextFontsCss, formatRichTextHtml } from '@/shared/lib/richText
 
 function escapeHtml(value: string): string {
     return value
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
 }
 
 function isValidHttpUrl(value: string): boolean {
@@ -21,8 +21,12 @@ function isValidHttpUrl(value: string): boolean {
 }
 
 function isValidEmail(value: string): boolean {
-    if (!value) return false;
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+    const normalized = value.trim();
+    const parts = normalized.split('@');
+    if (parts.length !== 2 || !parts[0] || /\s/.test(normalized)) return false;
+    const domain = parts[1];
+    const dot = domain.lastIndexOf('.');
+    return dot > 0 && dot < domain.length - 1;
 }
 
 function normalizeWhatsAppUrl(value: string): string {
@@ -57,41 +61,40 @@ function parseFlexibleNumber(raw: string): number | null {
     const cleaned = normalized.replace(/[^\d,.-]/g, '');
     if (!cleaned) return null;
 
-    const commaIndex = cleaned.lastIndexOf(',');
-    const dotIndex = cleaned.lastIndexOf('.');
-    let canonical = cleaned;
-
-    if (commaIndex !== -1 && dotIndex !== -1) {
-        if (commaIndex > dotIndex) {
-            canonical = cleaned.replace(/\./g, '').replace(',', '.');
-        } else {
-            canonical = cleaned.replace(/,/g, '');
-        }
-    } else if (commaIndex !== -1) {
-        const commaCount = (cleaned.match(/,/g) || []).length;
-        const decimalDigits = cleaned.length - commaIndex - 1;
-        canonical = commaCount === 1 && decimalDigits <= 2
-            ? cleaned.replace(',', '.')
-            : cleaned.replace(/,/g, '');
-    } else if (dotIndex !== -1) {
-        const dotCount = (cleaned.match(/\./g) || []).length;
-        const decimalDigits = cleaned.length - dotIndex - 1;
-        canonical = dotCount === 1 && decimalDigits <= 2
-            ? cleaned
-            : cleaned.replace(/\./g, '');
-    }
+    const canonical = normalizeNumberSeparators(cleaned);
 
     const parsed = Number(canonical);
     return Number.isFinite(parsed) ? parsed : null;
 }
 
+function normalizeNumberSeparators(value: string): string {
+    const comma = value.lastIndexOf(',');
+    const dot = value.lastIndexOf('.');
+    if (comma !== -1 && dot !== -1) {
+        return comma > dot ? value.replaceAll('.', '').replace(',', '.') : value.replaceAll(',', '');
+    }
+    if (comma !== -1) return normalizeSingleSeparator(value, ',');
+    if (dot !== -1) return normalizeSingleSeparator(value, '.');
+    return value;
+}
+
+function normalizeSingleSeparator(value: string, separator: ',' | '.'): string {
+    const first = value.indexOf(separator);
+    const last = value.lastIndexOf(separator);
+    const decimalDigits = value.length - last - 1;
+    if (first === last && decimalDigits <= 2) return value.replace(separator, '.');
+    return value.replaceAll(separator, '');
+}
+
+const NUMBER_LOCALES = { pt: 'pt-BR', es: 'es-ES', en: 'en-US' } as const;
+const MAX_JOB_TAGS = 30;
+
 function formatSalaryDisplay(
-    salaryRaw: string,
-    currency: JobSalaryCurrency,
-    customCurrency: string,
+    formData: Pick<JobTemplateFormData, 'salary' | 'salaryCurrency' | 'salaryCustomCurrency'>,
     locale: string,
 ): string {
-    const raw = salaryRaw.trim();
+    const { salaryCurrency: currency, salaryCustomCurrency: customCurrency } = formData;
+    const raw = formData.salary.trim();
     if (!raw) return '';
     const parsed = parseFlexibleNumber(raw);
     if (parsed === null) return raw;
@@ -170,12 +173,7 @@ export function buildJobTemplateHtml(
     const workModel = escapeHtml(resolveWorkModelLabel(formData.workModel, formData.customWorkModel, workModels));
     const contractModel = formData.contractModel.trim();
     const workSchedule = formData.workSchedule.trim();
-    const salaryDisplay = formatSalaryDisplay(
-        formData.salary,
-        formData.salaryCurrency,
-        formData.salaryCustomCurrency,
-        lang === 'pt' ? 'pt-BR' : lang === 'es' ? 'es-ES' : 'en-US',
-    );
+    const salaryDisplay = formatSalaryDisplay(formData, NUMBER_LOCALES[lang]);
     const applyUrl = isValidHttpUrl(formData.applyUrl) ? escapeHtml(formData.applyUrl) : '';
     const applyLabel = escapeHtml(formData.applyLabel.trim() || applyNowLabel);
     const companyWebsiteUrl = isValidHttpUrl(formData.companyWebsiteUrl)
@@ -186,6 +184,8 @@ export function buildJobTemplateHtml(
     const recruiterEmailUrl = isValidEmail(recruiterEmail)
         ? `mailto:${encodeURIComponent(recruiterEmail)}`
         : '';
+    const recruiterWhatsappHtml = recruiterWhatsapp ? `<a class="contact-link" href="${escapeHtml(recruiterWhatsapp)}" target="_blank" rel="noopener noreferrer">${escapeHtml(recruiterWhatsappLabel)}</a>` : '';
+    const recruiterEmailHtml = recruiterEmailUrl ? `<a class="contact-link" href="${escapeHtml(recruiterEmailUrl)}">${escapeHtml(recruiterEmailLabel)}</a>` : '';
     const hasContact = Boolean(recruiterWhatsapp || recruiterEmailUrl);
     const coverImage = isValidHttpUrl(formData.coverImageUrl)
         ? `<div class="cover-media"><img class="cover-image" src="${escapeHtml(formData.coverImageUrl)}" alt="${title}" loading="lazy" /></div>`
@@ -193,7 +193,7 @@ export function buildJobTemplateHtml(
     const tags = formData.tags
         .map((tag) => tag.trim())
         .filter(Boolean)
-        .slice(0, 30);
+        .slice(0, MAX_JOB_TAGS);
     const tagsHtml = tags.map((tag) => `<span class="tag-item">${escapeHtml(tag)}</span>`).join('');
     const tagsSection = tags.length
         ? `<section class="tags">
@@ -377,8 +377,8 @@ ${buildRichTextFontsCss()}
       ${hasContact ? `<section class="contact">
         <p class="contact-title">${escapeHtml(contactTitle)}</p>
         <div class="contact-actions">
-          ${recruiterWhatsapp ? `<a class="contact-link" href="${escapeHtml(recruiterWhatsapp)}" target="_blank" rel="noopener noreferrer">${escapeHtml(recruiterWhatsappLabel)}</a>` : ''}
-          ${recruiterEmailUrl ? `<a class="contact-link" href="${escapeHtml(recruiterEmailUrl)}">${escapeHtml(recruiterEmailLabel)}</a>` : ''}
+          ${recruiterWhatsappHtml}
+          ${recruiterEmailHtml}
         </div>
       </section>` : ''}
       ${tagsSection}

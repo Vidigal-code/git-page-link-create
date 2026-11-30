@@ -22,8 +22,10 @@ export function buildShortUrlCandidates(params: {
         if (canUsePathTransport(generatedToken)) {
             const atPathShort = withBasePath(`/s/${generatedToken}`);
             const atPathLong = withBasePath(`/shorturl/${generatedToken}`);
-            candidates.push({ token: generatedToken, link: `${origin}${atPathShort}${silentFlagSuffix}` });
-            candidates.push({ token: generatedToken, link: `${origin}${atPathLong}${silentFlagSuffix}` });
+            candidates.push(
+                { token: generatedToken, link: `${origin}${atPathShort}${silentFlagSuffix}` },
+                { token: generatedToken, link: `${origin}${atPathLong}${silentFlagSuffix}` },
+            );
         }
 
         const atHashPath = withBasePath(`/shorturl/${silentFlagSuffix}#c=${generatedToken}`);
@@ -37,8 +39,10 @@ export function buildShortUrlCandidates(params: {
         if (canUsePathTransport(ref)) {
             const refPathShort = withBasePath(`/s/${ref}`);
             const refPathLong = withBasePath(`/shorturl/${ref}`);
-            candidates.push({ token: ref, link: `${origin}${refPathShort}${silentFlagSuffix}` });
-            candidates.push({ token: ref, link: `${origin}${refPathLong}${silentFlagSuffix}` });
+            candidates.push(
+                { token: ref, link: `${origin}${refPathShort}${silentFlagSuffix}` },
+                { token: ref, link: `${origin}${refPathLong}${silentFlagSuffix}` },
+            );
         }
 
         const refHashPath = withBasePath(`/shorturl/${silentFlagSuffix}#c=${ref}`);
@@ -46,7 +50,7 @@ export function buildShortUrlCandidates(params: {
 
         if (instantRenderer) {
             const decoded = decodeRefCode(ref);
-            if (decoded && decoded.kind === 'path') {
+            if (decoded?.kind === 'path') {
                 candidates.push({ token: ref, link: `${origin}${decoded.path}` });
             }
         }

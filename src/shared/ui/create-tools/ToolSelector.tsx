@@ -15,7 +15,7 @@ interface ToolSelectorProps {
     onChange: (value: string) => void;
 }
 
-export function ToolSelector({ title, label, value, options, onChange }: ToolSelectorProps) {
+export function ToolSelector({ title, label, value, options, onChange }: Readonly<ToolSelectorProps>) {
     return (
         <ToolSelectorWrapper>
             <ToolSelectorText>{title}</ToolSelectorText>

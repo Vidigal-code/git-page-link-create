@@ -13,16 +13,17 @@ Use Node.js 22.20 ou Node.js 24 no desenvolvimento; a CI usa Node.js 24. As depe
 | `jszip` | `^3.10.1` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
 | `mammoth` | `^1.11.0` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
 | `marked` | `^15.0.7` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
-| `next` | `^15.1.7` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
+| `next` | `~15.5.29` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
 | `pako` | `^2.1.0` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
 | `papaparse` | `^5.5.3` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
 | `qrcode` | `^1.5.4` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
-| `react` | `^19.0.0` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
-| `react-dom` | `^19.0.0` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
+| `react` | `~19.2.9` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
+| `react-dom` | `~19.2.9` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
 | `react-icons` | `^5.4.0` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
 | `sanitize-html` | `^2.18.2` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
 | `styled-components` | `^6.3.11` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
-| `xlsx` | `^0.18.5` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
+| `xlsx` | `https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / dependencies |
+| `@playwright/test` | `1.60.0` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / devDependencies |
 | `@types/node` | `^22.13.4` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / devDependencies |
 | `@types/pako` | `^2.0.4` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / devDependencies |
 | `@types/papaparse` | `^5.5.2` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / devDependencies |
@@ -30,13 +31,17 @@ Use Node.js 22.20 ou Node.js 24 no desenvolvimento; a CI usa Node.js 24. As depe
 | `@types/react` | `^19.0.8` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / devDependencies |
 | `@types/react-dom` | `^19.0.3` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / devDependencies |
 | `@types/sanitize-html` | `^2.16.2` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / devDependencies |
-| `babel-plugin-styled-components` | `^2.1.4` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / devDependencies |
-| `eslint` | `^9.20.1` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / devDependencies |
-| `eslint-config-next` | `^15.1.7` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / devDependencies |
-| `tsx` | `^4.21.0` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / devDependencies |
+| `c8` | `12.0.0` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / devDependencies |
+| `eslint` | `^9.39.5` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / devDependencies |
+| `eslint-config-next` | `~15.5.29` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / devDependencies |
+| `tsx` | `^4.23.15` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / devDependencies |
 | `typescript` | `^5.7.3` | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) / devDependencies |
 
-A stack resolvida é Next.js 15.5.12, React 19.2.4, TypeScript 5.9.3 e styled-components 6.3.11. O lockfile é a fonte de verdade das versões instaladas.
+A stack resolvida é Next.js 15.5.29, React 19.2.9, TypeScript 5.9.3 e styled-components 6.3.11. O lockfile é a fonte de verdade das versões instaladas.
+
+Next.js e React permanecem nas linhas de versões compatíveis do projeto, com patches atualizados. SheetJS CE 0.20.3 vem da [distribuição oficial do SheetJS](https://docs.sheetjs.com/docs/getting-started/installation/nodejs/), pois o pacote público `xlsx` no npm não oferece essa versão. O override do pnpm seleciona PostCSS 8.5.34 para dependências anteriores de PostCSS 8, incluindo correções do parser e de source maps e preservando a compatibilidade com PostCSS 8; consulte o [changelog oficial](https://github.com/postcss/postcss/blob/main/CHANGELOG.md). O Next.js usa o suporte nativo do compilador a styled-components; não é necessário um plugin Babel separado.
+
+Os demais overrides do pnpm são limitados às versões afetadas das dependências de padrões de arquivos usadas pela cobertura e pelo lint. As entradas específicas de `test-exclude` e `@typescript-eslint/typescript-estree` restringem o alcance da mudança; testes preservam o comportamento de inclusão, exclusão e padrões negados. Revise esses overrides em relação às versões oficiais ao atualizar as ferramentas.
 
 ## Comandos disponíveis
 
@@ -49,9 +54,15 @@ A stack resolvida é Next.js 15.5.12, React 19.2.4, TypeScript 5.9.3 e styled-co
 | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) | `start` | `next start` |
 | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) | `lint` | `eslint .` |
 | [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) | `type-check` | `tsc --noEmit` |
-| [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) | `test` | `node --import tsx --test "tests/**/*.test.ts"` |
+| [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) | `test` | `tsx --tsconfig tests/tsconfig.json --test "tests/**/*.test.ts"` |
+| [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) | `test:browser` | `playwright test` |
+| [package.json](https://github.com/Vidigal-code/git-page-link-create/blob/main/package.json) | `test:coverage` | `c8 --all --src src --include "src/**/*.{ts,tsx}" --reporter=lcov --reporter=text tsx --tsconfig tests/tsconfig.json --test "tests/**/*.test.ts"` |
 
 `build` gera `out/` com `output: "export"`. `export` e `deploy` delegam a esse build e não publicam. `start` ainda aponta para `next start`, inadequado para exportação estática; sirva `out/` em uma hospedagem estática no caminho base configurado. A CI usa lockfile congelado e executa testes, lint e checagem de tipos antes de gerar e enviar o site.
+
+Execute `pnpm run test:coverage` para gerar `coverage/lcov.info` com c8. Para verificar no navegador, gere o build, instale o Chromium com `pnpm exec playwright install chromium` e execute `pnpm run test:browser`. O Playwright serve o diretório exportado `out/` e verifica navegação por hash, sanitização e legendas locais no Chromium. O workflow de publicação executa a suíte unitária, lint, verificação de tipos e build; depois instala o Chromium com as dependências de sistema e exige a aprovação da suíte de navegador antes de enviar o site. Testes unitários e de componentes usam o runtime JSX automático do React por meio de `tests/tsconfig.json`.
+
+Os testes de navegador aceitam `E2E_PORT`, `E2E_OUTPUT_DIR`, `E2E_BASE_PATH` e `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`. Os padrões estão em `tests/browser/server-config.ts` e `playwright.config.ts`. Use a mesma rota base do build exportado; o caminho de um executável de navegador personalizado é opcional.
 
 ## Rotas HTTP
 
@@ -93,11 +104,35 @@ A configuração pública de build é definida por `next.config.js` e consumida 
 
 ## Testes existentes
 
+- [tests/binary-codecs.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/binary-codecs.test.ts)
+- [tests/browser/media-captions.spec.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/browser/media-captions.spec.ts)
+- [tests/browser/office-document.spec.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/browser/office-document.spec.ts)
+- [tests/browser/renderer-navigation.spec.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/browser/renderer-navigation.spec.ts)
+- [tests/chat-validation.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/chat-validation.test.ts)
 - [tests/content-contracts.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/content-contracts.test.ts)
 - [tests/content-html.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/content-html.test.ts)
+- [tests/content-preview.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/content-preview.test.ts)
+- [tests/create-captions.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/create-captions.test.ts)
+- [tests/create-file-reading.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/create-file-reading.test.ts)
+- [tests/create-recovery.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/create-recovery.test.ts)
+- [tests/data-table.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/data-table.test.ts)
+- [tests/data-url-types.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/data-url-types.test.ts)
+- [tests/hashing.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/hashing.test.ts)
+- [tests/image-compression.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/image-compression.test.ts)
+- [tests/input-accessibility.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/input-accessibility.test.ts)
+- [tests/link-button.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/link-button.test.ts)
+- [tests/media-content.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/media-content.test.ts)
+- [tests/media-preview.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/media-preview.test.ts)
+- [tests/office-document-contracts.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/office-document-contracts.test.ts)
 - [tests/office-rendering.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/office-rendering.test.ts)
+- [tests/recovery-contracts.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/recovery-contracts.test.ts)
+- [tests/reference-links.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/reference-links.test.ts)
+- [tests/render-pages.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/render-pages.test.ts)
 - [tests/richtext-formatting.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/richtext-formatting.test.ts)
+- [tests/select-accessibility.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/select-accessibility.test.ts)
 - [tests/shorturl-contracts.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/shorturl-contracts.test.ts)
+- [tests/table-content.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/table-content.test.ts)
+- [tests/template-output.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/template-output.test.ts)
 - [tests/template-preview.test.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/tests/template-preview.test.ts)
 
 ## Manutenção da documentação e MCP local

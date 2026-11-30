@@ -18,7 +18,8 @@ import { decodeAudioDataUrl } from '@/shared/lib/audio';
 import { decodeImageDataUrl } from '@/shared/lib/image';
 import { decodePdfDataUrl } from '@/shared/lib/pdf';
 import { decodeVideoDataUrl } from '@/shared/lib/video';
-import { decompress, decompressBytes } from '@/shared/lib/compression';
+import { decompressBytes } from '@/shared/lib/compression';
+import { base64ToUint8Array } from '@/shared/lib/base64';
 
 const SUPPORTED_PREFIX_TYPES = new Set([
     'html',
@@ -106,240 +107,163 @@ function extractDataFromUrlOrSelf(value: string): string {
     return cleaned;
 }
 
-function tryDecodeCompactBytesForAssumedType(payload: string, assumedType: string): { bytes: Uint8Array; mimeType: string } | null {
+const MIME_TYPES: Readonly<Record<string, string>> = {
+    'application/pdf': 'pdf',
+    'video/mp4': 'video',
+    'video/webm': 'video',
+    'video/x-matroska': 'video',
+    'audio/mpeg': 'audio',
+    'audio/mp3': 'audio',
+    'audio/wav': 'audio',
+    'audio/ogg': 'audio',
+    'image/png': 'image',
+    'image/jpeg': 'image',
+    'image/jpg': 'image',
+    'image/gif': 'image',
+    'image/svg+xml': 'image',
+    'text/html': 'html',
+    'text/markdown': 'md',
+    'text/csv': 'csv',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx',
+    'application/vnd.ms-excel': 'xlsx',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
+    'application/msword': 'doc',
+    'application/vnd.openxmlformats-officedocument.presentationml.presentation': 'pptx',
+    'application/vnd.ms-powerpoint': 'pptx',
+    'text/plain': 'txt',
+};
+
+interface CompactMedia {
+    bytes?: Uint8Array;
+    mimeType?: string;
+}
+
+const COMPACT_DECODERS: Readonly<Record<string, { decode: (value: string) => CompactMedia; mimeType: string }>> = {
+    pdf: { decode: decodePdfDataUrl, mimeType: 'application/pdf' },
+    image: { decode: decodeImageDataUrl, mimeType: 'image/png' },
+    video: { decode: decodeVideoDataUrl, mimeType: 'video/mp4' },
+    audio: { decode: decodeAudioDataUrl, mimeType: 'audio/mpeg' },
+};
+
+const BINARY_SIGNATURES = [
+    { signature: [0x25, 0x50, 0x44, 0x46, 0x2d], offset: 0, type: 'pdf', mimeType: 'application/pdf' },
+    { signature: [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], offset: 0, type: 'image', mimeType: 'image/png' },
+    { signature: [0xff, 0xd8, 0xff], offset: 0, type: 'image', mimeType: 'image/jpeg' },
+    { signature: [0x47, 0x49, 0x46, 0x38, 0x37, 0x61], offset: 0, type: 'image', mimeType: 'image/gif' },
+    { signature: [0x47, 0x49, 0x46, 0x38, 0x39, 0x61], offset: 0, type: 'image', mimeType: 'image/gif' },
+    { signature: [0x66, 0x74, 0x79, 0x70], offset: 4, type: 'video', mimeType: 'video/mp4' },
+    { signature: [0x1a, 0x45, 0xdf, 0xa3], offset: 0, type: 'video', mimeType: 'video/webm' },
+    { signature: [0x4f, 0x67, 0x67, 0x53], offset: 0, type: 'audio', mimeType: 'audio/ogg' },
+    { signature: [0x52, 0x49, 0x46, 0x46, null, null, null, null, 0x57, 0x41, 0x56, 0x45], offset: 0, type: 'audio', mimeType: 'audio/wav' },
+    { signature: [0x50, 0x4b, 0x03, 0x04], offset: 0, type: 'xlsx', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+] as const;
+
+const TEXT_MIME_TYPES: Readonly<Record<string, string>> = {
+    html: 'text/html', md: 'text/markdown', csv: 'text/csv', txt: 'text/plain',
+};
+const MIN_COMPACT_PAYLOAD_LENGTH = 8;
+
+function toCompactPayload(payload: string): string {
     const trimmed = payload.trim();
-    const candidate = trimmed.startsWith('b-')
-        ? trimmed
-        : /^[a-zA-Z0-9\-_]+$/.test(trimmed) && trimmed.length >= 8
-            ? `b-${trimmed}`
-            : '';
+    if (trimmed.startsWith('b-')) return trimmed;
+    if (/^[a-zA-Z0-9\-_]+$/.test(trimmed) && trimmed.length >= MIN_COMPACT_PAYLOAD_LENGTH) return `b-${trimmed}`;
+    return '';
+}
 
+function tryDecodeCompactMedia(payload: string, type: string): RecoveryInfo | null {
+    const decoder = COMPACT_DECODERS[type];
+    if (!decoder) return null;
+    const candidate = toCompactPayload(payload);
     if (!candidate) return null;
-
     try {
-        if (assumedType === 'pdf') {
-            const decoded = decodePdfDataUrl(candidate);
-            return decoded.bytes ? { bytes: decoded.bytes, mimeType: 'application/pdf' } : null;
-        }
-        if (assumedType === 'image') {
-            const decoded = decodeImageDataUrl(candidate);
-            return decoded.bytes ? { bytes: decoded.bytes, mimeType: decoded.mimeType || 'image/png' } : null;
-        }
-        if (assumedType === 'video') {
-            const decoded = decodeVideoDataUrl(candidate);
-            return decoded.bytes ? { bytes: decoded.bytes, mimeType: decoded.mimeType || 'video/mp4' } : null;
-        }
-        if (assumedType === 'audio') {
-            const decoded = decodeAudioDataUrl(candidate);
-            return decoded.bytes ? { bytes: decoded.bytes, mimeType: decoded.mimeType || 'audio/mpeg' } : null;
-        }
-        return null;
+        const decoded = decoder.decode(candidate);
+        if (!decoded.bytes) return null;
+        return { type, data: decoded.bytes, mimeType: decoded.mimeType || decoder.mimeType, isCompressed: false };
     } catch {
         return null;
     }
 }
 
-/**
- * Extracts the recovery type and data from a hash or a full URL.
- * Supports both "type-compressed" and direct Data URLs.
- */
+function decodeUrlEncoding(value: string): string {
+    try {
+        return value.includes('%') ? decodeURIComponent(value) : value;
+    } catch {
+        // A legacy raw payload may include a literal percent sign rather than URL encoding.
+        return value;
+    }
+}
+
+function parseDataUrl(value: string): RecoveryInfo | null {
+    const match = /^data:([a-zA-Z0-9.+-]+\/[a-zA-Z0-9.+-]+);base64,(.*)$/.exec(value);
+    if (!match) return null;
+    const mimeType = match[1];
+    const type = MIME_TYPES[mimeType] || (mimeType.startsWith('image/') ? 'image' : 'txt');
+    try {
+        return { type, data: base64ToUint8Array(match[2]), isCompressed: false, mimeType };
+    } catch {
+        return null;
+    }
+}
+
 export function parseRecoveryHash(hash: string): RecoveryInfo | null {
-    let cleaned = hash.trim();
-
-    // Support full URLs (fragment or query param)
-    if (cleaned.includes('#d=')) {
-        cleaned = extractDataParam(cleaned, '#d=');
-    } else if (cleaned.includes('#data=')) {
-        cleaned = extractDataParam(cleaned, '#data=');
-    } else if (cleaned.includes('?d=')) {
-        cleaned = extractDataParam(cleaned, '?d=');
-    } else if (cleaned.includes('?data=')) {
-        cleaned = extractDataParam(cleaned, '?data=');
-    }
-
-    // Handle potential URL encoding
-    let decodedValue = cleaned;
-    try {
-        if (cleaned.includes('%')) {
-            decodedValue = decodeURIComponent(cleaned);
-        }
-    } catch {
-        // Ignore decoding errors
-    }
-
-    // Case 1: Direct Data URL (data:mime/type;base64,...)
-    if (decodedValue.startsWith('data:')) {
-        const match = /^data:([a-zA-Z0-9.+-]+\/[a-zA-Z0-9.+-]+);base64,(.*)$/.exec(decodedValue);
-        if (match) {
-            const mimeType = match[1];
-            const base64Content = match[2];
-
-            // Map MIME to type
-            const typeMapping: Record<string, string> = {
-                'application/pdf': 'pdf',
-                'video/mp4': 'video',
-                'video/webm': 'video',
-                'video/x-matroska': 'video',
-                'audio/mpeg': 'audio',
-                'audio/mp3': 'audio',
-                'audio/wav': 'audio',
-                'audio/ogg': 'audio',
-                'image/png': 'image',
-                'image/jpeg': 'image',
-                'image/jpg': 'image',
-                'image/gif': 'image',
-                'image/svg+xml': 'image',
-                'text/html': 'html',
-                'text/markdown': 'md',
-                'text/csv': 'csv',
-                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx',
-                'application/vnd.ms-excel': 'xlsx',
-                'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
-                'application/msword': 'doc',
-                'application/vnd.openxmlformats-officedocument.presentationml.presentation': 'pptx',
-                'application/vnd.ms-powerpoint': 'pptx',
-                'text/plain': 'txt',
-            };
-
-            const type = typeMapping[mimeType] || (mimeType.startsWith('image/') ? 'image' : 'txt');
-
-            // Convert base64 to Uint8Array
-            try {
-                const binString = atob(base64Content);
-                const bytes = new Uint8Array(binString.length);
-                for (let i = 0; i < binString.length; i++) {
-                    bytes[i] = binString.charCodeAt(i);
-                }
-                return { type, data: bytes, isCompressed: false, mimeType };
-            } catch {
-                return null;
-            }
-        }
-    }
-
-    // Case 2: Prefix-compressed format (type-compressedData)
-    const separatorIndex = decodedValue.indexOf('-');
-    if (separatorIndex !== -1) {
-        let type = decodedValue.substring(0, separatorIndex).trim();
-        const compressedData = stripAllWhitespace(decodedValue.substring(separatorIndex + 1));
-
-        if (type && isSupportedPrefixType(type)) {
-            // Normalize 1-char codes -> full type strings
-            type = decodePlatformType(type);
-            // Allow empty compressedData for raw rendering support
-            return { type, data: compressedData || '', isCompressed: true };
-        }
-    }
-
-    return null;
+    const value = decodeUrlEncoding(extractDataFromUrlOrSelf(hash));
+    if (value.startsWith('data:')) return parseDataUrl(value);
+    const separator = value.indexOf('-');
+    if (separator === -1) return null;
+    const prefix = value.slice(0, separator).trim();
+    if (!isSupportedPrefixType(prefix)) return null;
+    return { type: decodePlatformType(prefix), data: stripAllWhitespace(value.slice(separator + 1)), isCompressed: true };
 }
 
-/**
- * More flexible parser for recovery inputs:
- * - Full URLs containing `#data=` or `?data=`
- * - `type-compressedPayload`
- * - Direct Data URLs
- * - Raw compressed payload (`H4sIA...`) if `assumedType` is provided
- */
+function containsMarkdownLink(text: string): boolean {
+    let opening = -1;
+    for (let position = 0; position < text.length; position += 1) {
+        const character = text[position];
+        if (character === '[' && opening === -1) opening = position;
+        if (character !== ']') continue;
+        if (opening !== -1 && position > opening + 1 && text[position + 1] === '(') {
+            const closing = text.indexOf(')', position + 2);
+            if (closing > position + 2) return true;
+            if (closing === -1) return false;
+        }
+        opening = -1;
+    }
+    return false;
+}
+
+function inferTextType(text: string): string {
+    if (/<\s*(!doctype|html|head|body)\b/i.test(text)) return 'html';
+    const hasHeading = text.split('\n').some((line) => /^\s*#{1,6}\s+\S/.test(line));
+    if (hasHeading || containsMarkdownLink(text)) return 'md';
+    if (text.includes(',') && text.includes('\n')) return 'csv';
+    return 'txt';
+}
+
+function parseRawCompressedContent(raw: string): RecoveryInfo | null {
+    try {
+        const bytes = decompressBytes(raw);
+        const binary = BINARY_SIGNATURES.find((entry) => bytes.length >= entry.offset + entry.signature.length
+            && entry.signature.every((byte, index) => byte === null || bytes[entry.offset + index] === byte));
+        if (binary) return { type: binary.type, data: bytes, isCompressed: false, mimeType: binary.mimeType };
+        const text = new TextDecoder().decode(bytes);
+        const type = inferTextType(text);
+        return { type, data: text, isCompressed: false, mimeType: TEXT_MIME_TYPES[type] };
+    } catch {
+        return null;
+    }
+}
+
 export function parseRecoveryInput(input: string, options: ParseRecoveryInputOptions = {}): RecoveryInfo | null {
     const parsed = parseRecoveryHash(input);
     if (parsed) return parsed;
-
-    // Normalize assumedType if user provides 1-char code
-    const assumedType = options.assumedType
-        ? decodePlatformType(options.assumedType.trim())
-        : (inferTypeFromInput(input) ? decodePlatformType(inferTypeFromInput(input)) : undefined);
-
-    // Support compact bytes payloads used by media renderers: `b-<base64url>`.
-    // Users may paste a full URL (`...#d=b-...`) or just the payload (`b-...`) or even the raw base64url part.
-    if (assumedType && ['pdf', 'image', 'video', 'audio'].includes(assumedType)) {
-        const extracted = extractDataFromUrlOrSelf(input);
-        const compact = tryDecodeCompactBytesForAssumedType(extracted, assumedType);
-        if (compact) {
-            return { type: assumedType, data: compact.bytes, isCompressed: false, mimeType: compact.mimeType };
-        }
+    const inferredType = options.assumedType?.trim() || inferTypeFromInput(input);
+    const assumedType = inferredType ? decodePlatformType(inferredType) : undefined;
+    if (assumedType) {
+        const compact = tryDecodeCompactMedia(extractDataFromUrlOrSelf(input), assumedType);
+        if (compact) return compact;
     }
-
-    // Raw compressed payload (H4sIA...) without prefix: attempt safe auto-detection (no corruption).
-    if (looksLikeGzipBase64(input)) {
-        const raw = stripAllWhitespace(input.trim());
-
-        // If we know the type, keep as compressed and let caller decompress appropriately.
-        if (assumedType) {
-            return { type: assumedType, data: raw, isCompressed: true };
-        }
-
-        // Otherwise, try to decompress as text first (most common).
-        try {
-            const text = decompress(raw);
-            // Light heuristics
-            const isHtml = /<\s*(!doctype|html|head|body)\b/i.test(text);
-            const isMarkdown = /(^|\n)\s*#{1,6}\s+\S/.test(text) || /\[[^\]]+\]\([^)]+\)/.test(text);
-            const isCsv = /,/.test(text) && /\n/.test(text);
-            const type = isHtml ? 'html' : isMarkdown ? 'md' : isCsv ? 'csv' : 'txt';
-            const mimeType = type === 'html'
-                ? 'text/html'
-                : type === 'md'
-                    ? 'text/markdown'
-                    : type === 'csv'
-                        ? 'text/csv'
-                        : 'text/plain';
-            return { type, data: text, isCompressed: false, mimeType };
-        } catch {
-            // Not text. Try bytes and infer by magic headers.
-        }
-
-        try {
-            const bytes = decompressBytes(raw);
-            const b0 = bytes[0] ?? 0;
-            const b1 = bytes[1] ?? 0;
-            const b2 = bytes[2] ?? 0;
-            const b3 = bytes[3] ?? 0;
-            const b4 = bytes[4] ?? 0;
-
-            // PDF: %PDF
-            if (b0 === 0x25 && b1 === 0x50 && b2 === 0x44 && b3 === 0x46) {
-                return { type: 'pdf', data: bytes, isCompressed: false, mimeType: 'application/pdf' };
-            }
-            // PNG
-            if (b0 === 0x89 && b1 === 0x50 && b2 === 0x4E && b3 === 0x47) {
-                return { type: 'image', data: bytes, isCompressed: false, mimeType: 'image/png' };
-            }
-            // JPEG
-            if (b0 === 0xFF && b1 === 0xD8 && b2 === 0xFF) {
-                return { type: 'image', data: bytes, isCompressed: false, mimeType: 'image/jpeg' };
-            }
-            // GIF
-            if (b0 === 0x47 && b1 === 0x49 && b2 === 0x46) {
-                return { type: 'image', data: bytes, isCompressed: false, mimeType: 'image/gif' };
-            }
-            // MP4 (ftyp at offset 4)
-            if (b4 === 0x66 && (bytes[5] ?? 0) === 0x74 && (bytes[6] ?? 0) === 0x79 && (bytes[7] ?? 0) === 0x70) {
-                return { type: 'video', data: bytes, isCompressed: false, mimeType: 'video/mp4' };
-            }
-            // WebM / Matroska (1A 45 DF A3)
-            if (b0 === 0x1A && b1 === 0x45 && b2 === 0xDF && b3 === 0xA3) {
-                return { type: 'video', data: bytes, isCompressed: false, mimeType: 'video/webm' };
-            }
-            // OGG (OggS)
-            if (b0 === 0x4F && b1 === 0x67 && b2 === 0x67 && b3 === 0x53) {
-                return { type: 'audio', data: bytes, isCompressed: false, mimeType: 'audio/ogg' };
-            }
-            // WAV (RIFF....WAVE)
-            if (b0 === 0x52 && b1 === 0x49 && b2 === 0x46 && b3 === 0x46) {
-                return { type: 'audio', data: bytes, isCompressed: false, mimeType: 'audio/wav' };
-            }
-            // ZIP-based Office formats (PK..)
-            if (b0 === 0x50 && b1 === 0x4B) {
-                // Can't reliably differentiate xlsx/docx/pptx without reading zip entries here.
-                return { type: 'xlsx', data: bytes, isCompressed: false, mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
-            }
-
-            return { type: 'txt', data: bytes, isCompressed: false, mimeType: 'application/octet-stream' };
-        } catch {
-            // fallthrough
-        }
-    }
-
-    return null;
+    if (!looksLikeGzipBase64(input)) return null;
+    const raw = stripAllWhitespace(input.trim());
+    if (assumedType) return { type: assumedType, data: raw, isCompressed: true };
+    return parseRawCompressedContent(raw);
 }

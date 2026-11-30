@@ -26,9 +26,8 @@ export type OfficeDocumentView =
     | { kind: 'unsupported'; reason: string };
 
 const EMPTY_CELL_VALUE = '';
-const XML_TEXT_TAG_PATTERN = /<(?:a|w):t[^>]*>([\s\S]*?)<\/(?:a|w):t>/gi;
+const XML_TEXT_TAG_PATTERN = /<[aw]:t[^>]*>([\s\S]*?)<\/[aw]:t>/gi;
 const XML_PARAGRAPH_BREAK_TAG_PATTERN = /<\/a:p>/gi;
-const XML_TAG_PATTERN = /<[^>]+>/g;
 const PRINTABLE_TEXT_PATTERN = /[ -~\u00a0-\uffff]{4,}/g;
 
 const DOCX_SUPPLEMENTAL_PARTS: readonly { pattern: RegExp; title: string }[] = [
@@ -48,13 +47,15 @@ function toExactArrayBuffer(bytes: Uint8Array): ArrayBuffer {
     return copied.buffer as ArrayBuffer;
 }
 
-function normalizeCellValue(value: unknown): string {
+type SpreadsheetCellValue = string | number | boolean | null | undefined;
+
+function normalizeCellValue(value: SpreadsheetCellValue): string {
     if (value === null || value === undefined) return EMPTY_CELL_VALUE;
     return String(value);
 }
 
 function worksheetToRows(sheet: XLSX.WorkSheet): string[][] {
-    const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, {
+    const rows = XLSX.utils.sheet_to_json<SpreadsheetCellValue[]>(sheet, {
         header: 1,
         raw: false,
         defval: EMPTY_CELL_VALUE,
@@ -79,17 +80,34 @@ export function readSpreadsheet(bytes: Uint8Array, type: string): OfficeSheet[] 
 
 function decodeXmlEntities(value: string): string {
     return value
-        .replace(/&lt;/g, '<')
-        .replace(/&gt;/g, '>')
-        .replace(/&amp;/g, '&')
-        .replace(/&quot;/g, '"')
-        .replace(/&apos;/g, "'");
+        .replaceAll('&lt;', '<')
+        .replaceAll('&gt;', '>')
+        .replaceAll('&amp;', '&')
+        .replaceAll('&quot;', '"')
+        .replaceAll('&apos;', "'");
 }
 
 function normalizeText(value: string): string {
     return decodeXmlEntities(value)
         .replace(/\s+/g, ' ')
         .trim();
+}
+
+function stripXmlTags(xml: string): string {
+    const parts: string[] = [];
+    let cursor = 0;
+    let opening = xml.indexOf('<');
+    while (opening !== -1) {
+        const closing = xml.indexOf('>', opening + 1);
+        if (closing === -1) break;
+        if (closing > opening + 1) {
+            parts.push(xml.slice(cursor, opening), ' ');
+            cursor = closing + 1;
+        }
+        opening = xml.indexOf('<', closing + 1);
+    }
+    parts.push(xml.slice(cursor));
+    return parts.join('');
 }
 
 function extractOpenXmlText(xml: string): string[] {
@@ -99,9 +117,7 @@ function extractOpenXmlText(xml: string): string[] {
 
     if (matches.length > 0) return matches;
 
-    return xml
-        .replace(XML_PARAGRAPH_BREAK_TAG_PATTERN, '\n')
-        .replace(XML_TAG_PATTERN, ' ')
+    return stripXmlTags(xml.replace(XML_PARAGRAPH_BREAK_TAG_PATTERN, '\n'))
         .split('\n')
         .map(normalizeText)
         .filter(Boolean);
@@ -109,11 +125,11 @@ function extractOpenXmlText(xml: string): string[] {
 
 function escapeHtml(value: string): string {
     return value
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
 }
 
 function buildSupplementalSectionHtml(title: string, texts: string[]): string {
@@ -135,8 +151,12 @@ async function readDocxSupplementalHtml(bytes: Uint8Array): Promise<string> {
 }
 
 function getOpenXmlPartIndex(path: string): number {
-    const match = path.match(/(\d+)\.xml$/);
-    return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
+    const extension = '.xml';
+    if (!path.endsWith(extension)) return Number.MAX_SAFE_INTEGER;
+    const name = path.slice(0, -extension.length);
+    let digitStart = name.length;
+    while (digitStart > 0 && /\d/.test(name[digitStart - 1])) digitStart -= 1;
+    return digitStart < name.length ? Number(name.slice(digitStart)) : Number.MAX_SAFE_INTEGER;
 }
 
 function sortOpenXmlPartPaths(paths: string[]): string[] {

@@ -6,7 +6,6 @@ import { Select } from '@/shared/ui/Select';
 import { safeOpenUrl } from '@/shared/lib/browser';
 import {
     AudioPlaceholder,
-    AudioPlayer,
     AudioPreview,
     AudioSection,
     ButtonGroup,
@@ -25,6 +24,7 @@ interface AudioToolCardProps {
     description: string;
     uploadLabel: string;
     previewHint: string;
+    previewNode: React.ReactNode;
     compressLabel: string;
     urlLabel: string;
     urlPlaceholder: string;
@@ -79,6 +79,7 @@ export function AudioToolCard({
     description,
     uploadLabel,
     previewHint,
+    previewNode,
     compressLabel,
     urlLabel,
     urlPlaceholder,
@@ -124,7 +125,7 @@ export function AudioToolCard({
     recordingError,
     onStartRecording,
     onStopRecording,
-}: AudioToolCardProps) {
+}: Readonly<AudioToolCardProps>) {
     return (
         <Card title={title}>
             <AudioSection>
@@ -182,7 +183,7 @@ export function AudioToolCard({
                 </FileInputLabel>
                 <AudioPreview>
                     {audioDataUrl ? (
-                        <AudioPlayer controls src={audioDataUrl} />
+                        previewNode
                     ) : (
                         <AudioPlaceholder>{previewHint}</AudioPlaceholder>
                     )}

@@ -35,7 +35,7 @@ export function downloadFile(content: string | Uint8Array, filename: string, typ
         link.click();
 
         // Cleanup
-        document.body.removeChild(link);
+        link.remove();
         URL.revokeObjectURL(url);
     } catch {
         throw new Error('Failed to download file');

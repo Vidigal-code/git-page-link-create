@@ -25,10 +25,9 @@ export function compressBytes(bytes: Uint8Array): string {
         const base64 = uint8ArrayToBase64(compressed);
 
         // Make URL safe: + -> -, / -> _, remove =
-        return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        return base64.replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
     } catch (error) {
-        //console.error('Compression error:', error);
-        throw new Error('Failed to compress content');
+        throw new Error('Failed to compress content', { cause: error });
     }
 }
 
@@ -55,7 +54,6 @@ export function decompressBytes(compressed: string): Uint8Array {
         // Decompress using pako
         return pako.ungzip(bytes);
     } catch (error) {
-        //console.error('Decompression error:', error);
-        throw new Error('Failed to decompress content');
+        throw new Error('Failed to decompress content', { cause: error });
     }
 }

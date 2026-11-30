@@ -1,15 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Head from 'next/head';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { useContentHash } from '@/features/render/model/useContentHash';
 import { Card } from '@/shared/ui/Card';
-import { Button } from '@/shared/ui/Button';
+import { Button, LinkButton } from '@/shared/ui/Button';
 import { useI18n } from '@/shared/lib/i18n';
 import { getOfficeViewerUrl } from '@/shared/lib/office';
 import { downloadFile } from '@/shared/lib/download';
 import { getOfficeMimeType } from '@/shared/lib/officeFormats';
 import { safeOpenUrl } from '@/shared/lib/browser';
-import { getOfficeHashPayload, hasOfficeDataPayload } from '@/features/render-office/lib/payload';
 import { decodeOfficePayload, type DecodedOfficePayload } from '@/features/render-office/lib/officePayload';
 import {
     renderOfficeDocument,
@@ -41,10 +40,7 @@ import {
     OfficeWrapper,
 } from '@/shared/styles/pages/render-office.styles';
 
-function getPayloadFromLocation(hash: string, query: Record<string, unknown>): string {
-    const hashPayload = getOfficeHashPayload(hash);
-    if (hashPayload) return hashPayload;
-
+function getQueryPayload(query: Record<string, unknown>): string {
     const shortPayload = query.d;
     if (typeof shortPayload === 'string') return shortPayload;
 
@@ -131,6 +127,7 @@ function renderDocumentView(view: OfficeDocumentView, labels: {
 
 export default function RenderOffice() {
     const router = useRouter();
+    const fragmentData = useContentHash();
     const { t } = useI18n();
     const { source, fullscreen } = router.query;
     const [error, setError] = useState(false);
@@ -144,12 +141,19 @@ export default function RenderOffice() {
     useEffect(() => {
         if (!router.isReady) return undefined;
 
-        const dataPayload = getPayloadFromLocation(window.location.hash, router.query);
-        if (!dataPayload) return undefined;
+        const dataPayload = fragmentData || getQueryPayload(router.query);
+        if (!dataPayload) {
+            setDecodedData(null);
+            setDocumentView(null);
+            setIsLoadingDocument(false);
+            setError(!sourceUrl);
+            return undefined;
+        }
 
         let isActive = true;
         setIsLoadingDocument(true);
         setDocumentView(null);
+        setError(false);
 
         try {
             const decoded = decodeOfficePayload(dataPayload);
@@ -182,18 +186,7 @@ export default function RenderOffice() {
         return () => {
             isActive = false;
         };
-    }, [router.isReady, router.query]);
-
-    useEffect(() => {
-        if (!router.isReady) return;
-
-        const hasData = sourceUrl
-            || hasOfficeDataPayload(window.location.hash)
-            || typeof router.query.data === 'string'
-            || typeof router.query.d === 'string';
-
-        setError(!hasData);
-    }, [router.isReady, sourceUrl, router.query]);
+    }, [router.isReady, router.query, fragmentData, sourceUrl]);
 
     if (error) {
         return (
@@ -212,9 +205,7 @@ export default function RenderOffice() {
                             <Button onClick={() => window.history.back()} variant="secondary">
                                 {t('notFound.goBack')}
                             </Button>
-                            <Link href="/" passHref legacyBehavior>
-                                <Button as="a">{t('notFound.backHome')}</Button>
-                            </Link>
+                            <LinkButton href="/">{t('notFound.backHome')}</LinkButton>
                         </ButtonGroup>
                     </ErrorContainer>
                 </RenderContainer>

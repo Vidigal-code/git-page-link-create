@@ -12,6 +12,12 @@ Markdown and converted DOCX are filtered with a shared sanitize-html policy befo
 
 Links allow HTTP, HTTPS, mailto and tel schemes, plus relative URLs. Images retain HTTP/HTTPS and relative sources; inline data images are limited to base64 PNG, JPEG, GIF, WebP, AVIF and BMP. Inline SVG and HTML data images are removed. Template previews also run in a sandbox without same-origin access.
 
+## Navigation and accessible media previews
+
+The `/r` and `/ra` viewers respond to hash changes and browser back/forward navigation. Replacing or removing a payload clears stale content. Table values render as text, including repeated rows and HTML-like cell content.
+
+Audio and video previews on `/create` accept a local `.vtt` caption file. Choose its language, replace it or remove it without changing the media. The browser loads the track; invalid files and load failures show an error. Audio previews also display the active cue as text. Captions belong only to the local preview and are not included in generated links. Object URLs are released when replaced or removed.
+
 ## Code and navigation
 
 - [src/pages/create.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/pages/create.tsx)

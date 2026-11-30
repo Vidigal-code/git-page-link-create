@@ -1,9 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import Head from 'next/head';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Card } from '@/shared/ui/Card';
-import { Button } from '@/shared/ui/Button';
+import { Button, LinkButton } from '@/shared/ui/Button';
 import { Input } from '@/shared/ui/Input';
 import { ReadOnlyTextarea } from '@/shared/ui/ReadOnlyTextarea';
 import { useI18n } from '@/shared/lib/i18n';
@@ -116,11 +115,9 @@ export default function ShortUrlRedirectPage() {
                                 <Button onClick={handleDecode}>
                                     {t('shorturlDecoder.decode')}
                                 </Button>
-                                <Link href={withBasePath('/shorturl-create')} passHref legacyBehavior>
-                                    <Button as="a" variant="secondary">
+                                <LinkButton href={withBasePath('/shorturl-create')} variant="secondary">
                                         {t('shorturlDecoder.openCreator')}
-                                    </Button>
-                                </Link>
+                                    </LinkButton>
                             </ButtonGroup>
 
                             {error && <ErrorMessage>{error}</ErrorMessage>}
@@ -177,9 +174,7 @@ export default function ShortUrlRedirectPage() {
                             <Button onClick={() => window.history.back()} variant="secondary">
                                 {t('notFound.goBack')}
                             </Button>
-                            <Link href={withBasePath('/')} passHref legacyBehavior>
-                                <Button as="a">{t('notFound.backHome')}</Button>
-                            </Link>
+                            <LinkButton href={withBasePath('/')}>{t('notFound.backHome')}</LinkButton>
                         </ButtonGroup>
                     </ErrorContainer>
                 </RenderContainer>

@@ -10,7 +10,7 @@ const OFFICE_DATA_SEPARATOR = ',';
 const OFFICE_PAYLOAD_HASH_PARAM = 'd';
 
 export function extractOfficeUrlFromCode(value: string): string {
-    const match = value.match(/https?:\/\/[^\s"'<>]+/i);
+    const match = /https?:\/\/[^\s"'<>]+/i.exec(value);
     return match?.[0] || '';
 }
 
@@ -65,7 +65,8 @@ export function buildOfficeRenderPath(params: {
     if (params.fullscreen) searchParams.set('fullscreen', '1');
 
     const query = searchParams.toString();
-    return withBasePath(`${OFFICE_RENDER_PATH}${query ? `?${query}` : ''}`);
+    const querySuffix = query ? `?${query}` : '';
+    return withBasePath(`${OFFICE_RENDER_PATH}${querySuffix}`);
 }
 
 export function buildOfficeDataLink(params: {

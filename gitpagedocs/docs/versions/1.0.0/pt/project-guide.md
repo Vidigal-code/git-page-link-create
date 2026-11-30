@@ -8,7 +8,7 @@ Aplicação estática para criar e compartilhar conteúdo em URLs: HTML, Markdow
 
 ## Stack e arquitetura
 
-Next.js 15.5.12 com Pages Router, React 19.2.4, TypeScript 5.9.3 e styled-components 6.3.11 (versões resolvidas em pnpm-lock.yaml). `output: "export"` gera `out/`. Pako comprime, Marked interpreta Markdown, sanitize-html filtra Markdown e DOCX renderizados, PapaParse/XLSX leem tabelas, Mammoth interpreta DOCX, JSZip trabalha com arquivos compactados e qrcode gera códigos. `src/pages` contém as entradas das rotas; `features`, `entities`, `widgets` e `shared` separam fluxos, contratos de domínio, interface composta e utilitários reutilizáveis.
+Next.js 15.5.29 com Pages Router, React 19.2.9, TypeScript 5.9.3 e styled-components 6.3.11 (versões resolvidas em pnpm-lock.yaml). `output: "export"` gera `out/`. Pako comprime, Marked interpreta Markdown, sanitize-html filtra Markdown e DOCX renderizados, PapaParse/XLSX leem tabelas, Mammoth interpreta DOCX, JSZip trabalha com arquivos compactados e qrcode gera códigos. `src/pages` contém as entradas das rotas; `features`, `entities`, `widgets` e `shared` separam fluxos, contratos de domínio, interface composta e utilitários reutilizáveis.
 
 ```mermaid
 flowchart LR
@@ -42,6 +42,10 @@ Markdown e DOCX convertido passam por uma política compartilhada de sanitize-ht
 Use Node.js 22.20 ou Node.js 24 no desenvolvimento; a CI usa Node.js 24. As dependências exigem pelo menos Node.js 22.12.0.
 
 Instale com `pnpm install --frozen-lockfile`; use `pnpm run dev` para desenvolvimento e `pnpm run build` para exportação estática. Os scripts `export` e `deploy` delegam ao build; eles não enviam arquivos à hospedagem. `next export` foi removido no Next.js 14 e `next start` não serve uma aplicação com `output: "export"`: sirva `out/` em uma hospedagem estática no caminho base configurado. Rode `pnpm test`, `pnpm run lint` e `pnpm run type-check`. A CI executa essas verificações antes de gerar e publicar o site; erros de tipos também interrompem o build. ESLint permanece uma verificação explícita separada. Um push para `main` aciona `deploy.yml` e republica a aplicação. Verifique Unicode, payloads inválidos, links profundos e documentos não confiáveis antes de publicar.
+
+Execute `pnpm run test:coverage` para gerar `coverage/lcov.info` com c8. Para verificar no navegador, gere o build, instale o Chromium com `pnpm exec playwright install chromium` e execute `pnpm run test:browser`. O Playwright serve o diretório exportado `out/` e verifica navegação por hash, sanitização e legendas locais no Chromium. O workflow de publicação executa a suíte unitária, lint, verificação de tipos e build; depois instala o Chromium com as dependências de sistema e exige a aprovação da suíte de navegador antes de enviar o site. Testes unitários e de componentes usam o runtime JSX automático do React por meio de `tests/tsconfig.json`.
+
+Next.js e React permanecem nas linhas de versões compatíveis do projeto, com patches atualizados. SheetJS CE 0.20.3 vem da [distribuição oficial do SheetJS](https://docs.sheetjs.com/docs/getting-started/installation/nodejs/), pois o pacote público `xlsx` no npm não oferece essa versão. O override do pnpm seleciona PostCSS 8.5.34 para dependências anteriores de PostCSS 8, incluindo correções do parser e de source maps e preservando a compatibilidade com PostCSS 8; consulte o [changelog oficial](https://github.com/postcss/postcss/blob/main/CHANGELOG.md). O Next.js usa o suporte nativo do compilador a styled-components; não é necessário um plugin Babel separado.
 
 ## Referência completa
 

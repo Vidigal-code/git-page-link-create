@@ -1,9 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Head from 'next/head';
-import Link from 'next/link';
 import styled from 'styled-components';
 import { Card } from '@/shared/ui/Card';
-import { Button } from '@/shared/ui/Button';
+import { Button, LinkButton } from '@/shared/ui/Button';
 import { ReadOnlyTextarea } from '@/shared/ui/ReadOnlyTextarea';
 import { useI18n } from '@/shared/lib/i18n';
 import { withBasePath } from '@/shared/lib/basePath';
@@ -189,7 +188,7 @@ function LinksRegisterEntryCard({
   t,
   siteOrigin,
   smallButtonStyle,
-}: LinksRegisterEntryCardProps) {
+}: Readonly<LinksRegisterEntryCardProps>) {
   const key = `${entry.ReferenceName}-${index}`;
   const isCopied = copiedKey === key;
   const refUrl = buildLinksRegisterReferenceUrl(siteOrigin, entry.ReferenceName, '1');
@@ -309,6 +308,13 @@ export default function Home() {
     description: t('home.whatIsDescription'),
   };
 
+  const linksRegisterMessageKey = (() => {
+    if (linksRegisterLoading) return 'home.linksRegisterLoading';
+    if (linksRegisterError) return 'home.linksRegisterError';
+    if (linksRegisterEntries.length === 0) return 'home.linksRegisterEmpty';
+    return '';
+  })();
+
   return (
     <>
       <Head>
@@ -418,9 +424,7 @@ export default function Home() {
               <ListItem>{t('home.shortUrlFeatureSharedFlag')}</ListItem>
             </List>
             <div style={{ marginTop: '16px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-              <Link href="/shorturl-create" passHref legacyBehavior>
-                <Button as="a" variant="secondary">{t('home.shortUrlCta')}</Button>
-              </Link>
+              <LinkButton href="/shorturl-create" variant="secondary">{t('home.shortUrlCta')}</LinkButton>
             </div>
           </Card>
         </Section>
@@ -436,12 +440,8 @@ export default function Home() {
               </p>
             )}
 
-            {linksRegisterLoading ? (
-              <p style={{ opacity: 0.8 }}>{t('home.linksRegisterLoading')}</p>
-            ) : linksRegisterError ? (
-              <p style={{ opacity: 0.8 }}>{t('home.linksRegisterError')}</p>
-            ) : linksRegisterEntries.length === 0 ? (
-              <p style={{ opacity: 0.8 }}>{t('home.linksRegisterEmpty')}</p>
+            {linksRegisterMessageKey ? (
+              <p style={{ opacity: 0.8 }}>{t(linksRegisterMessageKey)}</p>
             ) : (
               <div
                 style={{
@@ -526,9 +526,7 @@ export default function Home() {
             <SectionTitle>{t('home.chatLinkTitle')}</SectionTitle>
             <p>{t('home.chatLinkDescription')}</p>
             <div style={{ marginTop: '16px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-              <Link href="/chat-link/" passHref legacyBehavior>
-                <Button as="a" variant="secondary">{t('home.chatLinkCta')}</Button>
-              </Link>
+              <LinkButton href="/chat-link/" variant="secondary">{t('home.chatLinkCta')}</LinkButton>
               <span style={{ color: 'rgba(255,255,255,0.6)', alignSelf: 'center' }}>
                 {t('home.chatLinkNote')}
               </span>
@@ -537,9 +535,7 @@ export default function Home() {
         </Section>
 
         <CTASection>
-          <Link href="/create" passHref legacyBehavior>
-            <Button as="a">{t('home.getStarted')}</Button>
-          </Link>
+          <LinkButton href="/create">{t('home.getStarted')}</LinkButton>
         </CTASection>
       </HomeContainer>
     </>

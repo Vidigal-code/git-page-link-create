@@ -1,16 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Head from 'next/head';
-import { renderMarkdown } from '@/shared/lib/contentHtml';
-import Papa from 'papaparse';
-import * as XLSX from 'xlsx';
+import { readTextFile } from '@/features/create/lib/readTextFile';
+import { readRecoveredContent, resolveEditableText } from '@/features/create/lib/recoveredContent';
+import { ContentPreview } from '@/features/create/ui/ContentPreview';
+import { MediaPreview } from '@/features/create/ui/MediaPreview';
 import { Button } from '@/shared/ui/Button';
 import { useI18n } from '@/shared/lib/i18n';
-import { compress, decompress, decompressBytes } from '@/shared/lib/compression';
+import { compress } from '@/shared/lib/compression';
 import { downloadFile, getFileExtension, getMimeType } from '@/shared/lib/download';
 import { convertDocxToHtml } from '@/shared/lib/office-docx';
-import { parseRecoveryInput } from '@/shared/lib/recovery';
 import { encodePlatformType } from '@/shared/lib/shorturl/typeCodes';
-import { prepareHtmlForIframe } from '@/shared/lib/html';
 import {
     getMaxAudioUrlLength,
     getMaxImageUrlLength,
@@ -66,10 +65,6 @@ import {
     ErrorHint,
     ErrorPageContainer,
     ErrorTitle,
-    MarkdownPreview,
-    PreviewContent,
-    PreviewFrame,
-    TablePreview,
 } from '@/shared/styles/pages/create.styles';
 import { CreatePageLayout } from '@/widgets/create-page/ui/CreatePageLayout';
 
@@ -362,62 +357,8 @@ export default function Create() {
         };
     }, [recoveredObjectUrl]);
 
-    const tryExtractEmbeddedDataUrlFromHtml = (html: string): string => {
-        const s = (html || '').trim();
-        if (!s) return '';
-        // Look for data URLs in common media tags
-        const m = /\bsrc\s*=\s*["'](data:[^"']+)["']/i.exec(s)
-            ?? /\bhref\s*=\s*["'](data:[^"']+)["']/i.exec(s);
-        return m?.[1] || '';
-    };
-
-    const isLikelyHtml = (value: string) => /<\s*(!doctype|html|head|body)\b/i.test(value);
-
-    const handleContentTextChange = (value: string) => {
-        if (contentType !== 'html' && contentType !== 'md' && contentType !== 'csv' && contentType !== 'txt') {
-            setContent(value);
-            return;
-        }
-
-        const parsed = parseRecoveryInput(value, { assumedType: contentType });
-        if (!parsed) {
-            setContent(value);
-            return;
-        }
-
-        // Compressed payload: `H4sIA...` or `type-H4sIA...`
-        if (parsed.isCompressed && typeof parsed.data === 'string') {
-            try {
-                const decompressed = decompress(parsed.data);
-                if (contentType === 'html' && !isLikelyHtml(decompressed)) {
-                    setContent(value);
-                    return;
-                }
-                setContent(decompressed);
-                return;
-            } catch {
-                setContent(value);
-                return;
-            }
-        }
-
-        // Direct Data URL -> bytes
-        if (!parsed.isCompressed && parsed.data instanceof Uint8Array) {
-            try {
-                const decoded = new TextDecoder().decode(parsed.data);
-                if (contentType === 'html' && !isLikelyHtml(decoded)) {
-                    setContent(value);
-                    return;
-                }
-                setContent(decoded);
-                return;
-            } catch {
-                setContent(value);
-                return;
-            }
-        }
-
-        setContent(value);
+    const handleContentTextChange = (value: string): void => {
+        setContent(resolveEditableText(value, contentType));
     };
 
     const resolveOfficeSourceValue = () => resolveOfficeSource({ officeSourceUrl, officeCode });
@@ -466,19 +407,15 @@ export default function Create() {
         }
     }, [content, contentType]);
 
-    const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>): void => {
+    const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>): Promise<void> => {
         const file = event.target.files?.[0];
         if (!file) return;
-
-        const reader = new FileReader();
-        reader.onerror = () => setError(t('create.error'));
-
-        if (contentType === 'xlsx') {
-            reader.onload = () => setContent(new Uint8Array(reader.result as ArrayBuffer));
-            reader.readAsArrayBuffer(file);
-        } else {
-            reader.onload = () => setContent(reader.result as string);
-            reader.readAsText(file);
+        try {
+            setContent(contentType === 'xlsx'
+                ? new Uint8Array(await file.arrayBuffer())
+                : await readTextFile(file));
+        } catch {
+            setError(t('create.error'));
         }
     };
 
@@ -552,216 +489,28 @@ export default function Create() {
         downloadFile(content, filename, mimeType);
     };
 
-    const renderPreview = () => {
-        if (content.length === 0) return null;
-
-        if (contentType === 'html') {
-            const strContent = typeof content === 'string' ? content : new TextDecoder().decode(content);
-            const safeHtml = prepareHtmlForIframe(strContent);
-            return (
-                <PreviewFrame
-                    srcDoc={safeHtml}
-                    sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
-                    title="Live Preview"
-                />
-            );
-        }
-
-        if (contentType === 'md') {
-            const strContent = typeof content === 'string' ? content : new TextDecoder().decode(content);
-            const htmlContent = renderMarkdown(strContent);
-            return <MarkdownPreview dangerouslySetInnerHTML={{ __html: htmlContent }} />;
-        }
-
-        if (contentType === 'csv' || contentType === 'xlsx' || contentType === 'xls') {
-            type TableCell = string | number | null;
-            type TableData = TableCell[][];
-            let parsedData: TableData = [];
-
-            try {
-                if (contentType === 'csv') {
-                    const strContent = typeof content === 'string' ? content : new TextDecoder().decode(content);
-                    const result = Papa.parse<TableCell[]>(strContent);
-                    parsedData = result.data as TableData;
-                } else if (content instanceof Uint8Array) {
-                    const workbook = XLSX.read(content, { type: 'array' });
-                    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-                    parsedData = XLSX.utils.sheet_to_json(firstSheet, { header: 1 }) as TableData;
-                }
-
-                if (parsedData.length === 0) return <p>No data</p>;
-
-                return (
-                    <PreviewContent>
-                        <TablePreview>
-                            <thead>
-                                <tr>
-                                    {parsedData[0]?.map((header, index) => (
-                                        <th key={index}>{header}</th>
-                                    ))}
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {parsedData.slice(1).map((row, rowIndex) => (
-                                    <tr key={rowIndex}>
-                                        {row.map((cell, cellIndex) => (
-                                            <td key={cellIndex}>{cell}</td>
-                                        ))}
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </TablePreview>
-                    </PreviewContent>
-                );
-            } catch {
-                return <p>Error parsing data</p>;
-            }
-        }
-
-        if (contentType === 'docx') {
-            if (isConvertingRecovered) return <p>Converting document...</p>;
-            if (convertedRecoveredHtml) {
-                return (
-                    <div
-                        style={{ background: '#fff', color: '#333', padding: '20px', borderRadius: '8px', maxHeight: '600px', overflowY: 'auto' }}
-                        dangerouslySetInnerHTML={{ __html: convertedRecoveredHtml }}
-                    />
-                );
-            }
-            return <p>Binary file loaded (DOCX) - Support for direct preview coming from hash recovery.</p>;
-        }
-
-        if (['pdf', 'image', 'video', 'audio'].includes(contentType) && content instanceof Uint8Array) {
-            const mimeType = getMimeType(contentType);
-            const blob = new Blob([content as any], { type: mimeType });
-            const url = URL.createObjectURL(blob);
-
-            if (contentType === 'image') return <img src={url} alt="Preview" style={{ maxWidth: '100%', borderRadius: '8px' }} />;
-            if (contentType === 'pdf') return <PreviewFrame src={url} title="PDF Preview" style={{ height: '600px' }} />;
-            if (contentType === 'video') return <video src={url} controls style={{ maxWidth: '100%' }} />;
-            if (contentType === 'audio') return <audio src={url} controls style={{ width: '100%' }} />;
-        }
-
-        if (contentType === 'txt') {
-            const strContent = typeof content === 'string' ? content : new TextDecoder().decode(content);
-            return (
-                <div
-                    style={{
-                        maxHeight: '70vh',
-                        overflowY: 'auto',
-                        overflowX: 'hidden',
-                        paddingRight: 8,
-                    }}
-                >
-                    <pre style={{
-                        margin: 0,
-                        whiteSpace: 'pre-wrap',
-                        overflowWrap: 'anywhere',
-                        wordBreak: 'break-word',
-                        maxWidth: '100%',
-                        fontFamily: 'monospace',
-                        padding: '16px',
-                        background: 'rgba(255,255,255,0.05)',
-                        borderRadius: '8px',
-                    }}>
-                        {strContent}
-                    </pre>
-                </div>
-            );
-        }
-
-        return <p>Binary file loaded ({contentType.toUpperCase()}) - Use Download Original or view in the dedicated renderer after generating the link.</p>;
-
-    };
-
-    const handleRecoverContent = () => {
+    const handleRecoverContent = (): void => {
         if (!recoveryHash) return;
-
+        setIsRecovered(false);
+        if (/(\bblob:|blob%3a)/i.test(recoveryHash)) {
+            setError(t('create.recoveryBlobNotSupported'));
+            return;
+        }
         try {
-            setIsRecovered(false);
-
-            // Blob URLs are not shareable/persistent across sessions/devices.
-            // Some users accidentally generate links like `#d=blob:https://...`.
-            if (/(\bblob:|blob%3a)/i.test(recoveryHash)) {
-                setError(t('create.recoveryBlobNotSupported'));
-                return;
-            }
-
-            const parsed = parseRecoveryInput(recoveryHash);
-
-            if (!parsed) {
+            const recovered = readRecoveredContent(recoveryHash);
+            if (!recovered) {
                 setError(t('create.invalidHash'));
                 return;
             }
-
-            const type = parsed.type as ContentType;
-            const data = parsed.data;
-            setRecoveredMimeType(parsed.mimeType || '');
             setRecoveredObjectUrl('');
-
-            // Allow all supported types for recovery
-            const supportedTypes: ContentType[] = ['html', 'md', 'csv', 'xlsx', 'xls', 'docx', 'pptx', 'txt', 'pdf', 'image', 'video', 'audio'];
-            if (!supportedTypes.includes(type)) {
-                setError(t('create.invalidHash'));
-                return;
-            }
-
-            let recoveredData: string | Uint8Array;
-
-            if (parsed.isCompressed && typeof data === 'string') {
-                const isBinaryType = ['xlsx', 'xls', 'docx', 'pptx', 'image', 'pdf', 'video', 'audio'].includes(type);
-                try {
-                    recoveredData = isBinaryType
-                        ? decompressBytes(data)
-                        : decompress(data);
-                } catch (e) {
-                    //console.warn('Decompression failed, using raw content:', e);
-                    recoveredData = data;
-                }
-            } else {
-                recoveredData = data;
-            }
-
-            // If a render-all link was recovered, it may be an HTML wrapper around a media data URL.
-            // Upgrade to the underlying media type (so View/Download work correctly).
-            let finalType: ContentType = type;
-            let finalData: string | Uint8Array = recoveredData;
-            let finalMimeType = parsed.mimeType || (typeof recoveredData === 'string' ? getMimeType(type) : '');
-
-            if (type === 'html' && typeof recoveredData === 'string') {
-                const embedded = tryExtractEmbeddedDataUrlFromHtml(recoveredData);
-                if (embedded) {
-                    const embeddedParsed = parseRecoveryInput(embedded);
-                    if (embeddedParsed && embeddedParsed.data instanceof Uint8Array) {
-                        const t2 = embeddedParsed.type as ContentType;
-                        if (t2 === 'pdf' || t2 === 'image' || t2 === 'video' || t2 === 'audio') {
-                            finalType = t2;
-                            finalData = embeddedParsed.data;
-                            finalMimeType = embeddedParsed.mimeType || getMimeType(t2);
-                        }
-                    }
-                }
-            }
-
-            // For binary content, always keep bytes (never keep a giant data URL string) to avoid corruption.
-            if ((finalType === 'pdf' || finalType === 'image' || finalType === 'video' || finalType === 'audio') && typeof finalData === 'string') {
-                const maybe = parseRecoveryInput(finalData);
-                if (maybe?.data instanceof Uint8Array) {
-                    finalData = maybe.data;
-                    finalMimeType = maybe.mimeType || finalMimeType;
-                }
-            }
-
-            setRecoveredMimeType(finalMimeType || '');
-            setContentType(finalType);
-            setContent(finalData);
+            setRecoveredMimeType(recovered.mimeType);
+            setContentType(recovered.type);
+            setContent(recovered.data);
             setIsRecovered(true);
             setSuccessMessage(t('create.recoverySuccess'));
             setGeneratedLink('');
             setError('');
-        } catch (error) {
-            //console.error('Recovery error:', error);
-            setIsRecovered(false);
+        } catch {
             setError(t('create.invalidHash'));
         }
     };
@@ -775,76 +524,43 @@ export default function Create() {
         downloadFile(content, filename, mimeType);
     };
 
-    const handleViewRecovered = () => {
+    const resolveRecoveredViewUrl = (mimeType: string): string => {
+        if (typeof content === 'string') return content;
+        try {
+            const blob = new Blob([new Uint8Array(content).buffer], { type: mimeType || 'application/octet-stream' });
+            const url = URL.createObjectURL(blob);
+            setRecoveredObjectUrl(url);
+            return url;
+        } catch {
+            return uint8ArrayToDataUrl(content, mimeType);
+        }
+    };
+
+    const handleViewRecovered = (): void => {
         const specializedTools: Partial<Record<ContentType, ToolType>> = {
-            'pdf': 'pdf',
-            'image': 'image',
-            'video': 'video',
-            'audio': 'audio',
-            'docx': 'office',
-            'pptx': 'office',
-            'doc': 'office',
-            'xls': 'office',
-            'xlsx': 'office',
+            pdf: 'pdf', image: 'image', video: 'video', audio: 'audio',
+            docx: 'office', pptx: 'office', doc: 'office', xls: 'office', xlsx: 'office',
         };
-
-        if (specializedTools[contentType]) {
-            setSelectedTool(specializedTools[contentType] as ToolType);
-
-            // Sync recovered data to specialized tool states
-            if (content) {
-                const mimeType = (content instanceof Uint8Array ? recoveredMimeType : '') || getMimeType(contentType);
-                let viewUrl = '';
-                if (content instanceof Uint8Array) {
-                    // Prefer blob URLs for large binaries (safer than huge data: URIs)
-                    if (recoveredObjectUrl) {
-                        URL.revokeObjectURL(recoveredObjectUrl);
-                    }
-                    try {
-                        // Preserve exact byte range and avoid ArrayBufferLike typing issues
-                        const exactBytes = (content.byteOffset === 0 && content.byteLength === content.buffer.byteLength)
-                            ? content
-                            : content.slice();
-                        const copied = new Uint8Array(exactBytes.byteLength);
-                        copied.set(exactBytes);
-                        const blob = new Blob([copied.buffer as ArrayBuffer], { type: mimeType || 'application/octet-stream' });
-                        viewUrl = URL.createObjectURL(blob);
-                        setRecoveredObjectUrl(viewUrl);
-                    } catch {
-                        viewUrl = uint8ArrayToDataUrl(content, mimeType);
-                    }
-                } else {
-                    viewUrl = content;
-                }
-
-                switch (specializedTools[contentType]) {
-                    case 'office':
-                        // Office viewer works best with data URLs
-                        if (content instanceof Uint8Array) {
-                            const dataUrl = uint8ArrayToDataUrl(content, mimeType);
-                            setOfficeCode(dataUrl);
-                        } else {
-                            setOfficeCode(viewUrl);
-                        }
-                        setOfficeFile(new File([], `recovered_file.${contentType}`, { type: mimeType }));
-                        break;
-                    case 'pdf':
-                        setPdfDataUrl(viewUrl);
-                        break;
-                    case 'image':
-                        setImageDataUrl(viewUrl);
-                        break;
-                    case 'video':
-                        setVideoDataUrl(viewUrl);
-                        break;
-                    case 'audio':
-                        setAudioDataUrl(viewUrl);
-                        break;
-                }
-            }
-        } else {
+        const tool = specializedTools[contentType];
+        if (!tool) {
             setSelectedTool('create');
             setShowPreview(true);
+            return;
+        }
+        setSelectedTool(tool);
+        if (!content) return;
+        const mimeType = (content instanceof Uint8Array ? recoveredMimeType : '') || getMimeType(contentType);
+        if (tool === 'office') {
+            setOfficeCode(content instanceof Uint8Array ? uint8ArrayToDataUrl(content, mimeType) : content);
+            setOfficeFile(new File([], `recovered_file.${contentType}`, { type: mimeType }));
+            return;
+        }
+        const viewUrl = resolveRecoveredViewUrl(mimeType);
+        switch (tool) {
+            case 'pdf': setPdfDataUrl(viewUrl); break;
+            case 'image': setImageDataUrl(viewUrl); break;
+            case 'video': setVideoDataUrl(viewUrl); break;
+            case 'audio': setAudioDataUrl(viewUrl); break;
         }
     };
 
@@ -1728,6 +1444,7 @@ export default function Create() {
                         openLabel={t('create.openLink')}
                         compressingLabel={t('create.compressing')}
                         videoDataUrl={videoDataUrl}
+                        previewNode={<MediaPreview key={videoDataUrl} source={videoDataUrl} type="video" />}
                         videoSourceUrl={videoSourceUrl}
                         videoLink={videoLink}
                         videoRenderAllLink={videoRenderAllLink}
@@ -1768,6 +1485,7 @@ export default function Create() {
                         openLabel={t('create.openLink')}
                         compressingLabel={t('create.compressing')}
                         audioDataUrl={audioDataUrl}
+                        previewNode={<MediaPreview key={audioDataUrl} source={audioDataUrl} type="audio" />}
                         audioSourceUrl={audioSourceUrl}
                         audioLink={audioLink}
                         audioRenderAllLink={audioRenderAllLink}
@@ -1951,7 +1669,7 @@ export default function Create() {
                 onCopyGenerated={() => handleCopyLink(generatedLink)}
                 onDownloadOriginal={handleDownloadOriginal}
                 toolNode={renderSelectedTool()}
-                previewNode={renderPreview()}
+                previewNode={<ContentPreview content={content} type={contentType} convertedHtml={convertedRecoveredHtml} converting={isConvertingRecovered} />}
             />
         </>
     );

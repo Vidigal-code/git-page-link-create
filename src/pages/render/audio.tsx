@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { useContentHash } from '@/features/render/model/useContentHash';
+import { resolveMediaContent } from '@/features/render/lib/mediaContent';
 import { Card } from '@/shared/ui/Card';
-import { Button } from '@/shared/ui/Button';
+import { Button, LinkButton } from '@/shared/ui/Button';
 import { useI18n } from '@/shared/lib/i18n';
 import { decodeAudioDataUrl, getAudioFileName } from '@/shared/lib/audio';
 import {
@@ -17,6 +18,7 @@ import { AudioWrapper, RenderedAudio, FullScreenAudio, FullScreenAudioCard, Full
 
 export default function RenderAudio() {
     const router = useRouter();
+    const fragmentData = useContentHash();
     const { t } = useI18n();
     const { data, fullscreen, source } = router.query;
 
@@ -32,7 +34,7 @@ export default function RenderAudio() {
     const isFullscreen = fullscreen === '1' || fullscreen === 'true';
 
     useEffect(() => {
-        if (typeof window === 'undefined') return;
+        if (!router.isReady) return;
 
         const sourceUrl = typeof source === 'string' ? source : '';
         if (sourceUrl) {
@@ -45,11 +47,8 @@ export default function RenderAudio() {
             return;
         }
 
-        const hash = window.location.hash || '';
-        const hashData = hash.startsWith('#data=') ? hash.slice('#data='.length)
-            : hash.startsWith('#d=') ? hash.slice('#d='.length)
-                : '';
-        const payload = typeof data === 'string' ? data : hashData;
+        setAudioSourceUrl('');
+        const payload = typeof data === 'string' ? data : fragmentData;
 
         if (!payload) {
             setError(true);
@@ -59,25 +58,9 @@ export default function RenderAudio() {
 
         try {
             const decoded = decodeAudioDataUrl(payload);
-            // Avoid giant legacy data URLs (can throw "URI Too Long" in some browsers).
-            if (!decoded.bytes && decoded.dataUrl?.startsWith('data:') && decoded.dataUrl.length > 20_000) {
-                const base64 = decoded.dataUrl.split(',')[1] ?? '';
-                if (base64) {
-                    const binary = atob(base64);
-                    const bytes = new Uint8Array(binary.length);
-                    for (let i = 0; i < binary.length; i += 1) {
-                        bytes[i] = binary.charCodeAt(i);
-                    }
-                    setAudioBytes(bytes);
-                    setAudioDataUrl('');
-                } else {
-                    setAudioDataUrl(decoded.dataUrl);
-                    setAudioBytes(null);
-                }
-            } else {
-                setAudioDataUrl(decoded.dataUrl);
-                setAudioBytes(decoded.bytes ?? null);
-            }
+            const media = resolveMediaContent(decoded);
+            setAudioDataUrl(media.dataUrl);
+            setAudioBytes(media.bytes);
             setAudioMimeType(decoded.mimeType || 'audio/mpeg');
             setAudioExtension(decoded.extension);
             setError(false);
@@ -86,7 +69,7 @@ export default function RenderAudio() {
         } finally {
             setIsReady(true);
         }
-    }, [data, source]);
+    }, [data, source, fragmentData, router.isReady]);
     // Note: we convert legacy huge `data:` payloads to bytes in the main decode effect above,
     // to avoid even a single render with an oversized `src=...`.
 
@@ -159,9 +142,7 @@ export default function RenderAudio() {
                             <Button onClick={() => window.history.back()} variant="secondary">
                                 {t('notFound.goBack')}
                             </Button>
-                            <Link href="/" passHref legacyBehavior>
-                                <Button as="a">{t('notFound.backHome')}</Button>
-                            </Link>
+                            <LinkButton href="/">{t('notFound.backHome')}</LinkButton>
                         </ButtonGroup>
                     </ErrorContainer>
                 </RenderContainer>

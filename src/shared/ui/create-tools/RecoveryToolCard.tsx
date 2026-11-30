@@ -37,7 +37,7 @@ export function RecoveryToolCard({
     downloadLabel,
     viewLabel,
     recoveryHelp,
-}: RecoveryToolCardProps) {
+}: Readonly<RecoveryToolCardProps>) {
 
     return (
         <Card title={title}>

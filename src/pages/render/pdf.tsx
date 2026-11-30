@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { useContentHash } from '@/features/render/model/useContentHash';
+import { readMediaDataUrlBytes } from '@/features/render/lib/mediaContent';
 import { Card } from '@/shared/ui/Card';
-import { Button } from '@/shared/ui/Button';
+import { Button, LinkButton } from '@/shared/ui/Button';
 import { useI18n } from '@/shared/lib/i18n';
 import { decodePdfDataUrl, getPdfFileName } from '@/shared/lib/pdf';
 import {
@@ -17,6 +18,7 @@ import { PdfWrapper, PdfFrame, FullScreenPdfFrame } from '@/shared/styles/pages/
 
 export default function RenderPdf() {
     const router = useRouter();
+    const fragmentData = useContentHash();
     const { t } = useI18n();
     const { data, fullscreen } = router.query;
 
@@ -29,13 +31,9 @@ export default function RenderPdf() {
     const isFullscreen = fullscreen === '1' || fullscreen === 'true';
 
     useEffect(() => {
-        if (typeof window === 'undefined') return;
+        if (!router.isReady) return;
 
-        const hash = window.location.hash || '';
-        const hashData = hash.startsWith('#data=') ? hash.slice('#data='.length)
-            : hash.startsWith('#d=') ? hash.slice('#d='.length)
-                : '';
-        const payload = typeof data === 'string' ? data : hashData;
+        const payload = typeof data === 'string' ? data : fragmentData;
 
         if (!payload) {
             setError(true);
@@ -53,7 +51,7 @@ export default function RenderPdf() {
         } finally {
             setIsReady(true);
         }
-    }, [data]);
+    }, [data, fragmentData, router.isReady]);
 
     useEffect(() => {
         if (typeof window === 'undefined') {
@@ -62,18 +60,7 @@ export default function RenderPdf() {
         }
 
         try {
-            const bytes = pdfBytes
-                ? pdfBytes
-                : (() => {
-                    const base64 = pdfDataUrl.split(',')[1] ?? '';
-                    if (!base64) return null;
-                    const binary = atob(base64);
-                    const b = new Uint8Array(binary.length);
-                    for (let i = 0; i < binary.length; i += 1) {
-                        b[i] = binary.charCodeAt(i);
-                    }
-                    return b;
-                })();
+            const bytes = pdfBytes ?? readMediaDataUrlBytes(pdfDataUrl);
 
             if (!bytes) {
                 setPdfBlobUrl('');
@@ -134,9 +121,7 @@ export default function RenderPdf() {
                             <Button onClick={() => window.history.back()} variant="secondary">
                                 {t('notFound.goBack')}
                             </Button>
-                            <Link href="/" passHref legacyBehavior>
-                                <Button as="a">{t('notFound.backHome')}</Button>
-                            </Link>
+                            <LinkButton href="/">{t('notFound.backHome')}</LinkButton>
                         </ButtonGroup>
                     </ErrorContainer>
                 </RenderContainer>

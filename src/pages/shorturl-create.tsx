@@ -6,8 +6,6 @@ import { Input } from '@/shared/ui/Input';
 import { useI18n } from '@/shared/lib/i18n';
 import { copyTextToClipboard, safeOpenUrl } from '@/shared/lib/browser';
 import {
-    decodeRefCode,
-    decodeShortUrlToken,
     formatBytes,
     getUtf8ByteLength,
 } from '@/shared/lib/shorturl';
@@ -33,7 +31,7 @@ export default function ShortUrlCreatePage() {
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
     const [instantRenderer, setInstantRenderer] = useState(true);
-    const { buildCandidates, isValidHttpUrl, roundTripOk, silentFlagSuffix } = useShortUrlCreate({
+    const { buildCandidates, isValidHttpUrl, roundTripOk } = useShortUrlCreate({
         inputUrl: longUrl,
         token,
         instantRenderer,

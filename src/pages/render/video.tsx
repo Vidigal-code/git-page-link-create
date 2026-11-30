@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { useContentHash } from '@/features/render/model/useContentHash';
+import { resolveMediaContent, readMediaDataUrlBytes } from '@/features/render/lib/mediaContent';
 import { Card } from '@/shared/ui/Card';
-import { Button } from '@/shared/ui/Button';
+import { Button, LinkButton } from '@/shared/ui/Button';
 import { useI18n } from '@/shared/lib/i18n';
 import { decodeVideoDataUrl, getVideoFileName } from '@/shared/lib/video';
 import {
@@ -17,6 +18,7 @@ import { VideoWrapper, RenderedVideo, FullScreenVideo } from '@/shared/styles/pa
 
 export default function RenderVideo() {
     const router = useRouter();
+    const fragmentData = useContentHash();
     const { t } = useI18n();
     const { data, fullscreen, source } = router.query;
 
@@ -32,7 +34,7 @@ export default function RenderVideo() {
     const isFullscreen = fullscreen === '1' || fullscreen === 'true';
 
     useEffect(() => {
-        if (typeof window === 'undefined') return;
+        if (!router.isReady) return;
 
         const sourceUrl = typeof source === 'string' ? source : '';
         if (sourceUrl) {
@@ -45,11 +47,8 @@ export default function RenderVideo() {
             return;
         }
 
-        const hash = window.location.hash || '';
-        const hashData = hash.startsWith('#data=') ? hash.slice('#data='.length)
-            : hash.startsWith('#d=') ? hash.slice('#d='.length)
-                : '';
-        const payload = typeof data === 'string' ? data : hashData;
+        setVideoSourceUrl('');
+        const payload = typeof data === 'string' ? data : fragmentData;
 
         if (!payload) {
             setError(true);
@@ -59,25 +58,9 @@ export default function RenderVideo() {
 
         try {
             const decoded = decodeVideoDataUrl(payload);
-            // Avoid giant legacy data URLs (can throw "URI Too Long" in some browsers).
-            if (!decoded.bytes && decoded.dataUrl?.startsWith('data:') && decoded.dataUrl.length > 20_000) {
-                const base64 = decoded.dataUrl.split(',')[1] ?? '';
-                if (base64) {
-                    const binary = atob(base64);
-                    const bytes = new Uint8Array(binary.length);
-                    for (let i = 0; i < binary.length; i += 1) {
-                        bytes[i] = binary.charCodeAt(i);
-                    }
-                    setVideoBytes(bytes);
-                    setVideoDataUrl('');
-                } else {
-                    setVideoDataUrl(decoded.dataUrl);
-                    setVideoBytes(null);
-                }
-            } else {
-                setVideoDataUrl(decoded.dataUrl);
-                setVideoBytes(decoded.bytes ?? null);
-            }
+            const media = resolveMediaContent(decoded);
+            setVideoDataUrl(media.dataUrl);
+            setVideoBytes(media.bytes);
             setVideoMimeType(decoded.mimeType || 'video/mp4');
             setVideoExtension(decoded.extension);
             setError(false);
@@ -86,7 +69,7 @@ export default function RenderVideo() {
         } finally {
             setIsReady(true);
         }
-    }, [data]);
+    }, [data, source, fragmentData, router.isReady]);
 
     useEffect(() => {
         if (typeof window === 'undefined') {
@@ -95,18 +78,7 @@ export default function RenderVideo() {
         }
 
         try {
-            const bytes = videoBytes
-                ? videoBytes
-                : (() => {
-                    const base64 = videoDataUrl.split(',')[1] ?? '';
-                    if (!base64) return null;
-                    const binary = atob(base64);
-                    const b = new Uint8Array(binary.length);
-                    for (let i = 0; i < binary.length; i += 1) {
-                        b[i] = binary.charCodeAt(i);
-                    }
-                    return b;
-                })();
+            const bytes = videoBytes ?? readMediaDataUrlBytes(videoDataUrl);
 
             if (!bytes) {
                 setVideoBlobUrl('');
@@ -176,9 +148,7 @@ export default function RenderVideo() {
                             <Button onClick={() => window.history.back()} variant="secondary">
                                 {t('notFound.goBack')}
                             </Button>
-                            <Link href="/" passHref legacyBehavior>
-                                <Button as="a">{t('notFound.backHome')}</Button>
-                            </Link>
+                            <LinkButton href="/">{t('notFound.backHome')}</LinkButton>
                         </ButtonGroup>
                     </ErrorContainer>
                 </RenderContainer>

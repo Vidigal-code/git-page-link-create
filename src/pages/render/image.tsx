@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { useContentHash } from '@/features/render/model/useContentHash';
+import { resolveMediaContent } from '@/features/render/lib/mediaContent';
 import { Card } from '@/shared/ui/Card';
-import { Button } from '@/shared/ui/Button';
+import { Button, LinkButton } from '@/shared/ui/Button';
 import { useI18n } from '@/shared/lib/i18n';
 import { decodeImageDataUrl, getImageFileName } from '@/shared/lib/image';
 import {
@@ -17,6 +18,7 @@ import { ImageWrapper, RenderedImage } from '@/shared/styles/pages/render-image.
 
 export default function RenderImage() {
     const router = useRouter();
+    const fragmentData = useContentHash();
     const { t } = useI18n();
     const { data, source } = router.query;
 
@@ -30,7 +32,7 @@ export default function RenderImage() {
     const [isReady, setIsReady] = useState(false);
 
     useEffect(() => {
-        if (typeof window === 'undefined') return;
+        if (!router.isReady) return;
 
         const sourceUrl = typeof source === 'string' ? source : '';
         if (sourceUrl) {
@@ -43,11 +45,8 @@ export default function RenderImage() {
             return;
         }
 
-        const hash = window.location.hash || '';
-        const hashData = hash.startsWith('#data=') ? hash.slice('#data='.length)
-            : hash.startsWith('#d=') ? hash.slice('#d='.length)
-                : '';
-        const payload = typeof data === 'string' ? data : hashData;
+        setImageSourceUrl('');
+        const payload = typeof data === 'string' ? data : fragmentData;
 
         if (!payload) {
             setError(true);
@@ -57,25 +56,9 @@ export default function RenderImage() {
 
         try {
             const decoded = decodeImageDataUrl(payload);
-            // Avoid rendering giant data URLs directly (can throw "URI Too Long" in some browsers).
-            if (!decoded.bytes && decoded.dataUrl?.startsWith('data:') && decoded.dataUrl.length > 20_000) {
-                const base64 = decoded.dataUrl.split(',')[1] ?? '';
-                if (base64) {
-                    const binary = atob(base64);
-                    const bytes = new Uint8Array(binary.length);
-                    for (let i = 0; i < binary.length; i += 1) {
-                        bytes[i] = binary.charCodeAt(i);
-                    }
-                    setImageBytes(bytes);
-                    setImageDataUrl('');
-                } else {
-                    setImageDataUrl(decoded.dataUrl);
-                    setImageBytes(null);
-                }
-            } else {
-                setImageDataUrl(decoded.dataUrl);
-                setImageBytes(decoded.bytes ?? null);
-            }
+            const media = resolveMediaContent(decoded);
+            setImageDataUrl(media.dataUrl);
+            setImageBytes(media.bytes);
             setImageExtension(decoded.extension);
             setImageMimeType(decoded.mimeType || 'image/png');
             setError(false);
@@ -84,7 +67,7 @@ export default function RenderImage() {
         } finally {
             setIsReady(true);
         }
-    }, [data]);
+    }, [data, source, fragmentData, router.isReady]);
 
     // Note: we convert legacy huge `data:` payloads to bytes in the main decode effect above,
     // to avoid even a single render with an oversized `src=...`.
@@ -158,9 +141,7 @@ export default function RenderImage() {
                             <Button onClick={() => window.history.back()} variant="secondary">
                                 {t('notFound.goBack')}
                             </Button>
-                            <Link href="/" passHref legacyBehavior>
-                                <Button as="a">{t('notFound.backHome')}</Button>
-                            </Link>
+                            <LinkButton href="/">{t('notFound.backHome')}</LinkButton>
                         </ButtonGroup>
                     </ErrorContainer>
                 </RenderContainer>

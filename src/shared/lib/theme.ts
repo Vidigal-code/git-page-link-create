@@ -152,7 +152,7 @@ export function getDefaultThemeId(): string {
 export function getOppositeModeThemeId(currentThemeId: string): string | null {
     const currentTheme = availableThemes.find(t => t.id === currentThemeId);
 
-    if (!currentTheme || !currentTheme.supportsLightAndDarkModes) {
+    if (!currentTheme?.supportsLightAndDarkModes) {
         return null;
     }
 

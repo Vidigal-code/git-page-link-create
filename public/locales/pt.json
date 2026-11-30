@@ -117,6 +117,13 @@
         "urlTooLong": "O histórico ficou grande demais para um link seguro. Limpe o chat ou reduza as mensagens."
     },
     "create": {
+        "captionsUpload": "Adicionar legendas (.vtt)",
+        "captionsLanguage": "Idioma das legendas",
+        "captionsMissing": "Nenhuma legenda fornecida. Adicione um arquivo WebVTT para exibir legendas nesta prévia local.",
+        "captionsLocalOnly": "As legendas se aplicam apenas a esta prévia e não são incluídas nos links compartilhados.",
+        "captionsInvalid": "Escolha um arquivo WebVTT válido com trechos de legenda.",
+        "captionsRemove": "Remover legendas",
+        "captionsLoadError": "O navegador não conseguiu carregar estas legendas.",
         "navTitle": "Criar",
         "title": "Criar Novo Link",
         "toolSelectorTitle": "Escolha sua ferramenta",

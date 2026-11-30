@@ -13,12 +13,12 @@ export type ShortUrlDictionaryEntry = {
     note?: string;
 };
 
-import { BASE_PATH } from '@/shared/lib/basePath';
+import { BASE_PATH, trimTrailingSlashes } from '@/shared/lib/basePath';
 
 const PROD_ORIGIN = 'https://vidigal-code.github.io';
 
 function joinOriginAndBasePath(origin: string, basePath: string): string {
-    const o = origin.replace(/\/+$/, '');
+    const o = trimTrailingSlashes(origin);
     const b = (basePath || '').trim();
     if (!b) return o;
     const normalized = b.startsWith('/') ? b : `/${b}`;

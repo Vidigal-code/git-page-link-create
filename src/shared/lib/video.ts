@@ -26,7 +26,7 @@ export function encodeVideoDataUrl(dataUrl: string): string {
         const binary = atob(base64);
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i += 1) {
-            bytes[i] = binary.charCodeAt(i);
+            bytes[i] = (binary.codePointAt(i) ?? 0);
         }
         return encodeTypedBytesPayload(typeId, bytes);
     } catch {
@@ -54,7 +54,7 @@ export function decodeVideoDataUrl(encoded: string): VideoDataPayload {
     const match = /^data:(video\/[a-zA-Z0-9.+-]+);base64,/.exec(dataUrl);
 
     if (!match) {
-        throw new Error('Invalid video data');
+        throw new TypeError('Invalid video data');
     }
 
     const mimeType = match[1];
@@ -94,7 +94,7 @@ export function getSupportedVideoMimeType(preferred?: string): string {
 
 export async function compressVideoFile(file: File, options: VideoCompressionOptions = {}): Promise<string> {
     if (typeof window === 'undefined') {
-        throw new Error('Compression is only available in the browser');
+        throw new TypeError('Compression is only available in the browser');
     }
 
     if (!('MediaRecorder' in window)) {

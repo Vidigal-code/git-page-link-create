@@ -1,11 +1,14 @@
 # Dependencies
 /node_modules
+/.pnpm-store/
 yarn.lock
 /.pnp
 .pnp.js
 
 # Testing
 /coverage
+/playwright-report/
+/test-results/
 
 # Next.js
 /.next/

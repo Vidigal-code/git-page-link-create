@@ -5,8 +5,7 @@ import { parseRecoveryHash } from '@/shared/lib/recovery';
 export type ReplyTarget = { id: string } | null;
 
 export function newId(): string {
-    // Short, URL-friendly, stable enough for a link-based transcript
-    return `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+    return crypto.randomUUID();
 }
 
 export function isNonEmpty(value: string): boolean {
@@ -58,17 +57,23 @@ export function decodeChatPayload(compressed: string): ChatLinkPayload {
         .map((m) => {
             const obj = m as Record<string, unknown>;
             return {
-                id: String(obj.id ?? ''),
-                name: String(obj.name ?? ''),
-                text: String(obj.text ?? ''),
+                id: readMessageText(obj.id),
+                name: readMessageText(obj.name),
+                text: readMessageText(obj.text),
                 sentAtEpochMs: Number(obj.sentAtEpochMs ?? 0),
                 tzOffsetMinutes: Number(obj.tzOffsetMinutes ?? 0),
-                replyToId: obj.replyToId != null ? String(obj.replyToId) : undefined,
+                replyToId: readMessageText(obj.replyToId) || undefined,
             };
         })
         .filter((m) => Boolean(m.id && m.name && m.text && Number.isFinite(m.sentAtEpochMs)));
 
     return { v: 1, messages: safeMessages };
+}
+
+function readMessageText(value: unknown): string {
+    if (typeof value === 'string') return value;
+    if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+    return '';
 }
 
 export function buildChatLinkUrl(origin: string, compressedPayload: string): string {
@@ -79,7 +84,7 @@ export function buildChatLinkUrl(origin: string, compressedPayload: string): str
 
 export function tryReadChatPayloadFromUrl(url: string): { payload: ChatLinkPayload; compressed: string } | null {
     const parsed = parseRecoveryHash(url);
-    if (!parsed || parsed.type !== CHAT_TYPE_PREFIX) return null;
+    if (parsed?.type !== CHAT_TYPE_PREFIX) return null;
     if (!parsed.isCompressed || typeof parsed.data !== 'string') return null;
 
     try {

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, ReactNode } from 'react';
 import { withBasePath } from './basePath';
 
 export type Locale = 'pt' | 'en' | 'es';
@@ -79,8 +79,8 @@ const I18nContext = createContext<I18nContextType | undefined>(undefined);
 /**
  * I18n Provider Component
  */
-export function I18nProvider({ children }: { children: ReactNode }): React.ReactElement {
-    const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
+export function I18nProvider({ children }: { readonly children: ReactNode }): React.ReactElement {
+    const [locale, setLocale] = useState<Locale>(DEFAULT_LOCALE);
     const [translations, setTranslations] = useState<Translations>({});
     const [isLoading, setIsLoading] = useState(true);
 
@@ -90,12 +90,12 @@ export function I18nProvider({ children }: { children: ReactNode }): React.React
 
         const savedLocale = localStorage.getItem(STORAGE_KEY) as Locale | null;
         if (savedLocale && ['pt', 'en', 'es'].includes(savedLocale)) {
-            setLocaleState(savedLocale);
+            setLocale(savedLocale);
             return;
         }
 
         loadDefaultLocale().then((defaultLocale) => {
-            setLocaleState(defaultLocale);
+            setLocale(defaultLocale);
         });
     }, []);
 
@@ -108,21 +108,23 @@ export function I18nProvider({ children }: { children: ReactNode }): React.React
         });
     }, [locale]);
 
-    const setLocale = (newLocale: Locale) => {
-        setLocaleState(newLocale);
+    const changeLocale = useCallback((newLocale: Locale): void => {
+        setLocale(newLocale);
         if (typeof window !== 'undefined') {
             localStorage.setItem(STORAGE_KEY, newLocale);
         }
-    };
+    }, []);
 
-    const t = (key: string): string => {
+    const t = useCallback((key: string): string => {
         // Avoid flashing raw keys in the UI while translations are still loading.
         if (isLoading) return '';
         return getNestedValue(translations, key);
-    };
+    }, [isLoading, translations]);
+
+    const contextValue = useMemo(() => ({ locale, setLocale: changeLocale, t, isLoading }), [locale, changeLocale, t, isLoading]);
 
     return (
-        <I18nContext.Provider value={{ locale, setLocale, t, isLoading }}>
+        <I18nContext.Provider value={contextValue}>
             {children}
         </I18nContext.Provider>
     );

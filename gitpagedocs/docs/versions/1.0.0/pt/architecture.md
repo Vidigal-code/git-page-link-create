@@ -4,7 +4,7 @@ Aplicação estática para criar e compartilhar conteúdo em URLs: HTML, Markdow
 
 ## Comportamento implementado
 
-Next.js 15.5.12 com Pages Router, React 19.2.4, TypeScript 5.9.3 e styled-components 6.3.11 (versões resolvidas em pnpm-lock.yaml). `output: "export"` gera `out/`. Pako comprime, Marked interpreta Markdown, sanitize-html filtra Markdown e DOCX renderizados, PapaParse/XLSX leem tabelas, Mammoth interpreta DOCX, JSZip trabalha com arquivos compactados e qrcode gera códigos. `src/pages` contém as entradas das rotas; `features`, `entities`, `widgets` e `shared` separam fluxos, contratos de domínio, interface composta e utilitários reutilizáveis.
+Next.js 15.5.29 com Pages Router, React 19.2.9, TypeScript 5.9.3 e styled-components 6.3.11 (versões resolvidas em pnpm-lock.yaml). `output: "export"` gera `out/`. Pako comprime, Marked interpreta Markdown, sanitize-html filtra Markdown e DOCX renderizados, PapaParse/XLSX leem tabelas, Mammoth interpreta DOCX, JSZip trabalha com arquivos compactados e qrcode gera códigos. `src/pages` contém as entradas das rotas; `features`, `entities`, `widgets` e `shared` separam fluxos, contratos de domínio, interface composta e utilitários reutilizáveis.
 
 ```mermaid
 flowchart LR
@@ -14,6 +14,19 @@ flowchart LR
   Decode --> Render[Viewer]
   Decode --> Navigate[HTTP or HTTPS destination]
 ```
+
+## Módulos dos fluxos
+
+A criação separa a decodificação de conteúdo recuperado, a leitura de arquivos de texto, a validação de WebVTT e o ciclo de vida de URLs de objetos da composição da página. Os renderizadores compartilham sincronização do hash, resolução de mídia e conversão de tabelas. O componente de tabela mantém linhas e células repetidas com identidades estáveis. A compressão de imagens libera a memória do bitmap decodificado e as URLs de objetos tanto no sucesso quanto em falhas. Os geradores de templates preservam os contratos públicos e o resultado gerado, organizando as decisões de formatação em funções pequenas.
+
+- [src/features/create/lib/readTextFile.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/features/create/lib/readTextFile.ts)
+- [src/features/create/lib/recoveredContent.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/features/create/lib/recoveredContent.ts)
+- [src/features/create/lib/captions.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/features/create/lib/captions.ts)
+- [src/features/create/model/useObjectUrl.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/features/create/model/useObjectUrl.ts)
+- [src/features/render/model/useContentHash.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/features/render/model/useContentHash.ts)
+- [src/features/render/lib/mediaContent.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/features/render/lib/mediaContent.ts)
+- [src/features/render/lib/tableContent.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/features/render/lib/tableContent.ts)
+- [src/shared/ui/DataTableContent/index.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/shared/ui/DataTableContent/index.tsx)
 
 ## Arquivos relacionados
 

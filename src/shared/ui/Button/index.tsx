@@ -1,4 +1,5 @@
 import React, { ButtonHTMLAttributes } from 'react';
+import Link from 'next/link';
 import { StyledButton, SecondaryButton } from './Button.styles';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -7,7 +8,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     as?: React.ElementType;
 }
 
-export const Button: React.FC<ButtonProps> = ({
+export const Button: React.FC<Readonly<ButtonProps>> = ({
     variant = 'primary',
     children,
     as,
@@ -17,3 +18,12 @@ export const Button: React.FC<ButtonProps> = ({
 
     return <Component as={as} {...props}>{children}</Component>;
 };
+
+type LinkButtonProps = Omit<React.ComponentProps<typeof Link>, 'as' | 'legacyBehavior' | 'passHref'> & {
+    readonly variant?: 'primary' | 'secondary';
+};
+
+export function LinkButton({ variant = 'primary', ...props }: Readonly<LinkButtonProps>): React.JSX.Element {
+    if (variant === 'secondary') return <SecondaryButton as={Link} {...props} />;
+    return <StyledButton as={Link} {...props} />;
+}
