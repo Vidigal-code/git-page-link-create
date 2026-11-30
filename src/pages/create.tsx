@@ -1,9 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Head from 'next/head';
-import { marked } from 'marked';
+import { renderMarkdown } from '@/shared/lib/contentHtml';
 import Papa from 'papaparse';
 import * as XLSX from 'xlsx';
-import { Card } from '@/shared/ui/Card';
 import { Button } from '@/shared/ui/Button';
 import { useI18n } from '@/shared/lib/i18n';
 import { compress, decompress, decompressBytes } from '@/shared/lib/compression';
@@ -467,23 +466,18 @@ export default function Create() {
         }
     }, [content, contentType]);
 
-    const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>): void => {
         const file = event.target.files?.[0];
         if (!file) return;
 
         const reader = new FileReader();
+        reader.onerror = () => setError(t('create.error'));
 
         if (contentType === 'xlsx') {
-            reader.onload = (loadEvent) => {
-                const buffer = loadEvent.target?.result as ArrayBuffer;
-                setContent(new Uint8Array(buffer));
-            };
+            reader.onload = () => setContent(new Uint8Array(reader.result as ArrayBuffer));
             reader.readAsArrayBuffer(file);
         } else {
-            reader.onload = (loadEvent) => {
-                const text = loadEvent.target?.result as string;
-                setContent(text);
-            };
+            reader.onload = () => setContent(reader.result as string);
             reader.readAsText(file);
         }
     };
@@ -564,11 +558,10 @@ export default function Create() {
         if (contentType === 'html') {
             const strContent = typeof content === 'string' ? content : new TextDecoder().decode(content);
             const safeHtml = prepareHtmlForIframe(strContent);
-            const base64Content = btoa(unescape(encodeURIComponent(safeHtml)));
             return (
                 <PreviewFrame
-                    src={`data:text/html;base64,${base64Content}`}
-                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+                    srcDoc={safeHtml}
+                    sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
                     title="Live Preview"
                 />
             );
@@ -576,7 +569,7 @@ export default function Create() {
 
         if (contentType === 'md') {
             const strContent = typeof content === 'string' ? content : new TextDecoder().decode(content);
-            const htmlContent = marked(strContent);
+            const htmlContent = renderMarkdown(strContent);
             return <MarkdownPreview dangerouslySetInnerHTML={{ __html: htmlContent }} />;
         }
 
@@ -679,7 +672,6 @@ export default function Create() {
 
         return <p>Binary file loaded ({contentType.toUpperCase()}) - Use Download Original or view in the dedicated renderer after generating the link.</p>;
 
-        return null;
     };
 
     const handleRecoverContent = () => {
@@ -805,12 +797,8 @@ export default function Create() {
                 let viewUrl = '';
                 if (content instanceof Uint8Array) {
                     // Prefer blob URLs for large binaries (safer than huge data: URIs)
-                    try {
-                        if (recoveredObjectUrl) {
-                            URL.revokeObjectURL(recoveredObjectUrl);
-                        }
-                    } catch {
-                        // ignore
+                    if (recoveredObjectUrl) {
+                        URL.revokeObjectURL(recoveredObjectUrl);
                     }
                     try {
                         // Preserve exact byte range and avoid ArrayBufferLike typing issues
@@ -917,7 +905,7 @@ export default function Create() {
         if (!imageDataUrl || typeof window === 'undefined') return;
         setImageError('');
 
-        let resolved = imageDataUrl;
+        let resolved: string;
         try {
             resolved = await resolveDataUrlForEncoding(imageDataUrl);
         } catch {
@@ -941,7 +929,7 @@ export default function Create() {
         if (!imageDataUrl || typeof window === 'undefined') return;
         setImageError('');
 
-        let resolved = imageDataUrl;
+        let resolved: string;
         try {
             resolved = await resolveDataUrlForEncoding(imageDataUrl);
         } catch {
@@ -1012,7 +1000,7 @@ export default function Create() {
         if (!pdfDataUrl || typeof window === 'undefined') return;
         setPdfError('');
 
-        let resolved = pdfDataUrl;
+        let resolved: string;
         try {
             resolved = await resolveDataUrlForEncoding(pdfDataUrl);
         } catch {
@@ -1036,7 +1024,7 @@ export default function Create() {
         if (!pdfDataUrl || typeof window === 'undefined') return;
         setPdfError('');
 
-        let resolved = pdfDataUrl;
+        let resolved: string;
         try {
             resolved = await resolveDataUrlForEncoding(pdfDataUrl);
         } catch {
@@ -1123,7 +1111,7 @@ export default function Create() {
         if (!videoDataUrl || typeof window === 'undefined') return;
         setVideoError('');
 
-        let resolved = videoDataUrl;
+        let resolved: string;
         try {
             resolved = await resolveDataUrlForEncoding(videoDataUrl);
         } catch {
@@ -1147,7 +1135,7 @@ export default function Create() {
         if (!videoDataUrl || typeof window === 'undefined') return;
         setVideoError('');
 
-        let resolved = videoDataUrl;
+        let resolved: string;
         try {
             resolved = await resolveDataUrlForEncoding(videoDataUrl);
         } catch {
@@ -1251,7 +1239,7 @@ export default function Create() {
         if (!audioDataUrl || typeof window === 'undefined') return;
         setAudioError('');
 
-        let resolved = audioDataUrl;
+        let resolved: string;
         try {
             resolved = await resolveDataUrlForEncoding(audioDataUrl);
         } catch {
@@ -1275,7 +1263,7 @@ export default function Create() {
         if (!audioDataUrl || typeof window === 'undefined') return;
         setAudioError('');
 
-        let resolved = audioDataUrl;
+        let resolved: string;
         try {
             resolved = await resolveDataUrlForEncoding(audioDataUrl);
         } catch {

@@ -63,18 +63,18 @@ export function extractTokenFromUserInput(value: string): string {
     if (!cleaned) return '';
 
     // Raw token
-    if (/^AT[0-9A-Za-z][0-9A-Za-z\-_]+$/i.test(cleaned)) return cleaned;
+    if (/^AT[0-9a-z][0-9a-z\-_]+$/i.test(cleaned)) return cleaned;
 
     // Full URL containing `/shorturl/<code>` or `/s/<code>`
-    const matchPath = /\/(?:shorturl|s)\/(AT[0-9A-Za-z][0-9A-Za-z\-_]+|[a-z0-9]{1,3}-[^?#\s]+)/i.exec(cleaned);
+    const matchPath = /\/(?:shorturl|s)\/(AT[0-9a-z][0-9a-z\-_]+|[a-z0-9]{1,3}-[^?#\s]+)/i.exec(cleaned);
     if (matchPath?.[1]) return matchPath[1];
 
     // URL containing `?c=...` or `?code=...`
-    const matchQuery = /[?&](?:c|code)=(AT[0-9A-Za-z][0-9A-Za-z\-_]+)/i.exec(cleaned);
+    const matchQuery = /[?&](?:c|code)=(AT[0-9a-z][0-9a-z\-_]+)/i.exec(cleaned);
     if (matchQuery?.[1]) return matchQuery[1];
 
     // Hash containing `#c=...` or `#code=...`
-    const matchHash = /#(?:c|code)=(AT[0-9A-Za-z][0-9A-Za-z\-_]+)/i.exec(cleaned);
+    const matchHash = /#(?:c|code)=(AT[0-9a-z][0-9a-z\-_]+)/i.exec(cleaned);
     if (matchHash?.[1]) return matchHash[1];
 
     return cleaned;
@@ -98,6 +98,7 @@ export type ShortUrlCodecOptions = {
 const TOKEN_PREFIX = 'AT';
 const VERSION_GZIP_UTF8_DECIMAL = '1';
 const VERSION_GZIP_UTF8_B64URL_DICT = '2';
+const VERSION_UTF8_B64URL_DICT = '3';
 
 // 6 digits => supports up to 999,999 bytes in the gzip payload
 const LENGTH_DIGITS = 6;
@@ -123,21 +124,35 @@ function padFixedWidthDecimal(value: number, width: number): string {
 }
 
 function toBase64Url(base64: string): string {
-    return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return base64.replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 }
 
 function fromBase64Url(b64url: string): string {
     return normalizeUrlSafeBase64(b64url);
 }
 
+function decodeCompactPayload(payload: string, version: string): string {
+    if (!/^[a-zA-Z0-9\-_]+$/.test(payload)) {
+        throw new Error('Invalid shorturl token (bad base64url payload)');
+    }
+    const payloadBytes = base64ToUint8Array(fromBase64Url(payload));
+    const structured = version === VERSION_GZIP_UTF8_B64URL_DICT
+        ? pako.ungzip(payloadBytes)
+        : payloadBytes;
+    if (structured.length < 1) throw new Error('Invalid shorturl token (empty payload)');
+
+    const dictId = structured[0];
+    const remainder = new TextDecoder().decode(structured.slice(1));
+    const prefix = dictId ? getDictionaryPrefixById(dictId) : '';
+    const url = `${prefix}${remainder}`;
+    assertHttpUrl(url);
+    return url;
+}
+
 /**
- * Encodes a full URL into a digits-only token (prefixed with `AT`) that is reversible
- * purely on the frontend (no database).
- *
- * Token format:
- * - `AT` + version(1 digit) + length(6 digits) + decimal(bigint-as-string)
- *
- * The decimal portion is a reversible encoding of the (optionally gzipped) UTF-8 bytes.
+ * Encodes a URL into a reversible compact Base64URL token by default.
+ * Compact versions 2/3 contain dictionary-prefixed UTF-8, with/without gzip.
+ * Legacy decimal versions 1/0 also include a six-digit payload length header.
  */
 export function encodeShortUrlToken(originalUrl: string, options: ShortUrlCodecOptions = {}): string {
     const gzip = options.gzip ?? true;
@@ -160,8 +175,7 @@ export function encodeShortUrlToken(originalUrl: string, options: ShortUrlCodecO
 
         const b64 = uint8ArrayToBase64(payloadBytes);
         const b64url = toBase64Url(b64);
-        const version = gzip ? VERSION_GZIP_UTF8_B64URL_DICT : '3';
-        // Version 3 reserved for non-gzip b64url+dict; not used for now
+        const version = gzip ? VERSION_GZIP_UTF8_B64URL_DICT : VERSION_UTF8_B64URL_DICT;
         return `${TOKEN_PREFIX}${version}${b64url}`;
     }
 
@@ -194,23 +208,8 @@ export function decodeShortUrlToken(token: string): string {
     const version = cleaned.slice(TOKEN_PREFIX.length, TOKEN_PREFIX.length + 1);
     const payload = cleaned.slice(TOKEN_PREFIX.length + 1);
 
-    // v2: compact base64url (gzip + dict)
-    if (version === VERSION_GZIP_UTF8_B64URL_DICT) {
-        if (!/^[a-zA-Z0-9\-_]+$/.test(payload)) {
-            throw new Error('Invalid shorturl token (bad base64url payload)');
-        }
-        const base64 = fromBase64Url(payload);
-        const payloadBytes = base64ToUint8Array(base64);
-        const structured = pako.ungzip(payloadBytes);
-        if (structured.length < 1) throw new Error('Invalid shorturl token (empty payload)');
-
-        const dictId = structured[0] ?? 0;
-        const remainderBytes = structured.slice(1);
-        const remainder = new TextDecoder().decode(remainderBytes);
-        const prefix = dictId ? getDictionaryPrefixById(dictId) : '';
-        const url = `${prefix}${remainder}`;
-        assertHttpUrl(url);
-        return url;
+    if (version === VERSION_GZIP_UTF8_B64URL_DICT || version === VERSION_UTF8_B64URL_DICT) {
+        return decodeCompactPayload(payload, version);
     }
 
     // v0/v1: legacy digits-only
@@ -250,9 +249,15 @@ export function decodeShortUrlToken(token: string): string {
  * so `/shorturl/<token>` will be redirected to `/shorturl?code=<token>` automatically.
  */
 export function buildSiteShortUrl(prettySiteOrigin: string, token: string, basePath = ''): string {
-    const origin = prettySiteOrigin.replace(/\/+$/, '');
-    const base = basePath ? `/${basePath.replace(/^\/+|\/+$/g, '')}` : '';
+    const origin = trimTrailingSlashes(prettySiteOrigin);
+    const base = basePath ? `/${trimTrailingSlashes(basePath.replace(/^\/+/, ''))}` : '';
     return `${origin}${base}/shorturl/${token}`;
+}
+
+function trimTrailingSlashes(value: string): string {
+    let end = value.length;
+    while (end > 0 && value[end - 1] === '/') end -= 1;
+    return value.slice(0, end);
 }
 
 

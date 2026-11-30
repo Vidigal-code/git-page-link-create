@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import styled from 'styled-components';
 import { Card } from '@/shared/ui/Card';
 
@@ -20,11 +20,9 @@ const Frame = styled.iframe`
 `;
 
 export const TemplateLivePreview: React.FC<TemplateLivePreviewProps> = ({ title, html }) => {
-    const srcDoc = useMemo(() => html, [html]);
-
     return (
         <Card title={title}>
-            <Frame srcDoc={srcDoc} title={title} />
+            <Frame srcDoc={html} sandbox="allow-scripts" title={title} />
         </Card>
     );
 };

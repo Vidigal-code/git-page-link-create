@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import { marked } from 'marked';
+import { renderMarkdown } from '@/shared/lib/contentHtml';
 import Papa from 'papaparse';
 import * as XLSX from 'xlsx';
 import { useI18n } from '@/shared/lib/i18n';
-import { decompress, decompressBytes } from '@/shared/lib/compression';
+import { decompress } from '@/shared/lib/compression';
 import Link from 'next/link';
 import { Button } from '@/shared/ui/Button';
 import { decodePlatformType } from '@/shared/lib/shorturl/typeCodes';
@@ -23,6 +23,15 @@ import {
     ErrorTitle,
     ErrorDescription,
 } from '@/shared/styles/pages/render-all.styles';
+
+function decompressCompatibleText(content: string): string {
+    try {
+        return decompress(content);
+    } catch {
+        // Legacy fullscreen links can contain uncompressed text.
+        return content;
+    }
+}
 
 export default function RenderAll() {
     const router = useRouter();
@@ -51,16 +60,10 @@ export default function RenderAll() {
         if (typeof window === 'undefined') return;
 
         const hashValue = window.location.hash || '';
-        const hashData = hashValue.startsWith('#data=') ? hashValue.slice('#data='.length)
-            : hashValue.startsWith('#d=') ? hashValue.slice('#d='.length)
-                : '';
-        const resolvedHash = typeof hash === 'string'
-            ? hash
-            : typeof d === 'string'
-                ? d
-                : typeof data === 'string'
-                    ? data
-                    : hashData;
+        const marker = ['#data=', '#d='].find((prefix) => hashValue.startsWith(prefix));
+        const hashData = marker ? hashValue.slice(marker.length) : '';
+        const resolvedHash = [hash, d, data]
+            .find((value): value is string => typeof value === 'string') ?? hashData;
 
         if (!resolvedHash) {
             setError(true);
@@ -98,30 +101,14 @@ export default function RenderAll() {
                 const targetPath = specializedRedirects[type];
                 const query = window.location.search;
                 const isFullscreen = query.includes('fullscreen=1') || query.includes('fullscreen=true');
-                const finalQuery = isFullscreen ? query : (query ? `${query}&fullscreen=1` : '?fullscreen=1');
+                const separator = query ? '&' : '?';
+                const finalQuery = isFullscreen ? query : `${query}${separator}fullscreen=1`;
                 const hash = window.location.hash;
                 router.replace(`${targetPath}${finalQuery}${hash}`);
                 return;
             }
 
-            if (type === 'xlsx') {
-                try {
-                    const decompressed = decompressBytes(compressedContent);
-                    setContent(decompressed);
-                } catch (e) {
-                    //console.warn('Decompression failed for xlsx, using raw content:', e);
-                    // For xlsx, raw content might not be useful as a string, but we pass it anyway
-                    setContent(compressedContent);
-                }
-            } else {
-                try {
-                    const decompressed = decompress(compressedContent);
-                    setContent(decompressed);
-                } catch (e) {
-                    //console.warn('Decompression failed, using raw content:', e);
-                    setContent(compressedContent);
-                }
-            }
+            setContent(decompressCompatibleText(compressedContent));
             setContentType(type);
             setIsLoading(false);
         } catch {
@@ -161,7 +148,7 @@ export default function RenderAll() {
                 </Head>
                 <FullScreenIframe
                     srcDoc={htmlDoc || undefined}
-                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-modals allow-downloads"
+                    sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-modals allow-downloads"
                     title="Rendered Content"
                 />
             </>
@@ -170,7 +157,7 @@ export default function RenderAll() {
 
     if (contentType === 'md') {
         const strContent = typeof content === 'string' ? content : new TextDecoder().decode(content);
-        const htmlContent = marked(strContent);
+        const htmlContent = renderMarkdown(strContent);
         return (
             <PageWrapper>
                 <Head>

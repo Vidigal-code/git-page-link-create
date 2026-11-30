@@ -1,6 +1,6 @@
 # git-page-link-create: Contexto y flujos del proyecto
 
-GitPageDocs **0.0.32** · 1.0.0 · 2026-11-28
+GitPageDocs **0.0.33** · 1.0.0 · 2026-11-29
 
 ## Contexto
 
@@ -8,7 +8,7 @@ Aplicación estática para crear y compartir contenido en URLs: HTML, Markdown, 
 
 ## Stack y arquitectura
 
-Next.js 15 Pages Router, React 19, TypeScript 5.7 y styled-components 6. output: export genera out/. Pako comprime, Marked interpreta Markdown, PapaParse/XLSX leen tablas, Mammoth lee DOCX, JSZip maneja archivos y qrcode genera códigos. src/pages contiene entradas; features, entities, widgets y shared separan interfaz y utilidades.
+Next.js 15.5.12 con Pages Router, React 19.2.4, TypeScript 5.9.3 y styled-components 6.3.11 (versiones resueltas en pnpm-lock.yaml). `output: "export"` genera `out/`. Pako comprime, Marked interpreta Markdown, sanitize-html filtra Markdown y DOCX renderizados, PapaParse/XLSX leen tablas, Mammoth lee DOCX, JSZip maneja archivos y qrcode genera códigos. `src/pages` contiene las entradas de rutas; `features`, `entities`, `widgets` y `shared` separan flujos, contratos de dominio, interfaz compuesta y utilidades reutilizables.
 
 ```mermaid
 flowchart LR
@@ -25,17 +25,23 @@ flowchart LR
 
 2. /shorturl-create codifica la URL reversiblemente. AT2 usa diccionario de prefijos, gzip y Base64URL; AT1/AT0 son formatos decimales antiguos. El decoder rechaza destinos ajenos a HTTP/HTTPS. /shorturl lee c/code, hash o ruta; el fallback 404 recupera rutas profundas. La navegación ocurre en el navegador, sin HTTP 302 de una API. Comprimir no siempre reduce la URL.
 
+   El codec compacto usa AT2 para contenido gzip y AT3 para contenido UTF-8 sin compresión cuando `gzip: false`. Ambos mantienen el diccionario de prefijos y el transporte Base64URL. Los enlaces AT2 existentes y los enlaces decimales antiguos AT1/AT0 siguen siendo legibles. La decodificación rechaza payloads malformados y destinos ajenos a HTTP/HTTPS.
+
 3. /create-jobs, /create-portfolio y /create-links recogen datos y generan HTML compartible. /chat-link mantiene transcript local serializado como v:1/messages y comprimido en #d=chat-; mensajes nuevos requieren compartir el nuevo snapshot. No tiene servidor de chat ni integración WhatsApp. Un QR solo representa la URL.
 
 4. buildShortUrlCandidates también genera refcodes, elimina duplicados y ordena por longitud. Transporte por ruta limita códigos a 1500 caracteres; hay alternativa por hash. En instantRenderer un refcode de ruta local puede abrir directamente el renderizador. El resolvedor reconoce AT y refcodes.
 
 ## Datos, seguridad y límites
 
-Base64URL/gzip no cifran datos. No incluya credenciales ni información confidencial en enlaces. HTML, documentos y URLs externos son entrada no confiable; el aislamiento depende del renderizador. El codec limita el payload a 999.999 bytes; navegador, mensajería y hosting pueden imponer límites menores. Solicitudes remotas dependen de disponibilidad y CORS. La base de producción es /git-page-link-create.
+Base64URL/gzip no cifran datos. No incluya credenciales ni información confidencial en enlaces. HTML, documentos y URLs externos son entrada no confiable; el aislamiento depende del renderizador. La codificación limita el payload a 999.999 bytes; no es un límite del contenido descomprimido; navegador, mensajería y hosting pueden imponer límites menores. Solicitudes remotas dependen de disponibilidad y CORS. La base de producción es /git-page-link-create.
+
+Markdown y DOCX convertido pasan por una política compartida de sanitize-html antes de insertar HTML. Se eliminan el marcado activo y los esquemas de URL inseguros, conservando el formato de documento admitido. El HTML sin procesar sigue en un iframe con sandbox, scripts permitidos y sin `allow-same-origin`; no puede leer el DOM de la página principal ni su almacenamiento del mismo origen. Este aislamiento puede impedir HTML que espera acceder a la página anfitriona. Los recursos remotos siguen dependiendo de la disponibilidad de red y CORS, y la compresión no cifra el contenido compartido.
 
 ## Ejecución, pruebas y operación
 
-Instale con pnpm y pnpm-lock.yaml; use dev para desarrollo y build para exportar. Ejecute test, lint y type-check por separado: next.config.js permite errores de lint/tipos durante el build. export/deploy todavía usan next export, eliminado en Next.js 14; use build con output: export. Compruebe Unicode, payload inválido, rutas profundas, archivos grandes y renderizado sin red. Esta actualización no cambia el código de la aplicación ni publica una nueva versión de GitPageDocs. Un push a main activa deploy.yml y vuelve a publicar el sitio de la aplicación.
+Use Node.js 22.20 o Node.js 24 para desarrollo; CI usa Node.js 24. Las dependencias requieren al menos Node.js 20.19.
+
+Instale con `pnpm install --frozen-lockfile`; use `pnpm run dev` para desarrollo y `pnpm run build` para exportación estática. Los scripts `export` y `deploy` delegan al build; no suben archivos al alojamiento. `next export` se eliminó en Next.js 14 y `next start` no sirve una aplicación con `output: "export"`: sirva `out/` en un alojamiento estático bajo la ruta base configurada. Ejecute `pnpm test`, `pnpm run lint` y `pnpm run type-check`. CI ejecuta estas comprobaciones antes de generar y publicar el sitio; los errores de tipos también interrumpen el build. ESLint sigue siendo una comprobación explícita separada. Un push a `main` activa `deploy.yml` y vuelve a publicar la aplicación. Compruebe Unicode, payloads inválidos, rutas profundas y documentos no confiables antes de publicar.
 
 ## Referencia completa
 
@@ -43,29 +49,29 @@ Dependencias, comandos, endpoints, variables, contratos y pruebas están en la [
 
 ## Fuentes verificables
 
-- [next.config.js](https://github.com/Vidigal-code/git-page-link-create/blob/809f77e8fe2bd6c78a223db28a4c5e42973a0d91/next.config.js)
+- [next.config.js](https://github.com/Vidigal-code/git-page-link-create/blob/main/next.config.js)
 
-- [src/shared/lib/compression.ts](https://github.com/Vidigal-code/git-page-link-create/blob/809f77e8fe2bd6c78a223db28a4c5e42973a0d91/src/shared/lib/compression.ts)
+- [src/shared/lib/compression.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/shared/lib/compression.ts)
 
-- [src/shared/lib/shorturl/shorturl.ts](https://github.com/Vidigal-code/git-page-link-create/blob/809f77e8fe2bd6c78a223db28a4c5e42973a0d91/src/shared/lib/shorturl/shorturl.ts)
+- [src/shared/lib/shorturl/shorturl.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/shared/lib/shorturl/shorturl.ts)
 
-- [src/pages/404.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/809f77e8fe2bd6c78a223db28a4c5e42973a0d91/src/pages/404.tsx)
+- [src/pages/404.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/pages/404.tsx)
 
-- [src/pages/create.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/809f77e8fe2bd6c78a223db28a4c5e42973a0d91/src/pages/create.tsx)
+- [src/pages/create.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/pages/create.tsx)
 
-- [src/pages/render/index.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/809f77e8fe2bd6c78a223db28a4c5e42973a0d91/src/pages/render/index.tsx)
+- [src/pages/render/index.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/pages/render/index.tsx)
 
-- [src/pages/shorturl.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/809f77e8fe2bd6c78a223db28a4c5e42973a0d91/src/pages/shorturl.tsx)
+- [src/pages/shorturl.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/pages/shorturl.tsx)
 
-- [.github/workflows/deploy.yml](https://github.com/Vidigal-code/git-page-link-create/blob/809f77e8fe2bd6c78a223db28a4c5e42973a0d91/.github/workflows/deploy.yml)
+- [.github/workflows/deploy.yml](https://github.com/Vidigal-code/git-page-link-create/blob/main/.github/workflows/deploy.yml)
 
-- [src/features/shorturl/model/createCandidates.ts](https://github.com/Vidigal-code/git-page-link-create/blob/809f77e8fe2bd6c78a223db28a4c5e42973a0d91/src/features/shorturl/model/createCandidates.ts)
+- [src/features/shorturl/model/createCandidates.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/features/shorturl/model/createCandidates.ts)
 
 - [Next.js static export](https://nextjs.org/docs/app/guides/static-exports)
 
-## Navegación de la documentación con GitPageDocs 0.0.32
+## Navegación de la documentación con GitPageDocs 0.0.33
 
-Esta guía describe el runtime GitPageDocs **0.0.32**. La versión documental de este proyecto sigue siendo **1.0.0**. El visor oficial de GitPageDocs proporciona el runtime; este repositorio almacena el contenido y la configuración de la documentación.
+Esta guía describe el runtime GitPageDocs **0.0.33**. La versión documental de este proyecto sigue siendo **1.0.0**. El visor oficial de GitPageDocs proporciona el runtime; este repositorio almacena el contenido y la configuración de la documentación.
 
 ### Índice por etiquetas
 
@@ -87,7 +93,7 @@ Con el desplazamiento del índice desbloqueado, la entrada activa queda centrada
 
 Al validar en un móvil, revise el menú contraído, las áreas táctiles, el foco del teclado, las tablas y los bloques de código con desplazamiento horizontal. En dispositivos plegables, repita la navegación con la pantalla plegada y abierta, en ambas orientaciones, y compruebe que la entrada activa siga accesible tras cambiar el ancho. Utilice el control de pausa cuando haya efectos animados y respete la preferencia de movimiento reducido.
 
-GitPageDocs 0.0.32 utiliza `performance.mode: "auto"` para los efectos de los temas: reduce moderadamente la densidad en escritorio y utiliza un presupuesto menor por debajo de 768px, conservando las capas del tema. Las partículas ocultas se pausan y retoman la misma fase al cambiar el ancho. Para mantener la densidad completa, combine `site.backgroundEffects.overrides.performance: { "mode": "full" }` con `gitpagedocs/config.json`; la misma opción está disponible en `site.backgroundEffects.themes[themeId].performance`. Un override explícito de `layers` conserva la cantidad completa cuando no se define mode en los overrides. Seleccione `"auto"` explícitamente para aplicar el presupuesto también a las capas personalizadas.
+GitPageDocs 0.0.33 utiliza `performance.mode: "auto"` para los efectos de los temas: reduce moderadamente la densidad en escritorio y utiliza un presupuesto menor por debajo de 768px, conservando las capas del tema. Las partículas ocultas se pausan y retoman la misma fase al cambiar el ancho. Para mantener la densidad completa, combine `site.backgroundEffects.overrides.performance: { "mode": "full" }` con `gitpagedocs/config.json`; la misma opción está disponible en `site.backgroundEffects.themes[themeId].performance`. Un override explícito de `layers` conserva la cantidad completa cuando no se define mode en los overrides. Seleccione `"auto"` explícitamente para aplicar el presupuesto también a las capas personalizadas.
 
 ## Familia de tema fija y modo claro/oscuro
 
@@ -109,7 +115,7 @@ En 0.0.29, Anterior, Siguiente y Volver arriba quedan dentro de la tarjeta Markd
 
 El icono predeterminado del modo de enfoque es `LuScanEye`, distinto del icono de pantalla completa. Las opciones explícitas de icono o texto siguen disponibles en `site.icons.FocusMode`. Se conservan el foco por teclado, la preferencia de movimiento reducido, las traducciones y las reglas de acceso al contenido. Al cambiar la configuración, comprueba las tres alineaciones, el último párrafo y los límites de navegación en escritorio y móvil.
 
-## Archivos de código fuente y navegación del árbol en GitPageDocs 0.0.32
+## Archivos de código fuente y navegación del árbol en GitPageDocs 0.0.33
 
 Desde 0.0.30, Código fuente reconoce archivos UTF-16LE y UTF-16BE por su marca de orden de bytes (BOM). El visor elimina la marca inicial y conserva acentos, texto de alfabetos no latinos y emoji. Los archivos sin BOM de UTF-16 siguen decodificándose como UTF-8, incluidos los archivos UTF-8 con BOM. Esto corrige la visualización de archivos como un `.gitignore` en UTF-16 sin modificar el archivo del repositorio.
 

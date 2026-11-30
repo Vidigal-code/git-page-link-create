@@ -10,12 +10,12 @@ The root configuration retains project identity, theme and version history. Offi
 
 - Start with [project context](docs/versions/1.0.0/pt/project-guide.md) or the [English guide](docs/versions/1.0.0/en/project-guide.md).
 - Check [source reference](docs/versions/1.0.0/pt/source-reference.md) for declared dependencies, scripts, API routes and configuration names.
-- Keep Portuguese, English and Spanish routes synchronized in `docs/versions/1.0.0/config.json`.
+- Keep Portuguese, English and Spanish routes synchronized in `docs/versions/1.0.0/config.json`. Update the project guide, architecture, source reference and affected feature pages together when behavior changes.
 - Validate JSON, Markdown links and route destinations before publishing. Never copy private environment files into documentation.
 
 ## Toolchain
 
-Node.js 20 or later. Inspect the exact CLI version without regenerating project content:
+The documentation CLI requires Node.js 20 or later. For application development, use Node.js 22.20 or Node.js 24; the deployment workflow uses Node.js 24. Inspect the pinned CLI version without regenerating project content:
 
 ```sh
 npx --yes --package @gitpagedocs/cli@0.0.33 gitpagedocs version
@@ -35,4 +35,4 @@ Both entries in the layout catalog must enable `supportsLightAndDarkModes`, shar
 
 ## Layout configuration
 
-Layout settings use the official `gitpagelayouts/config.json` catalog, which contains `base`, `layouts` and `fallbackLayoutIds`. The upstream `gitpagelayouts/templates/`, `gitpagelayouts/docs/` and `gitpagelayouts/README.md` remain available. `pnpm run layouts:sync` regenerates templates and layout documentation from that catalog.
+Layout settings use the official `gitpagelayouts/config.json` catalog, which contains `base`, `layouts` and `fallbackLayoutIds`. The upstream `gitpagelayouts/templates/`, `gitpagelayouts/docs/` and `gitpagelayouts/README.md` remain available. In the upstream GitPageDocs repository, `pnpm run layouts:sync` regenerates templates and layout documentation from that catalog. This application does not define that script.

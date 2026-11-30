@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { encodeShortUrlToken } from '../src/shared/lib/shorturl/shorturl';
+import { buildSiteShortUrl, encodeShortUrlToken, extractTokenFromUserInput, type ShortUrlCodecOptions } from '../src/shared/lib/shorturl/shorturl';
 import { buildShortUrlCandidates, normalizeComparableUrl } from '../src/features/shorturl/model/createCandidates';
 import { resolveShortUrlTarget } from '../src/features/shorturl/model/resolveTargetUrl';
 
@@ -26,6 +26,57 @@ test('resolveShortUrlTarget decodes AT tokens', () => {
     const token = encodeShortUrlToken(input, { mode: 'compact' });
     const decoded = resolveShortUrlTarget(token);
     assert.equal(decoded, input);
+});
+
+test('resolveShortUrlTarget decodes compact tokens without gzip', () => {
+    const input = 'https://example.com/café?name=João#seção';
+    const token = encodeShortUrlToken(input, { mode: 'compact', gzip: false });
+
+    assert.equal(resolveShortUrlTarget(token), input);
+});
+
+const codecModes: ShortUrlCodecOptions[] = [
+    { mode: 'compact', gzip: true },
+    { mode: 'compact', gzip: false },
+    { mode: 'digits', gzip: true },
+    { mode: 'digits', gzip: false },
+];
+
+for (const options of codecModes) {
+    test(`shorturl preserves Unicode and query/fragment in ${options.mode}, gzip=${options.gzip}`, () => {
+        const input = 'https://example.com/café?name=João#seção';
+
+        assert.equal(resolveShortUrlTarget(encodeShortUrlToken(input, options)), input);
+    });
+
+    test(`shorturl rejects executable URLs in ${options.mode}, gzip=${options.gzip}`, () => {
+        const token = encodeShortUrlToken('javascript:alert(1)', options);
+
+        assert.throws(() => resolveShortUrlTarget(token), /protocol is not allowed/);
+    });
+}
+
+test('resolveShortUrlTarget decodes a known raw compact token with an empty dictionary prefix', () => {
+    assert.equal(resolveShortUrlTarget('AT3AGh0dHBzOi8vZXhhbXBsZS5jb20'), 'https://example.com');
+});
+
+test('resolveShortUrlTarget rejects malformed compact payloads', () => {
+    assert.throws(() => resolveShortUrlTarget('AT3%%%'), /bad base64url payload/);
+    assert.throws(() => resolveShortUrlTarget('AT3AA'), /not a valid URL/);
+});
+
+test('shorturl builders normalize deployment path slashes', () => {
+    assert.equal(buildSiteShortUrl('https://example.com///', 'AT3abc', '//app///'), 'https://example.com/app/shorturl/AT3abc');
+    assert.equal(buildSiteShortUrl('https://example.com/', 'AT3abc'), 'https://example.com/shorturl/AT3abc');
+});
+
+test('shorturl extraction preserves case-sensitive payloads across supported URL forms', () => {
+    const token = 'AT3aBc_123-x';
+    const inputs = [token, `https://example.com/s/${token}`, `https://example.com/?code=${token}`, `https://example.com/#c=${token}`];
+
+    for (const input of inputs) {
+        assert.equal(extractTokenFromUserInput(input), token);
+    }
 });
 
 test('normalizeComparableUrl keeps render aliases compatible', () => {

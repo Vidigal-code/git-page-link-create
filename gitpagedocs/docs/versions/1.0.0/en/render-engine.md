@@ -6,14 +6,21 @@ Markdown uses Marked; CSV/spreadsheets use their parsers; Office separates paylo
 
 Failures include malformed tokens, unknown types, invalid files, long URLs and CORS-blocked remote resources. Compressed content is not encrypted. Inspect each renderer's isolation behavior; Base64 does not imply universal sanitization.
 
+## Rendering boundaries
+
+Markdown and converted DOCX are filtered with a shared sanitize-html policy before HTML insertion. Active markup and unsafe URL schemes are removed while supported document formatting remains. Raw HTML still runs in a sandboxed iframe with scripts allowed and without `allow-same-origin`; it cannot read the parent page DOM or its same-origin storage. This isolation can break HTML that expects access to the host page. Remote resources still depend on network availability and CORS, and compression does not encrypt shared content.
+
+Links allow HTTP, HTTPS, mailto and tel schemes, plus relative URLs. Images retain HTTP/HTTPS and relative sources; inline data images are limited to base64 PNG, JPEG, GIF, WebP, AVIF and BMP. Inline SVG and HTML data images are removed. Template previews also run in a sandbox without same-origin access.
+
 ## Code and navigation
 
-- [src/pages/create.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/809f77e8fe2bd6c78a223db28a4c5e42973a0d91/src/pages/create.tsx)
-- [src/entities/content/lib/contracts.ts](https://github.com/Vidigal-code/git-page-link-create/blob/809f77e8fe2bd6c78a223db28a4c5e42973a0d91/src/entities/content/lib/contracts.ts)
-- [src/shared/lib/compression.ts](https://github.com/Vidigal-code/git-page-link-create/blob/809f77e8fe2bd6c78a223db28a4c5e42973a0d91/src/shared/lib/compression.ts)
-- [src/pages/render/index.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/809f77e8fe2bd6c78a223db28a4c5e42973a0d91/src/pages/render/index.tsx)
-- [src/pages/render-all/index.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/809f77e8fe2bd6c78a223db28a4c5e42973a0d91/src/pages/render-all/index.tsx)
-- [src/features/render-office/lib/officeDocument.ts](https://github.com/Vidigal-code/git-page-link-create/blob/809f77e8fe2bd6c78a223db28a4c5e42973a0d91/src/features/render-office/lib/officeDocument.ts)
+- [src/pages/create.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/pages/create.tsx)
+- [src/shared/lib/contentHtml.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/shared/lib/contentHtml.ts)
+- [src/entities/content/lib/contracts.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/entities/content/lib/contracts.ts)
+- [src/shared/lib/compression.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/shared/lib/compression.ts)
+- [src/pages/render/index.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/pages/render/index.tsx)
+- [src/pages/render-all/index.tsx](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/pages/render-all/index.tsx)
+- [src/features/render-office/lib/officeDocument.ts](https://github.com/Vidigal-code/git-page-link-create/blob/main/src/features/render-office/lib/officeDocument.ts)
 
 - [Project guide](?menu=en&lang=en&id=9)
 - [Source reference](?menu=en&lang=en&id=10)

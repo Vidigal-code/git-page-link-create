@@ -2,13 +2,13 @@ import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import { marked } from 'marked';
+import { renderMarkdown } from '@/shared/lib/contentHtml';
 import Papa from 'papaparse';
 import * as XLSX from 'xlsx';
 import { Card } from '@/shared/ui/Card';
 import { Button } from '@/shared/ui/Button';
 import { useI18n } from '@/shared/lib/i18n';
-import { decompress, decompressBytes } from '@/shared/lib/compression';
+import { decompress } from '@/shared/lib/compression';
 import { downloadFile, getMimeType, getFileExtension } from '@/shared/lib/download';
 import { decodePlatformType } from '@/shared/lib/shorturl/typeCodes';
 import { prepareHtmlForIframe } from '@/shared/lib/html';
@@ -42,13 +42,8 @@ export default function Render() {
     const resolvedSource = typeof source === 'string' ? source : '';
     const resolvedType = typeof type === 'string' ? type : '';
 
-    const resolvedHash = typeof hash === 'string'
-        ? hash
-        : typeof router.query.d === 'string'
-            ? (router.query.d as string)
-            : typeof data === 'string'
-                ? data
-                : '';
+    const resolvedHash = [hash, router.query.d, data]
+        .find((value): value is string => typeof value === 'string') ?? '';
 
     const [fragmentData, setFragmentData] = useState<string>('');
 
@@ -137,13 +132,7 @@ export default function Render() {
                 return;
             }
 
-            if (type === 'xlsx') {
-                const decompressed = decompressBytes(compressedContent);
-                setContent(decompressed);
-            } else {
-                const decompressed = decompress(compressedContent);
-                setContent(decompressed);
-            }
+            setContent(decompress(compressedContent));
             setContentType(type);
             setIsLoading(false);
         } catch {
@@ -183,12 +172,11 @@ export default function Render() {
         if (contentType === 'html') {
             const strContent = typeof content === 'string' ? content : new TextDecoder().decode(content);
             const safeHtml = prepareHtmlForIframe(strContent);
-            const base64Content = btoa(unescape(encodeURIComponent(safeHtml)));
             return (
                 <IframeContainer>
                     <StyledIframe
-                        src={`data:text/html;base64,${base64Content}`}
-                        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+                        srcDoc={safeHtml}
+                        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
                         title="Rendered HTML Content"
                     />
                 </IframeContainer>
@@ -220,7 +208,7 @@ export default function Render() {
 
         if (contentType === 'md') {
             const strContent = typeof content === 'string' ? content : new TextDecoder().decode(content);
-            const htmlContent = marked(strContent);
+            const htmlContent = renderMarkdown(strContent);
             return (
                 <Card>
                     <ScrollableContent>
