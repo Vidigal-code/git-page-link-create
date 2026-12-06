@@ -1,11 +1,5 @@
 import { compress, compressBytes } from '@/shared/lib/compression';
-import {
-    getMaxCsvUrlLength,
-    getMaxHtmlUrlLength,
-    getMaxMarkdownUrlLength,
-    getMaxUrlLength,
-    getMaxXlsxUrlLength,
-} from '@/shared/lib/theme';
+import { getMaxUrlLength } from '@/shared/lib/theme';
 import { encodePlatformType } from '@/shared/lib/shorturl/typeCodes';
 import { withBasePath } from '@/shared/lib/basePath';
 import type { ContentType, ToolType } from '@/entities/content/model/types';
@@ -23,13 +17,13 @@ export function isValidHttpUrl(value: string): boolean {
 export function getMaxLengthForContentType(type: ContentType): number {
     switch (type) {
         case 'html':
-            return getMaxHtmlUrlLength();
+            return getMaxUrlLength('html');
         case 'md':
-            return getMaxMarkdownUrlLength();
+            return getMaxUrlLength('markdown');
         case 'csv':
-            return getMaxCsvUrlLength();
+            return getMaxUrlLength('csv');
         case 'xlsx':
-            return getMaxXlsxUrlLength();
+            return getMaxUrlLength('xlsx');
         default:
             return getMaxUrlLength();
     }

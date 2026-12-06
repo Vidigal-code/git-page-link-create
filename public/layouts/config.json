@@ -1,0 +1,145 @@
+{
+    "hideThemeSelector": false,
+    "defaultLanguage": "en",
+    "defaultTheme": "aurora-dark",
+    "shortUrlRedirectDelaySeconds": 5,
+    "maxUrlLength": {
+        "default": 2000000
+    },
+    "themes": [
+        {
+            "id": "matrix-dark",
+            "name": "Matrix Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/matrix-dark.json",
+            "description": "Dark theme with neon green accents inspired by The Matrix",
+            "mode": "dark",
+            "family": "matrix"
+        },
+        {
+            "id": "matrix-light",
+            "name": "Matrix Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/matrix-light.json",
+            "description": "Light theme with green accents inspired by The Matrix",
+            "mode": "light",
+            "family": "matrix"
+        },
+        {
+            "id": "default",
+            "name": "Default Theme",
+            "author": "Kauan Vidigal",
+            "file": "templates/default.json",
+            "description": "Clean and minimal default theme",
+            "mode": "light"
+        },
+        {
+            "id": "github-dark",
+            "name": "GitHub Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/github-dark.json",
+            "description": "GitHub-inspired dark theme",
+            "mode": "dark",
+            "family": "github"
+        },
+        {
+            "id": "github-light",
+            "name": "GitHub Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/github-light.json",
+            "description": "GitHub-inspired light theme",
+            "mode": "light",
+            "family": "github"
+        },
+        {
+            "id": "cyberpunk-dark",
+            "name": "Cyberpunk Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/cyberpunk-dark.json",
+            "description": "Futuristic dark theme with neon pink and cyan accents",
+            "mode": "dark",
+            "family": "cyberpunk"
+        },
+        {
+            "id": "cyberpunk-light",
+            "name": "Cyberpunk Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/cyberpunk-light.json",
+            "description": "Futuristic light theme with bright pink and cyan accents",
+            "mode": "light",
+            "family": "cyberpunk"
+        },
+        {
+            "id": "aurora-dark",
+            "name": "Aurora Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/aurora-dark.json",
+            "description": "Modern dark theme with purple + cyan accents and glassy cards",
+            "mode": "dark",
+            "family": "aurora"
+        },
+        {
+            "id": "aurora-light",
+            "name": "Aurora Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/aurora-light.json",
+            "description": "Modern light theme with purple + teal accents and soft shadows",
+            "mode": "light",
+            "family": "aurora"
+        },
+        {
+            "id": "nord-dark",
+            "name": "Nord Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/nord-dark.json",
+            "description": "Calm Nord-inspired dark theme (icy blues, low contrast glare)",
+            "mode": "dark",
+            "family": "nord"
+        },
+        {
+            "id": "nord-light",
+            "name": "Nord Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/nord-light.json",
+            "description": "Calm Nord-inspired light theme (clean, readable, modern)",
+            "mode": "light",
+            "family": "nord"
+        },
+        {
+            "id": "sunset-dark",
+            "name": "Sunset Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/sunset-dark.json",
+            "description": "Warm dark theme with orange + pink accents (sunset vibe)",
+            "mode": "dark",
+            "family": "sunset"
+        },
+        {
+            "id": "sunset-light",
+            "name": "Sunset Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/sunset-light.json",
+            "description": "Warm light theme with orange + rose accents (soft, modern UI)",
+            "mode": "light",
+            "family": "sunset"
+        },
+        {
+            "id": "mono-dark",
+            "name": "Mono Pro Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/mono-dark.json",
+            "description": "Minimal dark theme with lime accent and high readability",
+            "mode": "dark",
+            "family": "mono"
+        },
+        {
+            "id": "mono-light",
+            "name": "Mono Pro Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/mono-light.json",
+            "description": "Minimal light theme with lime accent and clean surfaces",
+            "mode": "light",
+            "family": "mono"
+        }
+    ]
+}

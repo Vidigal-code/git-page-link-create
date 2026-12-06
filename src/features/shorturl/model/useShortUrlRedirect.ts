@@ -6,10 +6,7 @@ import { resolveShortUrlTarget } from '@/features/shorturl/model/resolveTargetUr
 export function useShortUrlRedirect(code: string, silentRedirect: boolean) {
     const [error, setError] = useState('');
     const [decodedUrl, setDecodedUrl] = useState('');
-    const delaySeconds = useMemo(() => {
-        const d = getShortUrlRedirectDelaySeconds();
-        return Number.isFinite(d) ? Math.max(0, Math.min(60, Math.floor(d))) : 5;
-    }, []);
+    const delaySeconds = useMemo(() => getShortUrlRedirectDelaySeconds(), []);
     const [countdownSec, setCountdownSec] = useState<number>(delaySeconds);
 
     useEffect(() => {

@@ -152,7 +152,7 @@ pnpm type-check
 
 ## Themes
 
-Themes live in `public/layouts/templates/`. The catalog is defined in `public/layouts/layoutsConfig.json`.
+Themes live in `public/layouts/templates/`. The catalog is defined in `public/layouts/config.json`.
 
 ## Internationalization
 

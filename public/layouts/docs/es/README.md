@@ -4,29 +4,29 @@ Esta carpeta guarda el catálogo de temas y los archivos de plantilla usados por
 
 ## Archivos
 
-- `public/layouts/layoutsConfig.json` — catálogo de temas, valores por defecto y límites
-- `public/layouts/templates/*.json` — definiciones de temas
+- `public/layouts/config.json` — catálogo de temas, valores por defecto y límites
+- `public/layouts/templates/*.json` — definiciones de los temas
 
-## `layoutsConfig.json`
+## `config.json`
 
-**Campos principales**
+**Campos de nivel superior**
 
-- `HideThemeSelector` (boolean) — oculta el selector de tema en el encabezado
-- `MaxUrlLength` (number) — longitud máxima permitida para URLs generadas
-- `LangDefault` (string) — idioma por defecto (ej.: `en`)
-- `default` (string) — id del tema por defecto (debe existir en `layouts`)
-- `layouts` (array) — lista de temas disponibles
+- `hideThemeSelector` (boolean) — oculta el selector de temas en el encabezado
+- `defaultLanguage` (string) — código del idioma por defecto (p. ej., `en`)
+- `defaultTheme` (string) — id del tema por defecto (debe existir en `themes`)
+- `shortUrlRedirectDelaySeconds` (number) — cuenta regresiva antes de redirigir una URL corta (0–60)
+- `maxUrlLength` (object) — longitud máxima de la URL de los enlaces generados: `default` se aplica a todos los enlaces; `html`, `markdown`, `csv`, `xlsx`, `image`, `pdf`, `video`, `audio` y `office` son opcionales y lo reemplazan por tipo de contenido
+- `themes` (array) — lista de temas disponibles
 
 **Campos de cada tema**
 
-- `id` (string) — id único
+- `id` (string) — id único del tema
 - `name` (string) — nombre visible
 - `author` (string)
 - `file` (string) — ruta relativa a `public/layouts`
-- `preview` (string) — descripción corta
-- `supportsLightAndDarkModes` (boolean)
-- `supportsLightAndDarkModesReference` (string, opcional) — vincula temas claros/oscuros
+- `description` (string) — descripción corta
 - `mode` (`"light"` | `"dark"`)
+- `family` (string, opcional) — los temas con la misma familia son las variantes clara y oscura entre sí
 
 ## Estructura del tema (templates)
 
@@ -41,5 +41,5 @@ Cada archivo en `public/layouts/templates/` sigue esta forma:
 ## Añadir un tema
 
 1. Crea un JSON en `public/layouts/templates/`.
-2. Regístralo en `layoutsConfig.json` dentro de `layouts`.
+2. Regístralo en `config.json` dentro de `themes`.
 3. Recarga la app y selecciona el tema.

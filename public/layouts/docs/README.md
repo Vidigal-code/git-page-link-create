@@ -4,18 +4,19 @@ This folder stores the theme catalog and template files used by the app.
 
 ## Files
 
-- `public/layouts/layoutsConfig.json` — theme catalog, defaults, and limits
+- `public/layouts/config.json` — theme catalog, defaults, and limits
 - `public/layouts/templates/*.json` — theme definitions
 
-## `layoutsConfig.json`
+## `config.json`
 
 **Top-level fields**
 
-- `HideThemeSelector` (boolean) — hide the theme selector in the header
-- `MaxUrlLength` (number) — maximum allowed URL length for generated links
-- `LangDefault` (string) — default language code (e.g., `en`)
-- `default` (string) — default theme id (must exist in `layouts`)
-- `layouts` (array) — list of available themes
+- `hideThemeSelector` (boolean) — hide the theme selector in the header
+- `defaultLanguage` (string) — default language code (e.g., `en`)
+- `defaultTheme` (string) — default theme id (must exist in `themes`)
+- `shortUrlRedirectDelaySeconds` (number) — countdown before a short URL redirects (0–60)
+- `maxUrlLength` (object) — maximum allowed URL length for generated links: `default` applies to every link; optional `html`, `markdown`, `csv`, `xlsx`, `image`, `pdf`, `video`, `audio` and `office` override it per content type
+- `themes` (array) — list of available themes
 
 **Theme item fields**
 
@@ -23,10 +24,9 @@ This folder stores the theme catalog and template files used by the app.
 - `name` (string) — display name
 - `author` (string)
 - `file` (string) — path relative to `public/layouts`
-- `preview` (string) — short description
-- `supportsLightAndDarkModes` (boolean)
-- `supportsLightAndDarkModesReference` (string, optional) — links paired themes
+- `description` (string) — short description
 - `mode` (`"light"` | `"dark"`)
+- `family` (string, optional) — themes with the same family are the light and dark variants of each other
 
 ## Theme template structure
 
@@ -41,5 +41,5 @@ Each file in `public/layouts/templates/` follows this shape:
 ## Add a new theme
 
 1. Create a JSON file in `public/layouts/templates/`.
-2. Add it to `layoutsConfig.json` under `layouts`.
+2. Add it to `config.json` under `themes`.
 3. Refresh the app and select the new theme.

@@ -1,7 +1,9 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, ReactNode } from 'react';
 import { withBasePath } from './basePath';
+import { loadLayoutsConfig } from './layoutsConfig';
 
-export type Locale = 'pt' | 'en' | 'es';
+const SUPPORTED_LOCALES = ['pt', 'en', 'es'] as const;
+export type Locale = (typeof SUPPORTED_LOCALES)[number];
 
 type Translations = Record<string, unknown>;
 
@@ -14,7 +16,6 @@ interface I18nContextType {
 
 const STORAGE_KEY = 'git-page-link-create-locale';
 const DEFAULT_LOCALE: Locale = 'en';
-let cachedDefaultLocale: Locale | null = null;
 
 const cachedTranslations: Record<Locale, Translations> = {} as Record<Locale, Translations>;
 
@@ -37,22 +38,13 @@ async function loadTranslations(locale: Locale): Promise<Translations> {
     }
 }
 
-async function loadDefaultLocale(): Promise<Locale> {
-    if (cachedDefaultLocale) {
-        return cachedDefaultLocale;
-    }
+function isLocale(value: string): value is Locale {
+    return (SUPPORTED_LOCALES as readonly string[]).includes(value);
+}
 
-    try {
-        const url = withBasePath('/layouts/layoutsConfig.json');
-        const response = await fetch(url);
-        const data = await response.json();
-        const lang = data?.LangDefault as Locale | undefined;
-        cachedDefaultLocale = lang && ['pt', 'en', 'es'].includes(lang) ? lang : DEFAULT_LOCALE;
-        return cachedDefaultLocale;
-    } catch {
-        cachedDefaultLocale = DEFAULT_LOCALE;
-        return cachedDefaultLocale;
-    }
+async function loadDefaultLocale(): Promise<Locale> {
+    const { defaultLanguage } = await loadLayoutsConfig();
+    return isLocale(defaultLanguage) ? defaultLanguage : DEFAULT_LOCALE;
 }
 
 /**
@@ -89,7 +81,7 @@ export function I18nProvider({ children }: { readonly children: ReactNode }): Re
         if (typeof window === 'undefined') return;
 
         const savedLocale = localStorage.getItem(STORAGE_KEY) as Locale | null;
-        if (savedLocale && ['pt', 'en', 'es'].includes(savedLocale)) {
+        if (savedLocale && isLocale(savedLocale)) {
             setLocale(savedLocale);
             return;
         }

@@ -11,12 +11,7 @@ import { downloadFile, getFileExtension, getMimeType } from '@/shared/lib/downlo
 import { convertDocxToHtml } from '@/shared/lib/office-docx';
 import { encodePlatformType } from '@/shared/lib/shorturl/typeCodes';
 import {
-    getMaxAudioUrlLength,
-    getMaxImageUrlLength,
-    getMaxOfficeUrlLength,
-    getMaxPdfUrlLength,
     getMaxUrlLength,
-    getMaxVideoUrlLength,
     loadAvailableThemes,
 } from '@/shared/lib/theme';
 import { withBasePath } from '@/shared/lib/basePath';
@@ -266,7 +261,7 @@ export default function Create() {
             setAudioRecordingPercent(0);
             setIsAudioRecording(true);
 
-            const maxLen = getMaxAudioUrlLength();
+            const maxLen = getMaxUrlLength('audio');
             const safetyBuffer = 1400; // avoid overshooting due to headers/rounding
 
             recorder.ondataavailable = (event) => {
@@ -570,7 +565,7 @@ export default function Create() {
         try {
             const dataUrl = shouldCompress
                 ? await compressImageFile(file, {
-                    targetUrlLength: getMaxImageUrlLength(),
+                    targetUrlLength: getMaxUrlLength('image'),
                     onProgress: setImageCompressProgress,
                 })
                 : await fileToDataUrl(file);
@@ -633,7 +628,7 @@ export default function Create() {
         const fullPath = withBasePath('render/image');
         const link = `${baseUrl}${fullPath}#d=${encoded}`;
 
-        if (link.length > getMaxImageUrlLength()) {
+        if (link.length > getMaxUrlLength('image')) {
             setImageError(t('create.urlTooLong'));
             return;
         }
@@ -728,7 +723,7 @@ export default function Create() {
         const fullPath = withBasePath('render/pdf');
         const link = `${baseUrl}${fullPath}#d=${encoded}`;
 
-        if (link.length > getMaxPdfUrlLength()) {
+        if (link.length > getMaxUrlLength('pdf')) {
             setPdfError(t('create.urlTooLong'));
             return;
         }
@@ -752,7 +747,7 @@ export default function Create() {
         const fullPath = withBasePath('render/pdf?fullscreen=1');
         const link = `${baseUrl}${fullPath}#d=${encoded}`;
 
-        if (link.length > getMaxPdfUrlLength()) {
+        if (link.length > getMaxUrlLength('pdf')) {
             setPdfError(t('create.urlTooLong'));
             return;
         }
@@ -776,7 +771,7 @@ export default function Create() {
         try {
             const dataUrl = shouldCompress
                 ? await compressVideoFile(file, {
-                    targetUrlLength: getMaxVideoUrlLength(),
+                    targetUrlLength: getMaxUrlLength('video'),
                     onProgress: setVideoCompressProgress,
                 })
                 : await fileToDataUrl(file);
@@ -839,7 +834,7 @@ export default function Create() {
         const fullPath = withBasePath('render/video');
         const link = `${baseUrl}${fullPath}#d=${encoded}`;
 
-        if (link.length > getMaxVideoUrlLength()) {
+        if (link.length > getMaxUrlLength('video')) {
             setVideoError(t('create.urlTooLong'));
             return;
         }
@@ -863,7 +858,7 @@ export default function Create() {
         const fullPath = withBasePath('render/video?fullscreen=1');
         const link = `${baseUrl}${fullPath}#d=${encoded}`;
 
-        if (link.length > getMaxVideoUrlLength()) {
+        if (link.length > getMaxUrlLength('video')) {
             setVideoError(t('create.urlTooLong'));
             return;
         }
@@ -904,7 +899,7 @@ export default function Create() {
         try {
             const dataUrl = shouldCompress
                 ? await compressAudioFile(file, {
-                    targetUrlLength: getMaxAudioUrlLength(),
+                    targetUrlLength: getMaxUrlLength('audio'),
                     onProgress: setAudioCompressProgress,
                 })
                 : await fileToDataUrl(file);
@@ -967,7 +962,7 @@ export default function Create() {
         const fullPath = withBasePath('render/audio');
         const link = `${baseUrl}${fullPath}#d=${encoded}`;
 
-        if (link.length > getMaxAudioUrlLength()) {
+        if (link.length > getMaxUrlLength('audio')) {
             setAudioError(t('create.urlTooLong'));
             return;
         }
@@ -991,7 +986,7 @@ export default function Create() {
         const fullPath = withBasePath('render/audio?fullscreen=1');
         const link = `${baseUrl}${fullPath}#d=${encoded}`;
 
-        if (link.length > getMaxAudioUrlLength()) {
+        if (link.length > getMaxUrlLength('audio')) {
             setAudioError(t('create.urlTooLong'));
             return;
         }
@@ -1073,7 +1068,7 @@ export default function Create() {
                     fileName: officeFile?.name,
                 });
 
-                if (link.length > getMaxOfficeUrlLength()) {
+                if (link.length > getMaxUrlLength('office')) {
                     setOfficeError(t('create.urlTooLong'));
                     return;
                 }
@@ -1097,7 +1092,7 @@ export default function Create() {
             sourceUrl: sourceValue,
         });
 
-        if (link.length > getMaxOfficeUrlLength()) {
+        if (link.length > getMaxUrlLength('office')) {
             setOfficeError(t('create.urlTooLong'));
             return;
         }
@@ -1122,7 +1117,7 @@ export default function Create() {
                     fullscreen: true,
                 });
 
-                if (link.length > getMaxOfficeUrlLength()) {
+                if (link.length > getMaxUrlLength('office')) {
                     setOfficeError(t('create.urlTooLong'));
                     return;
                 }
@@ -1147,7 +1142,7 @@ export default function Create() {
             fullscreen: true,
         });
 
-        if (link.length > getMaxOfficeUrlLength()) {
+        if (link.length > getMaxUrlLength('office')) {
             setOfficeError(t('create.urlTooLong'));
             return;
         }
