@@ -1,47 +1,62 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
+import { COMPACT_VIEWPORT, TOUCH_TARGET_SIZE } from '@/shared/styles/formControl';
 
-export const SelectWrapper = styled.div`
-  position: relative;
-  width: 100%;
-  display: inline-block;
+const COMPACT_HEIGHT = '34px';
+const COMPACT_MAX_WIDTH = '170px';
+const COMPACT_VIEWPORT_HEIGHT = '50px';
+const CONTROL_PADDING_X = '16px';
+
+export const SelectField = styled.div<{ $compact?: boolean }>`
+  min-width: 0;
+  max-width: ${({ $compact }) => ($compact ? COMPACT_MAX_WIDTH : '100%')};
+`;
+
+export const SelectValue = styled.span`
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 `;
 
 export const SelectIcon = styled.span`
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
+  flex: none;
   color: ${({ theme }) => theme.components.select.iconColor};
   font-size: 0.85rem;
-  transition: all ${({ theme }) => theme.animations.transitionDuration};
-  z-index: 1;
   line-height: 1;
+`;
 
-  @media (max-width: 900px) {
-    right: 16px;
-    font-size: 0.9rem;
+interface SelectTriggerProps {
+  $configKey?: 'languageSelect' | 'themeSelect';
+  $compact?: boolean;
+}
+
+/** Dense appearance for selects embedded in toolbars; applies at every viewport width. */
+const compactSelectStyles = css`
+  && {
+    width: 100%;
+    height: ${COMPACT_HEIGHT};
+    min-height: 0;
+    gap: 6px;
+    padding: 0 8px;
+    border-width: 1px;
+    font-size: ${({ theme }) => theme.typography.fontSize.small};
+    font-weight: 400;
+    text-align: left;
   }
 `;
 
-interface StyledSelectProps {
-  $configKey?: 'languageSelect' | 'themeSelect';
-}
-
-export const StyledSelect = styled.select<StyledSelectProps>`
+export const SelectTrigger = styled.button<SelectTriggerProps>`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
   width: ${({ theme, $configKey }) =>
     ($configKey && theme.components.headerControls?.[$configKey]?.width) || '100%'};
   
-  /* Use headerControls common styles if configKey acts as a flag, or fallback to select config */
-  /* Ensure right padding always accommodates the icon */
-  padding: ${({ theme, $configKey }) => {
-    if ($configKey && theme.components.headerControls?.common.padding) {
-      // Extract left padding from headerControls, but force right padding for icon
-      const leftPadding = theme.components.headerControls.common.padding.split(' ')[1] || '16px';
-      return `0 40px 0 ${leftPadding}`;
-    }
-    return theme.components.select.padding;
-  }};
+  padding: ${({ theme, $configKey }) =>
+    ($configKey && theme.components.headerControls?.common.padding) || `0 ${CONTROL_PADDING_X}`};
+  min-height: ${TOUCH_TARGET_SIZE};
     
   background-color: ${({ theme, $configKey }) =>
     ($configKey && theme.components.headerControls?.common.backgroundColor) || theme.components.select.backgroundColor};
@@ -53,6 +68,7 @@ export const StyledSelect = styled.select<StyledSelectProps>`
     ($configKey && theme.components.headerControls?.common.borderRadius) || theme.components.select.borderRadius};
     
   color: ${({ theme }) => theme.colors.text};
+  color-scheme: ${({ theme }) => theme.mode};
   
   font-size: ${({ theme, $configKey }) =>
     ($configKey && theme.components.headerControls?.common.fontSize) || theme.typography.fontSize.base};
@@ -62,21 +78,10 @@ export const StyledSelect = styled.select<StyledSelectProps>`
   cursor: pointer;
   transition: all ${({ theme }) => theme.animations.transitionDuration};
   text-align: ${({ theme }) => theme.components.select.textAlign};
-  text-align-last: ${({ theme }) => theme.components.select.textAlign};
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  
-  /* Text overflow handling */
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  
   /* Height override if in header */
   ${({ theme, $configKey }) => $configKey && theme.components.headerControls?.common.height && `
       height: ${theme.components.headerControls.common.height};
-      display: flex;
-      align-items: center;
+      min-height: 0;
   `}
   
   &:hover {
@@ -86,7 +91,7 @@ export const StyledSelect = styled.select<StyledSelectProps>`
     `}
   }
   
-  &:focus {
+  &:focus-visible {
     outline: none;
     border-color: ${({ theme }) => theme.components.select.focusBorderColor};
     box-shadow: ${({ theme }) => theme.components.select.focusGlow};
@@ -97,21 +102,15 @@ export const StyledSelect = styled.select<StyledSelectProps>`
     cursor: not-allowed;
   }
   
-  option {
-    background-color: ${({ theme }) => theme.colors.background};
-    color: ${({ theme }) => theme.colors.text};
-    padding: 12px;
-    font-weight: 600;
-    text-align: center;
-  }
-
-  @media (max-width: 900px) {
+  @media (max-width: ${COMPACT_VIEWPORT}) {
     /* Force full width on mobile/tablet to fix distinct layout */
     width: 100% !important;
-    padding: 12px 45px 12px 20px;
+    padding: 0 20px;
     font-size: ${({ theme }) => theme.typography.fontSize.medium};
-    height: 50px; /* Taller touch target */
+    height: ${COMPACT_VIEWPORT_HEIGHT};
   }
+
+  ${({ $compact }) => $compact && compactSelectStyles}
 `;
 
 export const SelectLabel = styled.label`

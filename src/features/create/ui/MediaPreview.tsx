@@ -2,6 +2,8 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { useI18n, type Locale } from '@/shared/lib/i18n';
 import { readCaptionFile } from '../lib/captions';
 import { useObjectUrl } from '../model/useObjectUrl';
+import { Button } from '@/shared/ui/Button';
+import { Input } from '@/shared/ui/Input';
 import { Select } from '@/shared/ui/Select';
 
 interface MediaPreviewProps {
@@ -103,11 +105,10 @@ export function MediaPreview({ source, type }: Readonly<MediaPreviewProps>): Rea
                 : <audio src={source} controls style={{ width: '100%' }}><track key={captionUrl} kind="captions" {...trackProps} /></audio>}
             {type === 'audio' && <p aria-live="polite">{activeCaption}</p>}
             <p>{captionFile && captionUrl === loadedCaptionUrl ? captionFile.name : t('create.captionsMissing')}</p>
-            <label htmlFor={uploadId}>{t('create.captionsUpload')}</label>
-            <input id={uploadId} type="file" accept=".vtt,text/vtt" onChange={handleUpload} />
+            <Input id={uploadId} label={t('create.captionsUpload')} type="file" accept=".vtt,text/vtt" onChange={handleUpload} />
             <Select id={`${uploadId}-language`} label={t('create.captionsLanguage')} value={language}
-                options={CAPTION_LANGUAGES} onChange={(event) => setLanguage(event.target.value as Locale)} />
-            {captionFile && <button type="button" onClick={removeCaptions}>{t('create.captionsRemove')}</button>}
+                options={CAPTION_LANGUAGES} onChange={(value) => setLanguage(value as Locale)} />
+            {captionFile && <Button type="button" variant="secondary" onClick={removeCaptions}>{t('create.captionsRemove')}</Button>}
             <p>{t('create.captionsLocalOnly')}</p>
             {error && <p role="alert">{error}</p>}
         </div>

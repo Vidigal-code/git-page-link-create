@@ -24,7 +24,8 @@ import {
     type ToolbarActions,
     type ToolbarState,
 } from './toolbarModel';
-import { ColorInput, Toolbar, ToolbarButton, ToolbarGroup, ToolbarSelect } from './RichTextEditor.styles';
+import { Select, type SelectOption } from '@/shared/ui/Select';
+import { ColorInput, Toolbar, ToolbarButton, ToolbarGroup } from './RichTextEditor.styles';
 
 export interface ToolbarLabels {
     toolbar: string;
@@ -97,6 +98,15 @@ function ToggleButton({ label, active, disabled, onClick, children }: Readonly<T
 export function RichTextToolbar({ state, actions, labels }: Readonly<RichTextToolbarProps>): React.JSX.Element {
     const disabled = actions === null;
     const call = <T extends unknown[]>(action: ((...args: T) => void) | undefined) => (...args: T) => action?.(...args);
+    const blockTypeOptions: SelectOption[] = BLOCK_TYPES.map((blockType) => ({ value: blockType, label: labels[BLOCK_LABEL_KEY[blockType]] }));
+    const fontOptions: SelectOption[] = [
+        { value: '', label: labels.defaultFont },
+        ...RICH_TEXT_FONTS.map((font) => ({ value: font.id, label: font.label, fontFamily: font.cssFontFamily })),
+    ];
+    const fontSizeOptions: SelectOption[] = [
+        { value: '', label: labels.defaultSize },
+        ...RICH_TEXT_FONT_SIZES.map((size) => ({ value: size, label: size.replace('px', '') })),
+    ];
 
     return (
         <Toolbar role="toolbar" aria-label={labels.toolbar}>
@@ -110,23 +120,9 @@ export function RichTextToolbar({ state, actions, labels }: Readonly<RichTextToo
             </ToolbarGroup>
 
             <ToolbarGroup>
-                <ToolbarSelect aria-label={labels.blockType} value={state.blockType} disabled={disabled} onChange={(event) => actions?.setBlockType(event.target.value as BlockType)}>
-                    {BLOCK_TYPES.map((blockType) => (
-                        <option key={blockType} value={blockType}>{labels[BLOCK_LABEL_KEY[blockType]]}</option>
-                    ))}
-                </ToolbarSelect>
-                <ToolbarSelect aria-label={labels.fontFamily} value={findRichTextFont(state.fontFamily)?.id ?? ''} disabled={disabled} onChange={(event) => actions?.setFontFamily(RICH_TEXT_FONTS.find((font) => font.id === event.target.value)?.cssFontFamily ?? '')}>
-                    <option value="">{labels.defaultFont}</option>
-                    {RICH_TEXT_FONTS.map((font) => (
-                        <option key={font.id} value={font.id} style={{ fontFamily: font.cssFontFamily }}>{font.label}</option>
-                    ))}
-                </ToolbarSelect>
-                <ToolbarSelect aria-label={labels.fontSize} value={state.fontSize} disabled={disabled} onChange={(event) => actions?.setFontSize(event.target.value)}>
-                    <option value="">{labels.defaultSize}</option>
-                    {RICH_TEXT_FONT_SIZES.map((size) => (
-                        <option key={size} value={size}>{size.replace('px', '')}</option>
-                    ))}
-                </ToolbarSelect>
+                <Select compact aria-label={labels.blockType} options={blockTypeOptions} value={state.blockType} disabled={disabled} onChange={(value) => actions?.setBlockType(value as BlockType)} />
+                <Select compact aria-label={labels.fontFamily} options={fontOptions} value={findRichTextFont(state.fontFamily)?.id ?? ''} disabled={disabled} onChange={(value) => actions?.setFontFamily(RICH_TEXT_FONTS.find((font) => font.id === value)?.cssFontFamily ?? '')} />
+                <Select compact aria-label={labels.fontSize} options={fontSizeOptions} value={state.fontSize} disabled={disabled} onChange={(value) => actions?.setFontSize(value)} />
             </ToolbarGroup>
 
             <ToolbarGroup>

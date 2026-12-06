@@ -66,7 +66,7 @@ export const SocialLinksForm: React.FC<SocialLinksFormProps> = ({
                             <Select
                                 value={item.platform}
                                 options={options}
-                                onChange={(event) => onChangeLink(item.id, 'platform', event.target.value)}
+                                onChange={(value) => onChangeLink(item.id, 'platform', value)}
                             />
                             {item.platform === 'custom' && (
                                 <Input

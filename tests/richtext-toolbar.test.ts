@@ -7,7 +7,6 @@ import theme from '../public/layouts/templates/matrix-dark.json';
 import { RichTextToolbar, type ToolbarLabels } from '../src/shared/ui/RichTextEditor/RichTextToolbar';
 import { buildToolbarLabels, RichTextEditor } from '../src/shared/ui/RichTextEditor';
 import { INITIAL_TOOLBAR_STATE, type ToolbarActions, type ToolbarState } from '../src/shared/ui/RichTextEditor/toolbarModel';
-import { RICH_TEXT_FONTS, RICH_TEXT_FONT_SIZES } from '../src/shared/lib/richText/fonts';
 import { I18nProvider } from '../src/shared/lib/i18n';
 
 const labels = buildToolbarLabels((key) => key.replace('richTextEditor.', 'label:'));
@@ -28,14 +27,10 @@ test('the toolbar exposes every control with an accessible name and the catalog 
         if (['toolbar', 'paragraph', 'heading1', 'heading2', 'heading3', 'defaultFont', 'defaultSize'].includes(key)) continue;
         assert.ok(html.includes(`aria-label="label:${key}"`), key);
     }
-    for (const font of RICH_TEXT_FONTS) {
-        assert.ok(html.includes(`<option value="${font.id}" style="font-family:${font.cssFontFamily.replaceAll('"', '&quot;')}">${font.label}</option>`), font.label);
-    }
-    for (const size of RICH_TEXT_FONT_SIZES) {
-        assert.ok(html.includes(`<option value="${size}">${size.replace('px', '')}</option>`), size);
-    }
-    assert.ok(html.includes('<option value="" selected="">label:defaultFont</option>'));
-    assert.ok(html.includes('<option value="heading3">label:heading3</option>'));
+    assert.match(html, /aria-label="label:blockType"[^>]*data-value="paragraph"[^>]*>.*?label:paragraph/);
+    assert.match(html, /aria-label="label:fontFamily"[^>]*data-value=""[^>]*>.*?label:defaultFont/);
+    assert.match(html, /aria-label="label:fontSize"[^>]*data-value=""[^>]*>.*?label:defaultSize/);
+    assert.doesNotMatch(html, /<select/);
 });
 
 test('without an editor every control is disabled and only the default alignment is pressed', () => {
@@ -67,9 +62,9 @@ test('active marks, alignment, lists and colors are reflected in the controls', 
     }
     assert.ok(html.includes('aria-label="label:redo" disabled=""'));
     assert.doesNotMatch(html, /aria-label="label:undo" disabled=""/);
-    assert.match(html, /aria-label="label:fontFamily"[^>]*>(?:(?!<\/select>).)*<option value="5" style="[^"]*" selected=""/);
-    assert.match(html, /aria-label="label:blockType"[^>]*>(?:(?!<\/select>).)*<option value="heading1" selected=""/);
-    assert.match(html, /aria-label="label:fontSize"[^>]*>(?:(?!<\/select>).)*<option value="24px" selected=""/);
+    assert.match(html, /aria-label="label:fontFamily"[^>]*data-value="5"[^>]*><span style="font-family:Georgia[^"]*"[^>]*>Georgia</);
+    assert.match(html, /aria-label="label:blockType"[^>]*data-value="heading1"[^>]*>.*?label:heading1/);
+    assert.match(html, /aria-label="label:fontSize"[^>]*data-value="24px"[^>]*>.*?>24</);
     assert.match(html, /aria-label="label:textColor"[^>]*value="#ff0000"/);
     assert.match(html, /aria-label="label:highlight"[^>]*value="#00ff00"/);
 });

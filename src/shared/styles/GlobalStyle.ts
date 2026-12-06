@@ -7,6 +7,11 @@ export const GlobalStyle = createGlobalStyle`
     box-sizing: border-box;
   }
   
+  :root {
+    color-scheme: ${({ theme }) => theme.mode};
+    accent-color: ${({ theme }) => theme.colors.primary};
+  }
+
   html,
   body {
     width: 100%;
@@ -54,6 +59,14 @@ export const GlobalStyle = createGlobalStyle`
   select {
     font-family: ${({ theme }) => theme.typography.fontFamily};
     font-size: ${({ theme }) => theme.typography.fontSize.base};
+    max-width: 100%;
+  }
+
+  img,
+  video,
+  canvas,
+  iframe {
+    max-width: 100%;
   }
   
   /* Scrollbar styling */

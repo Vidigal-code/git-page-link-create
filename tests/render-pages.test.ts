@@ -118,7 +118,7 @@ test('the creation page initially offers native editing and file-upload controls
     const html = renderPage(Create);
     assert.match(html, /<textarea\b/);
     assert.match(html, /<input[^>]+type="file"/);
-    assert.match(html, /<option[^>]+value="html"[^>]+selected=""/);
+    assert.match(html, /<button[^>]+role="combobox"[^>]+data-value="html"/);
     assert.match(html, /<button[^>]+disabled=""/);
     assert.doesNotMatch(html, /<(?:iframe|audio|video)\b/);
 });
@@ -140,7 +140,7 @@ function renderCreationLayout(overrides: Partial<ComponentProps<typeof CreatePag
 
 test('creation layout associates its selector label and hides unavailable preview and link actions', () => {
     const html = renderCreationLayout({});
-    const selectorId = /<select[^>]+id="([^"]+)"/.exec(html)?.[1];
+    const selectorId = /<button[^>]+id="([^"]+)"[^>]+role="combobox"/.exec(html)?.[1];
     assert.ok(selectorId);
     assert.ok(html.includes(`for="${selectorId}"`));
     assert.match(html, /aria-label="Content"/);

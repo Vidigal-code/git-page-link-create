@@ -48,7 +48,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                     value: template.id,
                     label: template.name,
                 }))}
-                onChange={(event) => onTemplateChange(event.target.value)}
+                onChange={(value) => onTemplateChange(value)}
             />
             <Select
                 label={modeLabel}
@@ -58,7 +58,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                     { value: 'light', label: modeLightLabel },
                     { value: 'dark', label: modeDarkLabel },
                 ]}
-                onChange={(event) => onModeChange(event.target.value as TemplateMode)}
+                onChange={(value) => onModeChange(value as TemplateMode)}
             />
             {selected?.description && <Description>{selected.description}</Description>}
         </Card>

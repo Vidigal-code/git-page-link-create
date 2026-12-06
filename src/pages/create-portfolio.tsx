@@ -5,6 +5,7 @@ import { Input, TextArea } from '@/shared/ui/Input';
 import { Select } from '@/shared/ui/Select';
 import { Button } from '@/shared/ui/Button';
 import { ReadOnlyTextarea } from '@/shared/ui/ReadOnlyTextarea';
+import { CheckboxContainer, CheckboxLabel, StyledCheckbox } from '@/shared/styles/pages/create.styles';
 import { useI18n } from '@/shared/lib/i18n';
 import { copyTextToClipboard, safeOpenUrl } from '@/shared/lib/browser';
 import { generateHtmlRenderAllLink } from '@/features/render-all/lib/generateHtmlRenderAllLink';
@@ -244,7 +245,7 @@ export default function CreatePortfolioPage() {
                                             label={t('createPortfolio.templateLabel')}
                                             value={selectedTemplateId}
                                             options={templates.map((template) => ({ value: template.id, label: template.name }))}
-                                            onChange={(event) => setSelectedTemplateId(event.target.value)}
+                                            onChange={(value) => setSelectedTemplateId(value)}
                                         />
                                         <Select
                                             label={t('createPortfolio.modeLabel')}
@@ -254,7 +255,7 @@ export default function CreatePortfolioPage() {
                                                 { value: 'light', label: t('createPortfolio.lightButton') },
                                                 { value: 'dark', label: t('createPortfolio.darkButton') },
                                             ]}
-                                            onChange={(event) => setFormData((prev) => ({ ...prev, mode: event.target.value as PortfolioTemplateFormData['mode'] }))}
+                                            onChange={(value) => setFormData((prev) => ({ ...prev, mode: value as PortfolioTemplateFormData['mode'] }))}
                                         />
                                     </FormGrid>
                                 </Card>
@@ -351,10 +352,10 @@ export default function CreatePortfolioPage() {
                                             <Input label={t('createPortfolio.experienceCompany')} value={item.company} onChange={(event) => updateExperience(item.id, 'company', event.target.value)} placeholder={t('createPortfolio.experienceCompanyPlaceholder')} />
                                             <Input label={t('createPortfolio.experiencePeriod')} value={item.period} onChange={(event) => updateExperience(item.id, 'period', event.target.value)} placeholder={t('createPortfolio.experiencePeriodPlaceholder')} />
                                             <TextArea label={t('createPortfolio.experienceDescription')} value={item.description} onChange={(event) => updateExperience(item.id, 'description', event.target.value)} placeholder={t('createPortfolio.experienceDescriptionPlaceholder')} rows={3} />
-                                            <label style={{ display: 'inline-flex', gap: '8px', alignItems: 'center' }}>
-                                                <input type="checkbox" checked={item.current} onChange={(event) => updateExperience(item.id, 'current', event.target.checked)} />
-                                                <span>{t('createPortfolio.currentJob')}</span>
-                                            </label>
+                                            <CheckboxContainer>
+                                                <StyledCheckbox type="checkbox" id={`experience-current-${item.id}`} checked={item.current} onChange={(event) => updateExperience(item.id, 'current', event.target.checked)} />
+                                                <CheckboxLabel htmlFor={`experience-current-${item.id}`}>{t('createPortfolio.currentJob')}</CheckboxLabel>
+                                            </CheckboxContainer>
                                             <Actions>
                                                 <Button
                                                     type="button"

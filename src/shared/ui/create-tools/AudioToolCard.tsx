@@ -142,7 +142,7 @@ export function AudioToolCard({
                                     value: d.deviceId,
                                     label: d.label || `Microphone ${idx + 1}`,
                                 }))}
-                                onChange={(event) => onDeviceChange(event.target.value)}
+                                onChange={(value) => onDeviceChange(value)}
                                 disabled={isRecording}
                             />
                         </div>

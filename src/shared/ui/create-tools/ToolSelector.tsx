@@ -23,7 +23,7 @@ export function ToolSelector({ title, label, value, options, onChange }: Readonl
                 <Select
                     label={label}
                     value={value}
-                    onChange={(event) => onChange(event.target.value)}
+                    onChange={onChange}
                     options={options}
                 />
             </FormSection>

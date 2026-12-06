@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { selectOption } from './select';
 
 const CAPTIONS = 'WEBVTT\n\n00:00.000 --> 00:10.000\nAn accessible local preview.\n';
 
@@ -54,7 +55,7 @@ async function createVideoFixture(page: Page): Promise<Buffer> {
 async function openMediaPreview(page: Page, type: 'audio' | 'video'): Promise<void> {
     await page.addInitScript(() => { localStorage.setItem('git-page-link-create-locale', 'en'); });
     await page.goto('create/');
-    await page.getByLabel('Select content type', { exact: true }).first().selectOption(type);
+    await selectOption(page.getByLabel('Select content type', { exact: true }).first(), type);
     const fixture = type === 'audio'
         ? { name: 'sample.wav', mimeType: 'audio/wav', buffer: createAudioFixture() }
         : { name: 'sample.webm', mimeType: 'video/webm', buffer: await createVideoFixture(page) };
@@ -80,7 +81,7 @@ for (const mediaType of ['audio', 'video'] as const) {
             return { mode: track.mode, text: cue?.text };
         })).toEqual({ mode: 'showing', text: 'An accessible local preview.' });
         if (mediaType === 'audio') await expect(page.getByText('An accessible local preview.', { exact: true })).toBeVisible();
-        await page.getByLabel('Caption language', { exact: true }).selectOption('pt');
+        await selectOption(page.getByLabel('Caption language', { exact: true }), 'pt');
         await expect(page.locator('track')).toHaveAttribute('srclang', 'pt');
 
         await upload.setInputFiles({ name: 'replacement.vtt', mimeType: 'text/vtt', buffer: Buffer.from(CAPTIONS.replace('An accessible local preview.', 'Replacement captions.')) });

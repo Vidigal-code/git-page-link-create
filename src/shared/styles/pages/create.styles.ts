@@ -125,6 +125,7 @@ export const CheckboxContainer = styled.div`
 export const StyledCheckbox = styled.input`
   appearance: none;
   -webkit-appearance: none;
+  flex: none;
   margin-right: 12px;
   width: ${({ theme }) => theme.components.checkbox?.width || '20px'};
   height: ${({ theme }) => theme.components.checkbox?.height || '20px'};
@@ -157,6 +158,11 @@ export const StyledCheckbox = styled.input`
 
   &:hover {
     border-color: ${({ theme }) => theme.components.checkbox?.hoverBorderColor || theme.colors.primary};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.primary};
+    outline-offset: 2px;
   }
 `;
 

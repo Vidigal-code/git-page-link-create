@@ -56,28 +56,6 @@ export const ToolbarButton = styled.button<{ $active?: boolean }>`
   }
 `;
 
-export const ToolbarSelect = styled.select`
-  height: ${CONTROL_SIZE};
-  max-width: 170px;
-  padding: 0 8px;
-  border-radius: 6px;
-  border: 1px solid ${({ theme }) => theme.colors.cardBorder};
-  background: ${({ theme }) => theme.colors.cardBackground};
-  color: ${({ theme }) => theme.colors.text};
-  font-size: ${({ theme }) => theme.typography.fontSize.small};
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.primary};
-    outline-offset: 1px;
-  }
-
-  &:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-`;
-
 export const ColorInput = styled.input`
   width: ${CONTROL_SIZE};
   height: ${CONTROL_SIZE};
@@ -85,7 +63,17 @@ export const ColorInput = styled.input`
   border-radius: 6px;
   border: 1px solid ${({ theme }) => theme.colors.cardBorder};
   background: transparent;
+  color-scheme: ${({ theme }) => theme.mode};
   cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: ${({ theme }) => theme.colors.primary};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.primary};
+    outline-offset: 1px;
+  }
 
   &:disabled {
     opacity: 0.45;

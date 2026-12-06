@@ -46,7 +46,7 @@ export function CreatePageLayout(props: Readonly<CreatePageLayoutProps>) {
                         label={props.selectLabel}
                         value={props.contentType}
                         options={props.options}
-                        onChange={(event: React.ChangeEvent<HTMLSelectElement>) => props.onChangeType(event.target.value)}
+                        onChange={(value) => props.onChangeType(value)}
                     />
 
                     {props.toolNode}

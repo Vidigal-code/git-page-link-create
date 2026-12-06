@@ -143,7 +143,7 @@ export function QrToolCard({
                     <Select
                         label={correctionLabel}
                         value={qrCorrection}
-                        onChange={(event) => onCorrectionChange(event.target.value as 'L' | 'M' | 'Q' | 'H')}
+                        onChange={(value) => onCorrectionChange(value as 'L' | 'M' | 'Q' | 'H')}
                         options={[
                             { value: 'L', label: levelLLabel },
                             { value: 'M', label: levelMLabel },

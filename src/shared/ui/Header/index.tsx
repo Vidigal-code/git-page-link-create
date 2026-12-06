@@ -79,9 +79,9 @@ export const Header: React.FC<Readonly<HeaderProps>> = ({
 
                     <Select
                         value={createDropdownValue}
-                        onChange={(e) => {
-                            if (e.target.value === '__create-menu__') return;
-                            void router.push(e.target.value);
+                        onChange={(value) => {
+                            if (value === '__create-menu__') return;
+                            void router.push(value);
                         }}
                         options={createDropdownOptions}
                         aria-label={tlOr('headerDropdown.createAria', 'Create dropdown')}
@@ -89,7 +89,7 @@ export const Header: React.FC<Readonly<HeaderProps>> = ({
 
                     <Select
                         value={locale}
-                        onChange={(e) => setLocale(e.target.value as Locale)}
+                        onChange={(value) => setLocale(value as Locale)}
                         options={locales.map(l => ({
                             value: l.code,
                             label: isLoading ? l.name : t(`langmenu.${l.code}`)
@@ -101,7 +101,7 @@ export const Header: React.FC<Readonly<HeaderProps>> = ({
                     {!hideThemeSelector && (
                         <Select
                             value={currentTheme}
-                            onChange={(e) => onThemeChange(e.target.value)}
+                            onChange={(value) => onThemeChange(value)}
                             options={availableThemes.map(t => ({ value: t.id, label: t.name }))}
                             aria-label={isLoading ? '' : t('common.theme')}
                             configKey="themeSelect"
@@ -143,10 +143,10 @@ export const Header: React.FC<Readonly<HeaderProps>> = ({
                     </MobileNavLink>
                     <Select
                         value={createDropdownValue}
-                        onChange={(e) => {
-                            if (e.target.value === '__create-menu__') return;
+                        onChange={(value) => {
+                            if (value === '__create-menu__') return;
                             closeMobileMenu();
-                            void router.push(e.target.value);
+                            void router.push(value);
                         }}
                         options={createDropdownOptions}
                         aria-label={tlOr('headerDropdown.createAria', 'Create dropdown')}
@@ -156,7 +156,7 @@ export const Header: React.FC<Readonly<HeaderProps>> = ({
                 <MobileControls>
                     <Select
                         value={locale}
-                        onChange={(e) => setLocale(e.target.value as Locale)}
+                        onChange={(value) => setLocale(value as Locale)}
                         options={locales.map(l => ({
                             value: l.code,
                             label: isLoading ? l.name : t(`langmenu.${l.code}`)
@@ -168,7 +168,7 @@ export const Header: React.FC<Readonly<HeaderProps>> = ({
                     {!hideThemeSelector && (
                         <Select
                             value={currentTheme}
-                            onChange={(e) => onThemeChange(e.target.value)}
+                            onChange={(value) => onThemeChange(value)}
                             options={availableThemes.map(t => ({ value: t.id, label: t.name }))}
                             aria-label={isLoading ? '' : t('common.theme')}
                             configKey="themeSelect"

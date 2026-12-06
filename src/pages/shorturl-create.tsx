@@ -3,6 +3,7 @@ import Head from 'next/head';
 import { Card } from '@/shared/ui/Card';
 import { Button } from '@/shared/ui/Button';
 import { Input } from '@/shared/ui/Input';
+import { ReadOnlyTextarea } from '@/shared/ui/ReadOnlyTextarea';
 import { useI18n } from '@/shared/lib/i18n';
 import { copyTextToClipboard, safeOpenUrl } from '@/shared/lib/browser';
 import {
@@ -165,53 +166,23 @@ export default function ShortUrlCreatePage() {
                                 <p style={{ margin: '0 0 6px' }}>
                                     <strong>{t('shorturlCreate.shortLinkLabel')}:</strong>
                                 </p>
-                                <textarea
+                                <ReadOnlyTextarea
                                     readOnly
                                     value={shortLink}
                                     title={shortLink}
                                     aria-label={t('shorturlCreate.shortLinkLabel')}
                                     rows={4}
-                                    style={{
-                                        width: '100%',
-                                        padding: '12px',
-                                        borderRadius: 8,
-                                        background: 'rgba(255,255,255,0.04)',
-                                        border: '1px solid rgba(255,255,255,0.12)',
-                                        color: 'inherit',
-                                        fontFamily: 'monospace',
-                                        resize: 'vertical',
-                                        maxHeight: 160,
-                                        overflowY: 'auto',
-                                        whiteSpace: 'pre-wrap',
-                                        overflowWrap: 'anywhere',
-                                        wordBreak: 'break-word',
-                                    }}
                                 />
 
                                 <p style={{ margin: '0 0 6px' }}>
                                     <strong>{t('shorturlCreate.tokenLabel')}:</strong>
                                 </p>
-                                <textarea
+                                <ReadOnlyTextarea
                                     readOnly
                                     value={token}
                                     title={token}
                                     aria-label={t('shorturlCreate.tokenLabel')}
                                     rows={3}
-                                    style={{
-                                        width: '100%',
-                                        padding: '12px',
-                                        borderRadius: 8,
-                                        background: 'rgba(255,255,255,0.04)',
-                                        border: '1px solid rgba(255,255,255,0.12)',
-                                        color: 'inherit',
-                                        fontFamily: 'monospace',
-                                        resize: 'vertical',
-                                        maxHeight: 140,
-                                        overflowY: 'auto',
-                                        whiteSpace: 'pre-wrap',
-                                        overflowWrap: 'anywhere',
-                                        wordBreak: 'break-word',
-                                    }}
                                 />
 
                                 <ButtonGroup>
@@ -234,27 +205,12 @@ export default function ShortUrlCreatePage() {
                                         <p style={{ margin: '0 0 6px' }}>
                                             <strong>{t('shorturlCreate.altTitle')}:</strong>
                                         </p>
-                                        <textarea
+                                        <ReadOnlyTextarea
                                             readOnly
                                             value={altShortLink}
                                             title={altShortLink}
                                             aria-label={t('shorturlCreate.altTitle')}
                                             rows={4}
-                                            style={{
-                                                width: '100%',
-                                                padding: '12px',
-                                                borderRadius: 8,
-                                                background: 'rgba(255,255,255,0.04)',
-                                                border: '1px solid rgba(255,255,255,0.12)',
-                                                color: 'inherit',
-                                                fontFamily: 'monospace',
-                                                resize: 'vertical',
-                                                maxHeight: 160,
-                                                overflowY: 'auto',
-                                                whiteSpace: 'pre-wrap',
-                                                overflowWrap: 'anywhere',
-                                                wordBreak: 'break-word',
-                                            }}
                                         />
                                         <ButtonGroup>
                                             <Button onClick={() => handleCopy(altShortLink)} variant="secondary">

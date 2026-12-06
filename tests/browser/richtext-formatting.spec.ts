@@ -1,4 +1,5 @@
 import { expect, test, type FrameLocator, type Locator, type Page } from '@playwright/test';
+import { selectOption } from './select';
 
 const FONT_FAMILIES = [
     'Arial', 'Verdana', 'Tahoma', 'Trebuchet MS', 'Georgia', 'Times New Roman',
@@ -54,8 +55,8 @@ async function formatDocument(page: Page, input: string): Promise<void> {
         await toolbarButton(page, name).click();
         await expect(toolbarButton(page, name)).toHaveAttribute('aria-pressed', 'true');
     }
-    await page.getByRole('combobox', { name: 'Font', exact: true }).selectOption('5');
-    await page.getByRole('combobox', { name: 'Font size', exact: true }).selectOption('24px');
+    await selectOption(page.getByRole('combobox', { name: 'Font', exact: true }), '5');
+    await selectOption(page.getByRole('combobox', { name: 'Font size', exact: true }), '24px');
     await page.getByLabel('Text color', { exact: true }).fill('#ff0000');
     await page.getByLabel('Highlight color', { exact: true }).fill('#00ffff');
     await toolbarButton(page, 'Align center').click();
@@ -71,7 +72,7 @@ async function formatDocument(page: Page, input: string): Promise<void> {
     await page.keyboard.press('Enter');
     await page.keyboard.press('Enter');
     await page.keyboard.type(HEADING);
-    await page.getByRole('combobox', { name: 'Paragraph style', exact: true }).selectOption('heading2');
+    await selectOption(page.getByRole('combobox', { name: 'Paragraph style', exact: true }), 'heading2');
     await expect(editor.locator('h2')).toHaveText(HEADING);
 }
 
@@ -86,11 +87,11 @@ for (const editor of EDITORS) {
         const content = page.frameLocator('iframe').locator(editor.output);
         const fontSelect = page.getByRole('combobox', { name: 'Font', exact: true });
         for (const [index, family] of FONT_FAMILIES.entries()) {
-            await fontSelect.selectOption(String(index + 1));
-            await expect(fontSelect).toHaveValue(String(index + 1));
+            await selectOption(fontSelect, String(index + 1));
+            await expect(fontSelect).toHaveAttribute('data-value', String(index + 1));
             await expectFont(content.getByText(PARAGRAPH, { exact: true }), family);
         }
-        await fontSelect.selectOption('');
+        await selectOption(fontSelect, '');
         await expect(content.locator('span[style*="font-family"]')).toHaveCount(0);
     });
 

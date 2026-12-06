@@ -205,7 +205,7 @@ export default function CreateJobsPage() {
                                     value: template.id,
                                     label: template.name,
                                 }))}
-                                onChange={(event) => setSelectedTemplateId(event.target.value)}
+                                onChange={(value) => setSelectedTemplateId(value)}
                             />
                             <Select
                                 label={t('createJobs.modeLabel')}
@@ -215,7 +215,7 @@ export default function CreateJobsPage() {
                                     { value: 'light', label: t('createJobs.lightButton') },
                                     { value: 'dark', label: t('createJobs.darkButton') },
                                 ]}
-                                onChange={(event) => setFormData((prev) => ({ ...prev, mode: event.target.value as JobTemplateFormData['mode'] }))}
+                                onChange={(value) => setFormData((prev) => ({ ...prev, mode: value as JobTemplateFormData['mode'] }))}
                             />
                             {selectedTemplate?.description && <HelperText>{selectedTemplate.description}</HelperText>}
                         </Card>
@@ -261,7 +261,7 @@ export default function CreateJobsPage() {
                                         { value: 'onsite', label: t('createJobs.workModelOnsite') },
                                         { value: 'custom', label: t('createJobs.workModelCustom') },
                                     ]}
-                                    onChange={(event) => setFormData((prev) => ({ ...prev, workModel: event.target.value as JobWorkModel }))}
+                                    onChange={(value) => setFormData((prev) => ({ ...prev, workModel: value as JobWorkModel }))}
                                 />
                                 {formData.workModel === 'custom' && (
                                     <Input
@@ -316,7 +316,7 @@ export default function CreateJobsPage() {
                                         { value: 'EUR', label: t('createJobs.salaryCurrencyEur') },
                                         { value: 'custom', label: t('createJobs.salaryCurrencyCustom') },
                                     ]}
-                                    onChange={(event) => setFormData((prev) => ({ ...prev, salaryCurrency: event.target.value as JobSalaryCurrency }))}
+                                    onChange={(value) => setFormData((prev) => ({ ...prev, salaryCurrency: value as JobSalaryCurrency }))}
                                 />
                                 {formData.salaryCurrency === 'custom' && (
                                     <Input

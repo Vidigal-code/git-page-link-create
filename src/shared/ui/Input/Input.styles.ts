@@ -1,64 +1,16 @@
 import styled from 'styled-components';
+import { formControlStyles } from '@/shared/styles/formControl';
+
+const TEXT_AREA_MIN_HEIGHT = '200px';
 
 export const StyledInput = styled.input`
-  width: 100%;
-  padding: 12px 16px;
-  background-color: transparent;
-  border: 2px solid ${({ theme }) => theme.colors.secondary};
-  border-radius: 4px;
-  color: ${({ theme }) => theme.colors.text};
-  font-size: ${({ theme }) => theme.typography.fontSize.base};
-  transition: all ${({ theme }) => theme.animations.transitionDuration};
-  
-  &:focus {
-    outline: none;
-    border-color: ${({ theme }) => theme.colors.primary};
-    ${({ theme }) => theme.animations.enableGlow && `
-      box-shadow: 0 0 10px ${theme.colors.primary};
-    `}
-  }
-  
-  &::placeholder {
-    color: ${({ theme }) => theme.colors.textSecondary};
-    opacity: 0.6;
-  }
-  
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
+  ${formControlStyles}
 `;
 
 export const StyledTextArea = styled.textarea`
-  width: 100%;
-  min-height: 200px;
-  padding: 12px 16px;
-  background-color: transparent;
-  border: 2px solid ${({ theme }) => theme.colors.secondary};
-  border-radius: 4px;
-  color: ${({ theme }) => theme.colors.text};
-  font-size: ${({ theme }) => theme.typography.fontSize.base};
-  font-family: ${({ theme }) => theme.typography.fontFamily};
+  ${formControlStyles}
+  min-height: ${TEXT_AREA_MIN_HEIGHT};
   resize: vertical;
-  transition: all ${({ theme }) => theme.animations.transitionDuration};
-  
-  &:focus {
-    outline: none;
-    border-color: ${({ theme }) => theme.colors.primary};
-    ${({ theme }) => theme.animations.enableGlow && `
-      box-shadow: 0 0 10px ${theme.colors.primary};
-    `}
-  }
-  
-  &::placeholder {
-    color: ${({ theme }) => theme.colors.textSecondary};
-    opacity: 0.6;
-  }
-  
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
 `;
 
 export const InputLabel = styled.label`

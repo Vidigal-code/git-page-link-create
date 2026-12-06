@@ -1,64 +1,64 @@
 import React, { useId, useRef, useState } from 'react';
-import { StyledSelect, SelectLabel, SelectWrapper, SelectIcon } from './Select.styles';
+import { SelectField, SelectIcon, SelectLabel, SelectTrigger, SelectValue } from './Select.styles';
 import { SelectDialog } from './SelectDialog';
+import type { SelectOption } from './types';
 
-interface SelectOption {
-    value: string;
-    label: string;
-}
+export type { SelectOption } from './types';
 
-interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'multiple' | 'size'> {
+const OPEN_KEYS: ReadonlySet<string> = new Set(['ArrowDown', 'ArrowUp', 'Home', 'End', 'F4']);
+
+interface SelectProps {
     options: ReadonlyArray<SelectOption>;
+    value: string;
+    onChange: (value: string) => void;
     label?: string;
+    id?: string;
+    'aria-label'?: string;
+    disabled?: boolean;
     configKey?: 'languageSelect' | 'themeSelect';
+    /** Dense variant for toolbars. */
+    compact?: boolean;
 }
 
-export const Select: React.FC<Readonly<SelectProps>> = ({ options, label, configKey, id, ...props }) => {
+/**
+ * Theme-driven replacement for the native select: a button showing the current
+ * option that opens the list of choices in a centered modal dialog.
+ */
+export const Select: React.FC<Readonly<SelectProps>> = ({
+    options, value, onChange, label, id, 'aria-label': ariaLabel, disabled, configKey, compact,
+}) => {
     const generatedId = useId();
     const selectId = id || generatedId;
-    const selectRef = useRef<HTMLSelectElement>(null);
+    const dialogId = `${selectId}-dialog`;
+    const triggerRef = useRef<HTMLButtonElement>(null);
     const [isOpen, setIsOpen] = useState(false);
-    const openDialog = (): void => {
-        if (props.disabled) return;
-        selectRef.current?.focus();
-        setIsOpen(true);
-    };
-    const chooseOption = (value: string): void => {
-        const select = selectRef.current;
-        if (!select) return;
-        select.value = value;
-        select.dispatchEvent(new Event('change', { bubbles: true }));
+    const selected = options.find((option) => option.value === value);
+
+    const close = (): void => {
         setIsOpen(false);
+        triggerRef.current?.focus();
     };
+    const choose = (nextValue: string): void => {
+        if (nextValue !== value) onChange(nextValue);
+        close();
+    };
+
     return (
-        <div style={{ minWidth: 0, maxWidth: '100%' }}>
+        <SelectField $compact={compact}>
             {label && <SelectLabel htmlFor={selectId}>{label}</SelectLabel>}
-            <SelectWrapper>
-                <StyledSelect id={selectId} ref={selectRef} $configKey={configKey} {...props}
-                    aria-haspopup="dialog" aria-expanded={isOpen} aria-controls={isOpen ? `${selectId}-dialog` : undefined}
-                    onPointerDown={(event) => { event.preventDefault(); openDialog(); }}
-                    onMouseDown={(event) => event.preventDefault()}
-                    onClick={(event) => { event.preventDefault(); openDialog(); }}
-                    onKeyDown={(event) => {
-                        if (['Enter', ' ', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'F4'].includes(event.key)) {
-                            event.preventDefault();
-                            openDialog();
-                        }
-                    }}>
-                    {options.map((option) => (
-                        <option
-                            key={option.value}
-                            value={option.value}
-                            hidden={option.value.startsWith('__')}
-                        >
-                            {option.label}
-                        </option>
-                    ))}
-                </StyledSelect>
-                <SelectIcon>▼</SelectIcon>
-            </SelectWrapper>
-            {isOpen && <SelectDialog id={`${selectId}-dialog`} title={label || props['aria-label'] || selectRef.current?.selectedOptions[0]?.text || ''}
-                options={options} value={selectRef.current?.value || ''} onSelect={chooseOption} onDismiss={() => setIsOpen(false)} />}
-        </div>
+            <SelectTrigger ref={triggerRef} id={selectId} type="button" role="combobox" $configKey={configKey} $compact={compact}
+                aria-label={ariaLabel} aria-haspopup="dialog" aria-expanded={isOpen} aria-controls={isOpen ? dialogId : undefined}
+                data-value={value} disabled={disabled} onClick={() => setIsOpen(true)}
+                onKeyDown={(event) => {
+                    if (!OPEN_KEYS.has(event.key)) return;
+                    event.preventDefault();
+                    setIsOpen(true);
+                }}>
+                <SelectValue style={selected?.fontFamily ? { fontFamily: selected.fontFamily } : undefined}>{selected?.label}</SelectValue>
+                <SelectIcon aria-hidden="true">▼</SelectIcon>
+            </SelectTrigger>
+            {isOpen && <SelectDialog id={dialogId} title={label || ariaLabel || selected?.label || ''}
+                options={options} value={value} onSelect={choose} onDismiss={close} />}
+        </SelectField>
     );
 };

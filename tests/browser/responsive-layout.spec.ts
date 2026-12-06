@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const VIEWPORT_WIDTHS = [320, 768, 1280];
+const VIEWPORT_WIDTHS = [320, 375, 768, 1024, 1280];
 const MAIN_ROUTES = [
     '', 'create/', 'create-links/', 'create-jobs/', 'create-portfolio/', 'chat-link/', 'shorturl-create/',
 ];

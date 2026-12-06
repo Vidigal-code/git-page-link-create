@@ -1,12 +1,13 @@
 import { useLayoutEffect, useRef, type KeyboardEvent, type MouseEvent, type JSX } from 'react';
 import { createPortal } from 'react-dom';
 import { useI18n } from '@/shared/lib/i18n';
+import { PLACEHOLDER_OPTION_PREFIX, type SelectOption } from './types';
 import { Dialog, DialogHeader, CloseButton, OptionList, OptionButton } from './SelectDialog.styles';
 
 interface SelectDialogProps {
     id: string;
     title: string;
-    options: ReadonlyArray<{ value: string; label: string }>;
+    options: ReadonlyArray<SelectOption>;
     value: string;
     onSelect: (value: string) => void;
     onDismiss: () => void;
@@ -77,8 +78,9 @@ export function SelectDialog({ id, title, options, value, onSelect, onDismiss }:
                 <CloseButton type="button" aria-label={closeLabel} onClick={onDismiss}>×</CloseButton>
             </DialogHeader>
             <OptionList onKeyDown={navigateOptions}>
-                {options.filter((option) => !option.value.startsWith('__')).map((option) => (
-                    <OptionButton key={option.value} type="button" aria-pressed={option.value === value} onClick={() => onSelect(option.value)}>
+                {options.filter((option) => !option.value.startsWith(PLACEHOLDER_OPTION_PREFIX)).map((option) => (
+                    <OptionButton key={option.value} type="button" aria-pressed={option.value === value} data-value={option.value}
+                        style={option.fontFamily ? { fontFamily: option.fontFamily } : undefined} onClick={() => onSelect(option.value)}>
                         {option.label}
                     </OptionButton>
                 ))}

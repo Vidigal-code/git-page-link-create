@@ -18,5 +18,5 @@ test('media preview offers a caption upload without inventing a caption source',
     assert.match(html, /<video[^>]+src="blob:example"/);
     assert.match(html, /<track[^>]+kind="captions"/);
     assert.doesNotMatch(html, /<track[^>]+src="/);
-    assert.match(html, /<select[^>]+aria-haspopup="dialog"/);
+    assert.match(html, /<button[^>]+role="combobox"[^>]+aria-haspopup="dialog"/);
 });
