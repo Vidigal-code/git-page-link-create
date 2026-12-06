@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { buildRichTextContentCss } from '@/shared/lib/richText/contentCss';
 
 function clamp01(value: number): number {
   return Math.max(0, Math.min(1, value));
@@ -178,10 +179,10 @@ export const BubbleMeta = styled.span`
   opacity: 0.75;
 `;
 
-export const BubbleText = styled.p`
-  margin: 0;
-  white-space: pre-wrap;
+export const BubbleText = styled.div`
   line-height: 1.55;
+  overflow-wrap: anywhere;
+  ${buildRichTextContentCss('&')}
 `;
 
 export const Quote = styled.div`
@@ -204,7 +205,6 @@ export const QuoteText = styled.div`
   opacity: 0.95;
   font-size: 0.95rem;
   line-height: 1.4;
-  white-space: pre-wrap;
   opacity: 0.8;
 `;
 

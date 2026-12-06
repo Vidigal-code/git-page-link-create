@@ -6,7 +6,11 @@ import { buildTemplateLinksHtml } from '../src/shared/lib/templateslinks/buildHt
 import { buildJobTemplateHtml } from '../src/shared/lib/templatesjob/buildHtml';
 import type { LinksTemplate, TemplateLinksFormData } from '../src/shared/lib/templateslinks/types';
 import type { JobTemplate, JobTemplateFormData } from '../src/shared/lib/templatesjob/types';
+import portfolioTemplateJson from '../public/layouts/templatesportfolio/template-01.json';
+import { buildPortfolioTemplateHtml } from '../src/shared/lib/templatesportfolio/buildHtml';
+import type { PortfolioTemplate, PortfolioTemplateFormData } from '../src/shared/lib/templatesportfolio/types';
 import { buildRichTextContentCss } from '../src/shared/lib/richText/contentCss';
+import { RICH_TEXT_FONT_STYLESHEET } from '../src/shared/lib/richTextFontAssets';
 
 const RICH_HTML = '<h2 style="text-align:center">Role</h2><p><strong>Bold</strong> <span style="font-family:Georgia, serif;color:#ff0000">red</span></p><ul><li><p>item</p></li></ul>';
 const UNSAFE_HTML = '<p>ok<script>alert(1)</script><a href="https://x">x</a></p><p></p>';
@@ -50,5 +54,33 @@ test('job pages strip unsafe description markup', () => {
     const html = buildJobTemplateHtml(jobTemplateJson as JobTemplate, jobForm(UNSAFE_HTML));
 
     assert.ok(html.includes('<div class="desc"><p>okx</p></div>'));
+    assert.ok(!html.includes('alert(1)'));
+});
+
+function portfolioForm(description: string): PortfolioTemplateFormData {
+    return {
+        mode: 'auto', heroName: 'Name', heroImageUrl: '', heroDescription: description, socialLinks: [], skills: [], footerText: '',
+        educationItems: [{ id: 'education', title: 'Degree', institution: '', period: '', description, imageUrl: '' }],
+        experienceItems: [{ id: 'experience', role: 'Role', company: '', period: '', description, current: false }],
+        contact: { email: '', phone: '', location: '', website: '', websiteLabel: '' },
+    };
+}
+
+test('portfolio pages embed every sanitized description with the shared rich text styles and fonts', () => {
+    const html = buildPortfolioTemplateHtml(portfolioTemplateJson as PortfolioTemplate, portfolioForm(RICH_HTML));
+
+    assert.ok(html.includes(`<div class="about">${RICH_HTML}</div>`));
+    assert.equal(html.split(`<div class="item-desc">${RICH_HTML}</div>`).length - 1, 2);
+    assert.ok(html.includes(buildRichTextContentCss('.about')));
+    assert.ok(html.includes(buildRichTextContentCss('.item-desc')));
+    assert.ok(html.includes(RICH_TEXT_FONT_STYLESHEET));
+    assert.ok(html.includes('data-search="degree   role bold red item"'));
+});
+
+test('portfolio pages strip unsafe description markup', () => {
+    const html = buildPortfolioTemplateHtml(portfolioTemplateJson as PortfolioTemplate, portfolioForm(UNSAFE_HTML));
+
+    assert.ok(html.includes('<div class="about"><p>okx</p></div>'));
+    assert.ok(html.includes('<div class="item-desc"><p>okx</p></div>'));
     assert.ok(!html.includes('alert(1)'));
 });

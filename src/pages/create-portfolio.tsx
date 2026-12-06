@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import Head from 'next/head';
 import { Card } from '@/shared/ui/Card';
-import { Input, TextArea } from '@/shared/ui/Input';
+import { Input } from '@/shared/ui/Input';
 import { Select } from '@/shared/ui/Select';
 import { Button } from '@/shared/ui/Button';
 import { ReadOnlyTextarea } from '@/shared/ui/ReadOnlyTextarea';
@@ -26,6 +26,7 @@ import {
     RightColumn,
 } from '@/shared/styles/pages/create-links.styles';
 import { TemplateLivePreview } from '@/shared/ui/templateslinks';
+import { RichTextEditor } from '@/shared/ui/RichTextEditor';
 import {
     buildPortfolioTemplateHtml,
     loadTemplatesPortfolio,
@@ -263,7 +264,8 @@ export default function CreatePortfolioPage() {
                                     <FormGrid>
                                         <Input label={t('createPortfolio.nameLabel')} value={formData.heroName} onChange={(event) => setFormData((prev) => ({ ...prev, heroName: event.target.value }))} placeholder={t('createPortfolio.namePlaceholder')} />
                                         <Input label={t('createPortfolio.imageLabel')} value={formData.heroImageUrl} onChange={(event) => setFormData((prev) => ({ ...prev, heroImageUrl: event.target.value }))} placeholder="https://" />
-                                        <TextArea label={t('createPortfolio.descriptionLabel')} value={formData.heroDescription} onChange={(event) => setFormData((prev) => ({ ...prev, heroDescription: event.target.value }))} placeholder={t('createPortfolio.descriptionPlaceholder')} rows={4} />
+                                        <RichTextEditor label={t('createPortfolio.descriptionLabel')} value={formData.heroDescription} onChange={(html) => setFormData((prev) => ({ ...prev, heroDescription: html }))} />
+                                        <HelperText>{t('createPortfolio.richTextHelp')}</HelperText>
                                     </FormGrid>
                                 </Card>
                                 <Card title={t('createPortfolio.socialTitle')}>
@@ -298,13 +300,14 @@ export default function CreatePortfolioPage() {
                         {stepIndex === 1 && (
                             <Card title={t('createPortfolio.educationTitle')}>
                                 <FormGrid>
+                                    <HelperText>{t('createPortfolio.richTextHelp')}</HelperText>
                                     {formData.educationItems.map((item) => (
                                         <div key={item.id} style={{ display: 'grid', gap: '8px' }}>
                                             <Input label={t('createPortfolio.educationName')} value={item.title} onChange={(event) => updateEducation(item.id, 'title', event.target.value)} placeholder={t('createPortfolio.educationNamePlaceholder')} />
                                             <Input label={t('createPortfolio.educationInstitution')} value={item.institution} onChange={(event) => updateEducation(item.id, 'institution', event.target.value)} placeholder={t('createPortfolio.educationInstitutionPlaceholder')} />
                                             <Input label={t('createPortfolio.educationPeriod')} value={item.period} onChange={(event) => updateEducation(item.id, 'period', event.target.value)} placeholder={t('createPortfolio.educationPeriodPlaceholder')} />
                                             <Input label={t('createPortfolio.educationImage')} value={item.imageUrl} onChange={(event) => updateEducation(item.id, 'imageUrl', event.target.value)} placeholder="https://" />
-                                            <TextArea label={t('createPortfolio.educationDescription')} value={item.description} onChange={(event) => updateEducation(item.id, 'description', event.target.value)} placeholder={t('createPortfolio.educationDescriptionPlaceholder')} rows={3} />
+                                            <RichTextEditor label={t('createPortfolio.educationDescription')} value={item.description} onChange={(html) => updateEducation(item.id, 'description', html)} />
                                             <Actions>
                                                 <Button
                                                     type="button"
@@ -346,12 +349,13 @@ export default function CreatePortfolioPage() {
                         {stepIndex === 3 && (
                             <Card title={t('createPortfolio.experienceTitle')}>
                                 <FormGrid>
+                                    <HelperText>{t('createPortfolio.richTextHelp')}</HelperText>
                                     {formData.experienceItems.map((item) => (
                                         <div key={item.id} style={{ display: 'grid', gap: '8px' }}>
                                             <Input label={t('createPortfolio.experienceRole')} value={item.role} onChange={(event) => updateExperience(item.id, 'role', event.target.value)} placeholder={t('createPortfolio.experienceRolePlaceholder')} />
                                             <Input label={t('createPortfolio.experienceCompany')} value={item.company} onChange={(event) => updateExperience(item.id, 'company', event.target.value)} placeholder={t('createPortfolio.experienceCompanyPlaceholder')} />
                                             <Input label={t('createPortfolio.experiencePeriod')} value={item.period} onChange={(event) => updateExperience(item.id, 'period', event.target.value)} placeholder={t('createPortfolio.experiencePeriodPlaceholder')} />
-                                            <TextArea label={t('createPortfolio.experienceDescription')} value={item.description} onChange={(event) => updateExperience(item.id, 'description', event.target.value)} placeholder={t('createPortfolio.experienceDescriptionPlaceholder')} rows={3} />
+                                            <RichTextEditor label={t('createPortfolio.experienceDescription')} value={item.description} onChange={(html) => updateExperience(item.id, 'description', html)} />
                                             <CheckboxContainer>
                                                 <StyledCheckbox type="checkbox" id={`experience-current-${item.id}`} checked={item.current} onChange={(event) => updateExperience(item.id, 'current', event.target.checked)} />
                                                 <CheckboxLabel htmlFor={`experience-current-${item.id}`}>{t('createPortfolio.currentJob')}</CheckboxLabel>

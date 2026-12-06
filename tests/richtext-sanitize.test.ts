@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isRichTextEmpty, sanitizeRichTextHtml } from '../src/shared/lib/richText/sanitize';
+import { isRichTextEmpty, normalizeRichTextHtml, plainTextToRichTextHtml, richTextToPlainText, sanitizeRichTextHtml } from '../src/shared/lib/richText/sanitize';
 
 test('editor markup with inline styles, headings, lists and marks is preserved', () => {
     const html = '<h2 style="text-align: center">Title</h2>'
@@ -45,4 +45,21 @@ test('emptiness ignores tags and whitespace-only content', () => {
     assert.equal(isRichTextEmpty('<p></p><ul><li><p> </p></li></ul>'), true);
     assert.equal(isRichTextEmpty('<p>&nbsp;</p>'), true);
     assert.equal(isRichTextEmpty('<p>a</p>'), false);
+});
+
+test('plain text keeps the readable words, separates blocks and decodes escaped characters', () => {
+    assert.equal(richTextToPlainText('<h2>Title</h2><p>one&nbsp;<strong>two</strong></p><ul><li><p>R&amp;D &lt;3 &quot;x&quot; &gt;</p></li></ul>'), 'Title one two R&D <3 "x" >');
+    assert.equal(richTextToPlainText('&amp;lt;'), '&lt;');
+    assert.equal(richTextToPlainText(''), '');
+});
+
+test('normalizing returns sanitized markup or nothing when no text remains', () => {
+    assert.equal(normalizeRichTextHtml('<p>ok<script>alert(1)</script></p><p></p>'), '<p>ok</p>');
+    assert.equal(normalizeRichTextHtml('<p>&nbsp;</p><p><br /></p>'), '');
+    assert.equal(normalizeRichTextHtml(''), '');
+});
+
+test('plain text becomes one escaped paragraph with its line breaks', () => {
+    assert.equal(plainTextToRichTextHtml('a <b> & c\r\nnext\nlast'), '<p>a &lt;b&gt; &amp; c<br />next<br />last</p>');
+    assert.equal(plainTextToRichTextHtml(''), '<p></p>');
 });

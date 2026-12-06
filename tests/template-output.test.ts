@@ -93,20 +93,24 @@ test('job output includes normalized recruiter links and limits visible tags', (
 
 test('portfolio output escapes personal text, links, image attributes and searchable records', () => {
     const html = buildPortfolioTemplateHtml(PORTFOLIO_TEMPLATE, portfolioForm({
-        heroName: 'Ana <Developer>', heroDescription: '<strong>Plain about text</strong>',
+        heroName: 'Ana <Developer>', heroDescription: '<p><strong>About</strong> me<script>unsafe()</script></p>',
         heroImageUrl: 'https://example.test/photo?q="portrait"', footerText: 'Copyright & rights',
         socialLinks: [{ id: 'web', label: 'Portfolio & work', url: 'https://example.test/?q="project"' }],
-        educationItems: [{ id: 'education', title: 'Degree <A>', institution: 'School & Co', period: '2020', description: 'Details "quoted"', imageUrl: 'https://example.test/certificate' }],
-        experienceItems: [{ id: 'experience', role: 'Engineer <Lead>', company: 'Company & Co', period: '2021', description: 'Built "systems"', current: true }],
+        educationItems: [{ id: 'education', title: 'Degree <A>', institution: 'School & Co', period: '2020', description: '<p>Details <em>"quoted"</em></p><ul><li><p>R&amp;D</p></li></ul>', imageUrl: 'https://example.test/certificate' }],
+        experienceItems: [{ id: 'experience', role: 'Engineer <Lead>', company: 'Company & Co', period: '2021', description: '<p style="text-align:center">Built <span style="font-size:18px;color:#ff0000" onclick="boom()">systems</span></p>', current: true }],
         skills: ['TypeScript', '<script>unsafe</script>'],
         contact: { email: 'ana@example.test', phone: '+55 11', location: '<City>', website: 'https://example.test', websiteLabel: 'My <site>' },
     }));
 
     assert.ok(html.includes('<h1>Ana &lt;Developer&gt;</h1>'));
-    assert.ok(html.includes('<p class="about">&lt;strong&gt;Plain about text&lt;/strong&gt;</p>'));
+    assert.ok(html.includes('<div class="about"><p><strong>About</strong> me</p></div>'));
+    assert.ok(!html.includes('unsafe()'));
+    assert.ok(html.includes('<div class="item-desc"><p>Details <em>"quoted"</em></p><ul><li><p>R&amp;D</p></li></ul></div>'));
+    assert.ok(html.includes('<div class="item-desc"><p style="text-align:center">Built <span style="font-size:18px;color:#ff0000">systems</span></p></div>'));
+    assert.ok(html.includes('data-search="engineer &lt;lead&gt; company &amp; co 2021 built systems"'));
     assert.ok(html.includes('src="https://example.test/photo?q=&quot;portrait&quot;" alt="Ana &lt;Developer&gt;"'));
     assert.ok(html.includes('href="https://example.test/?q=&quot;project&quot;"'));
-    assert.ok(html.includes('data-search="degree &lt;a&gt; school &amp; co 2020 details &quot;quoted&quot;"'));
+    assert.ok(html.includes('data-search="degree &lt;a&gt; school &amp; co 2020 details &quot;quoted&quot; r&amp;d"'));
     assert.ok(html.includes('2021 • Current'));
     assert.ok(html.includes('<span class="chip">&lt;script&gt;unsafe&lt;/script&gt;</span>'));
     assert.ok(html.includes('>My &lt;site&gt;</a>'));
@@ -117,13 +121,14 @@ test('portfolio empty lists and invalid URLs omit optional content and paginatio
     const html = buildPortfolioTemplateHtml(PORTFOLIO_TEMPLATE, portfolioForm({
         mode: 'dark', heroImageUrl: 'javascript:alert(1)', skills: ['', '  '],
         socialLinks: [{ id: 'invalid', label: 'Unsafe', url: 'javascript:alert(1)' }],
-        educationItems: [{ id: 'empty', title: '', institution: '', period: '', description: '', imageUrl: '' }],
-        experienceItems: [{ id: 'empty', role: '', company: '', period: '', description: '', current: false }],
+        heroDescription: '<p></p>',
+        educationItems: [{ id: 'empty', title: '', institution: '', period: '', description: '<p></p>', imageUrl: '' }],
+        experienceItems: [{ id: 'empty', role: '', company: '', period: '', description: '<p>&nbsp;</p>', current: false }],
     }), { footerDefault: 'Default <footer>' });
 
     assert.ok(html.includes('<h1>Portfolio</h1>'));
     assert.ok(html.includes('Default &lt;footer&gt;'));
-    for (const fragment of ['<h2>About</h2>', 'data-section=', 'class="hero-image"', 'class="social-link"', '<h2>Contact</h2>', '<input id=', 'id="theme-toggle-btn"']) {
+    for (const fragment of ['<h2>About</h2>', 'class="about"', 'class="item-desc"', 'data-section=', 'class="hero-image"', 'class="social-link"', '<h2>Contact</h2>', '<input id=', 'id="theme-toggle-btn"']) {
         assert.ok(!html.includes(fragment), fragment);
     }
 });

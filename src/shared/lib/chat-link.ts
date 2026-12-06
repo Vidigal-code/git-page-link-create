@@ -1,6 +1,7 @@
 import { compress, decompress } from '@/shared/lib/compression';
 import { withBasePath } from '@/shared/lib/basePath';
 import { parseRecoveryHash } from '@/shared/lib/recovery';
+import { plainTextToRichTextHtml, richTextToPlainText, sanitizeRichTextHtml } from '@/shared/lib/richText/sanitize';
 
 export type ReplyTarget = { id: string } | null;
 
@@ -27,6 +28,22 @@ export type ChatLinkPayload = {
 };
 
 const CHAT_TYPE_PREFIX = 'chat';
+const RICH_TEXT_BLOCK_START = /^<(?:p|h[1-3]|ul|ol)[\s>]/;
+
+/** Messages written before the rich text editor are plain text; newer ones start with a block tag. */
+function isRichTextMessage(text: string): boolean {
+    return RICH_TEXT_BLOCK_START.test(text);
+}
+
+/** Safe markup for a message bubble, whichever format the message was stored in. */
+export function toChatMessageHtml(text: string): string {
+    return sanitizeRichTextHtml(isRichTextMessage(text) ? text : plainTextToRichTextHtml(text));
+}
+
+/** Single-line text of a message for quotes and reply previews. */
+export function toChatMessagePlainText(text: string): string {
+    return isRichTextMessage(text) ? richTextToPlainText(text) : text;
+}
 
 export function createEmptyChatPayload(): ChatLinkPayload {
     return { v: 1, messages: [] };

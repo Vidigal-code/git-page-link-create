@@ -17,6 +17,12 @@ const RICH_TEXT_STYLES: sanitizeHtml.IOptions['allowedStyles'] = {
 const EMPTY_PARAGRAPH = '<p></p>';
 const TAG_PATTERN = /<[^<>]*>/g;
 const NON_BREAKING_SPACE = /&nbsp;| /g;
+const WHITESPACE_RUN = /\s+/g;
+const ESCAPED_ENTITY = /&(amp|lt|gt|quot);/g;
+const ENTITY_CHARACTERS: Readonly<Record<string, string>> = { amp: '&', lt: '<', gt: '>', quot: '"' };
+const MARKUP_CHARACTER = /[&<>]/g;
+const MARKUP_ENTITIES: Readonly<Record<string, string>> = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
+const LINE_BREAK = /\r?\n/g;
 
 function stripTrailingEmptyParagraphs(html: string): string {
     let end = html.length;
@@ -39,6 +45,31 @@ export function sanitizeRichTextHtml(html: string): string {
     }));
 }
 
+/**
+ * Reduces rich text to the words a reader sees, for places that cannot hold markup such as
+ * search indexes. Block boundaries become single spaces.
+ */
+export function richTextToPlainText(html: string): string {
+    return (html || '')
+        .replace(TAG_PATTERN, ' ')
+        .replace(NON_BREAKING_SPACE, ' ')
+        .replace(ESCAPED_ENTITY, (_match, name: string) => ENTITY_CHARACTERS[name])
+        .replace(WHITESPACE_RUN, ' ')
+        .trim();
+}
+
 export function isRichTextEmpty(html: string): boolean {
-    return (html || '').replace(TAG_PATTERN, '').replace(NON_BREAKING_SPACE, ' ').trim() === '';
+    return richTextToPlainText(html) === '';
+}
+
+/** Turns plain text into the paragraph markup the editor produces, keeping its line breaks. */
+export function plainTextToRichTextHtml(text: string): string {
+    const escaped = (text || '').replace(MARKUP_CHARACTER, (character) => MARKUP_ENTITIES[character]);
+    return `<p>${escaped.replace(LINE_BREAK, '<br />')}</p>`;
+}
+
+/** Sanitized rich text, or an empty string when nothing readable is left. */
+export function normalizeRichTextHtml(html: string): string {
+    const sanitized = sanitizeRichTextHtml(html);
+    return isRichTextEmpty(sanitized) ? '' : sanitized;
 }

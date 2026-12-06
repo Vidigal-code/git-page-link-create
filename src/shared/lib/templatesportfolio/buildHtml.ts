@@ -1,3 +1,5 @@
+import { buildRichTextContentCss, normalizeRichTextHtml, richTextToPlainText } from '@/shared/lib/richText';
+import { RICH_TEXT_FONT_STYLESHEET } from '@/shared/lib/richTextFontAssets';
 import { PortfolioTemplate, PortfolioTemplateFormData } from './types';
 
 const ITEM_PAGE_SIZE = 1;
@@ -95,7 +97,7 @@ export function buildPortfolioTemplateHtml(
     const lang = formData.locale || 'en';
 
     const title = escapeHtml(formData.heroName.trim() || 'Portfolio');
-    const about = escapeHtml(formData.heroDescription.trim() || '');
+    const about = normalizeRichTextHtml(formData.heroDescription);
     const footer = escapeHtml(formData.footerText.trim() || localeTexts.footerDefault || 'Powered by portfolio builder');
     const sectionAbout = escapeHtml(localeTexts.sectionAbout || 'About');
     const sectionEducation = escapeHtml(localeTexts.sectionEducation || 'Education & Certificates');
@@ -132,7 +134,7 @@ export function buildPortfolioTemplateHtml(
             title: item.title.trim(),
             institution: item.institution.trim(),
             period: item.period.trim(),
-            description: item.description.trim(),
+            description: normalizeRichTextHtml(item.description),
             imageUrl: item.imageUrl.trim(),
         }))
         .filter((item) => item.title || item.institution || item.period || item.description || item.imageUrl);
@@ -142,7 +144,7 @@ export function buildPortfolioTemplateHtml(
         .map((pageItems, pageIndex) => `
           <div class="page-item" data-page="${pageIndex + 1}">
             ${pageItems.map((item) => {
-                const searchSource = `${item.title} ${item.institution} ${item.period} ${item.description}`.toLowerCase();
+                const searchSource = `${item.title} ${item.institution} ${item.period} ${richTextToPlainText(item.description)}`.toLowerCase();
                 const imageAlt = item.title ? escapeHtml(item.title) : 'Certificate';
                 return `
               <article class="item-card">
@@ -151,7 +153,7 @@ export function buildPortfolioTemplateHtml(
                 ${item.institution ? `<p class="item-meta">${escapeHtml(item.institution)}</p>` : ''}
                 ${item.period ? `<p class="item-period">${escapeHtml(item.period)}</p>` : ''}
                 ${isValidHttpUrl(item.imageUrl) ? `<div class="item-image-wrap"><img class="item-image" src="${escapeHtml(item.imageUrl)}" alt="${imageAlt}" loading="lazy" /></div>` : ''}
-                ${item.description ? `<p>${escapeHtml(item.description)}</p>` : ''}
+                ${item.description ? `<div class="item-desc">${item.description}</div>` : ''}
               </article>`;
             }).join('')}
           </div>`)
@@ -162,7 +164,7 @@ export function buildPortfolioTemplateHtml(
             role: item.role.trim(),
             company: item.company.trim(),
             period: item.period.trim(),
-            description: item.description.trim(),
+            description: normalizeRichTextHtml(item.description),
             current: item.current,
         }))
         .filter((item) => item.role || item.company || item.period || item.description);
@@ -171,7 +173,7 @@ export function buildPortfolioTemplateHtml(
     const experienceHtml = experiencePages
         .map((pageItems, pageIndex) => {
             const item = pageItems[0];
-            const searchSource = `${item.role} ${item.company} ${item.period} ${item.description}`.toLowerCase();
+            const searchSource = `${item.role} ${item.company} ${item.period} ${richTextToPlainText(item.description)}`.toLowerCase();
             const currentSuffix = item.current ? ` • ${currentLabel}` : '';
             return `
           <div class="page-item" data-page="${pageIndex + 1}" data-search="${escapeHtml(searchSource)}">
@@ -179,7 +181,7 @@ export function buildPortfolioTemplateHtml(
               ${item.role ? `<h3>${escapeHtml(item.role)}</h3>` : ''}
               ${item.company ? `<p class="item-meta">${escapeHtml(item.company)}</p>` : ''}
               ${(item.period || item.current) ? `<p class="item-period">${escapeHtml(item.period || '')}${currentSuffix}</p>` : ''}
-              ${item.description ? `<p>${escapeHtml(item.description)}</p>` : ''}
+              ${item.description ? `<div class="item-desc">${item.description}</div>` : ''}
             </article>
           </div>`;
         })
@@ -244,6 +246,7 @@ export function buildPortfolioTemplateHtml(
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>${title}</title>
+${RICH_TEXT_FONT_STYLESHEET}
 <style>
 :root{
   --bg:${light.background};--surface:${light.surface};--text:${light.text};--muted:${light.mutedText};
@@ -273,7 +276,7 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-famil
 .hero-media{width:min(100%,420px);aspect-ratio:1/1;margin:0 auto;border:1px solid var(--border);border-radius:${imageRadius};background:var(--chip);overflow:hidden;display:flex;align-items:center;justify-content:center}
 .hero-image{width:100%;height:100%;object-fit:cover}
 h1{margin:0;font-size:clamp(1.8rem,3vw,2.6rem)}
-.about{margin:10px auto 0;color:var(--muted);line-height:1.6;white-space:pre-wrap;max-width:78ch}
+.about{margin:10px auto 0;color:var(--muted);line-height:1.6;max-width:78ch}
 .social{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .social-link{display:inline-flex;padding:8px 12px;border-radius:999px;background:var(--primary);color:var(--primaryText);text-decoration:none;font-weight:700}
 .sections{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -288,6 +291,7 @@ h1{margin:0;font-size:clamp(1.8rem,3vw,2.6rem)}
 .item-image{width:min(100%,320px);max-height:180px;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
 .item-meta{font-weight:700;color:var(--text)!important}
 .item-period{font-size:.92rem;margin-bottom:4px!important}
+.item-desc{color:var(--muted);line-height:1.5}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .chip{background:var(--chip);border:1px solid var(--border);border-radius:999px;padding:6px 10px;font-weight:600}
 .pager-body{display:flex;flex-direction:column;gap:10px}
@@ -305,6 +309,8 @@ h1{margin:0;font-size:clamp(1.8rem,3vw,2.6rem)}
   width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);
 }
 .footer{margin-top:18px;padding-top:14px;border-top:1px solid var(--border);text-align:center;color:var(--muted)}
+${buildRichTextContentCss('.about')}
+${buildRichTextContentCss('.item-desc')}
 .hover-lift .social-link:hover{transform:translateY(-2px)}
 .hover-glow .social-link:hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 42%, transparent 58%),0 0 24px color-mix(in srgb,var(--primary) 42%, transparent 58%)}
 .hover-outline .social-link:hover{background:transparent;color:var(--text);border:1px solid var(--primary)}
@@ -339,7 +345,7 @@ h1{margin:0;font-size:clamp(1.8rem,3vw,2.6rem)}
         ${imageHtml}
         <div>
           ${hasAbout ? `<h2>${sectionAbout}</h2>` : ''}
-          ${about ? `<p class="about">${about}</p>` : ''}
+          ${about ? `<div class="about">${about}</div>` : ''}
           ${socialHtml ? `<div class="social">${socialHtml}</div>` : ''}
         </div>
       </section>

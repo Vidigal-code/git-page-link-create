@@ -2,7 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Head from 'next/head';
 import { Card } from '@/shared/ui/Card';
 import { Button } from '@/shared/ui/Button';
-import { Input, TextArea } from '@/shared/ui/Input';
+import { Input } from '@/shared/ui/Input';
+import { RichTextEditor } from '@/shared/ui/RichTextEditor';
+import { isRichTextEmpty, normalizeRichTextHtml } from '@/shared/lib/richText/sanitize';
 import { useI18n } from '@/shared/lib/i18n';
 import { copyTextToClipboard, safeOpenUrl } from '@/shared/lib/browser';
 import { getMaxUrlLength } from '@/shared/lib/theme';
@@ -14,6 +16,7 @@ import {
     encodeChatPayload,
     formatMessageTimestamp,
     tryReadChatPayloadFromUrl, ReplyTarget, isNonEmpty, newId,
+    toChatMessageHtml, toChatMessagePlainText,
 } from '@/shared/lib/chat-link';
 import {
     Bubble,
@@ -39,6 +42,7 @@ import {
     TopBar,
     TopBarLeft,
 } from '@/shared/styles/pages/chat-link.styles';
+import { HelperText } from '@/shared/styles/pages/create-links.styles';
 
 export default function ChatLinkPage() {
     const { t, locale } = useI18n();
@@ -46,6 +50,7 @@ export default function ChatLinkPage() {
     const [payload, setPayload] = useState<ChatLinkPayload>(createEmptyChatPayload());
     const [name, setName] = useState('Kauan Vidigal');
     const [message, setMessage] = useState('');
+    const [composerVersion, setComposerVersion] = useState(0);
     const [replyTo, setReplyTo] = useState<ReplyTarget>(null);
     const [error, setError] = useState('');
     const [copied, setCopied] = useState(false);
@@ -102,11 +107,19 @@ export default function ChatLinkPage() {
         el.scrollTop = el.scrollHeight;
     }, [payload.messages.length]);
 
+    const canSend = isNonEmpty(name) && !isRichTextEmpty(message);
+
+    // The editor owns its document, so a new instance is the way to hand it an empty one.
+    const resetComposer = () => {
+        setMessage('');
+        setComposerVersion((version) => version + 1);
+    };
+
     const handleSend = () => {
         setCopied(false);
         setError('');
 
-        if (!isNonEmpty(name) || !isNonEmpty(message)) {
+        if (!canSend) {
             setError(t('chatLink.validationError'));
             return;
         }
@@ -115,7 +128,7 @@ export default function ChatLinkPage() {
         const next: ChatLinkMessage = {
             id: newId(),
             name: name.trim(),
-            text: message.trim(),
+            text: normalizeRichTextHtml(message),
             sentAtEpochMs: now.getTime(),
             tzOffsetMinutes: now.getTimezoneOffset(),
             replyToId: replyTo?.id ?? undefined,
@@ -133,7 +146,7 @@ export default function ChatLinkPage() {
         }
 
         setPayload((prev) => ({ v: 1, messages: [...prev.messages, next] }));
-        setMessage('');
+        resetComposer();
         setReplyTo(null);
     };
 
@@ -153,7 +166,7 @@ export default function ChatLinkPage() {
     const handleClear = () => {
         setPayload(createEmptyChatPayload());
         setReplyTo(null);
-        setMessage('');
+        resetComposer();
         setError('');
         setCopied(false);
     };
@@ -211,14 +224,14 @@ export default function ChatLinkPage() {
                                                     {replied && (
                                                         <Quote>
                                                             <QuoteName>{replied.name}</QuoteName>
-                                                            <QuoteText>{replied.text}</QuoteText>
+                                                            <QuoteText>{toChatMessagePlainText(replied.text)}</QuoteText>
                                                         </Quote>
                                                     )}
                                                     <BubbleHeader>
                                                         <BubbleName>{m.name}</BubbleName>
                                                         <BubbleMeta>{formatMessageTimestamp(m, locale)}</BubbleMeta>
                                                     </BubbleHeader>
-                                                    <BubbleText>{m.text}</BubbleText>
+                                                    <BubbleText dangerouslySetInnerHTML={{ __html: toChatMessageHtml(m.text) }} />
                                                 </Bubble>
                                                 <div style={{ display: 'flex', gap: '10px' }}>
                                                     <Button
@@ -240,7 +253,7 @@ export default function ChatLinkPage() {
                             {replyTargetMessage && (
                                 <ReplyBar>
                                     <ReplyText>
-                                        {t('chatLink.replyingTo')} <strong>{replyTargetMessage.name}</strong>: {replyTargetMessage.text}
+                                        {t('chatLink.replyingTo')} <strong>{replyTargetMessage.name}</strong>: {toChatMessagePlainText(replyTargetMessage.text)}
                                     </ReplyText>
                                     <Button onClick={() => setReplyTo(null)} variant="secondary" style={{ padding: '8px 12px', fontSize: '0.9rem' }}>
                                         {t('chatLink.cancelReply')}
@@ -261,26 +274,19 @@ export default function ChatLinkPage() {
                                         }
                                     }}
                                 />
-                                <TextArea
+                                <RichTextEditor
+                                    key={composerVersion}
                                     label={t('chatLink.messageLabel')}
                                     value={message}
-                                    onChange={(e) => setMessage(e.target.value)}
-                                    placeholder={t('chatLink.messagePlaceholder')}
-                                    rows={3}
-                                    onKeyDown={(e) => {
-                                        // Enter sends; Shift+Enter inserts a newline
-                                        if (e.key === 'Enter' && !e.shiftKey) {
-                                            e.preventDefault();
-                                            handleSend();
-                                        }
-                                    }}
+                                    onChange={setMessage}
                                 />
                                 <div style={{ display: 'flex', alignItems: 'flex-end' }}>
-                                    <Button onClick={handleSend} disabled={!isNonEmpty(name) || !isNonEmpty(message)}>
+                                    <Button onClick={handleSend} disabled={!canSend}>
                                         {t('chatLink.send')}
                                     </Button>
                                 </div>
                             </FieldGrid>
+                            <HelperText>{t('chatLink.richTextHelp')}</HelperText>
                         </Composer>
                     </ChatShell>
                 </Card>
