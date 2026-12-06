@@ -1,8 +1,10 @@
-import { useLayoutEffect, useRef, type KeyboardEvent, type MouseEvent, type JSX } from 'react';
+import { type KeyboardEvent, type MouseEvent, type JSX } from 'react';
 import { createPortal } from 'react-dom';
 import { useI18n } from '@/shared/lib/i18n';
 import { PLACEHOLDER_OPTION_PREFIX, type SelectOption } from './types';
-import { Dialog, DialogHeader, CloseButton, OptionList, OptionButton } from './SelectDialog.styles';
+import { CloseButton, DialogHeader } from '@/shared/ui/Dialog/Dialog.styles';
+import { isBackdropClick, useModalDialog } from '@/shared/ui/Dialog/useModalDialog';
+import { Dialog, OptionList, OptionButton } from './SelectDialog.styles';
 
 interface SelectDialogProps {
     id: string;
@@ -42,32 +44,15 @@ function containFocus(event: KeyboardEvent<HTMLDialogElement>): void {
 }
 
 export function SelectDialog({ id, title, options, value, onSelect, onDismiss }: Readonly<SelectDialogProps>): JSX.Element {
-    const dialogRef = useRef<HTMLDialogElement>(null);
+    const dialogRef = useModalDialog((dialog) => dialog.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus());
     const { locale } = useI18n();
     const closeLabel = { en: 'Close', pt: 'Fechar', es: 'Cerrar' }[locale];
 
-    useLayoutEffect(() => {
-        const dialog = dialogRef.current;
-        if (!dialog) return;
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        dialog.showModal();
-        const selected = dialog.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
-        selected?.focus();
-        return () => {
-            dialog.close();
-            document.body.style.overflow = previousOverflow;
-        };
-    }, []);
-
     const dismissBackdrop = (event: MouseEvent<HTMLDialogElement>): void => {
-        if (event.target !== event.currentTarget) return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
-            event.preventDefault();
-            event.stopPropagation();
-            onDismiss();
-        }
+        if (!isBackdropClick(event)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        onDismiss();
     };
 
     return createPortal(
