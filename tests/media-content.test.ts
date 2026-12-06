@@ -23,3 +23,9 @@ test('media data URLs decode binary bytes and reject malformed base64', () => {
     assert.equal(readMediaDataUrlBytes(''), null);
     assert.throws(() => readMediaDataUrlBytes('data:application/pdf;base64,!'));
 });
+
+test('oversized media URLs without base64 data are returned unchanged', () => {
+    const dataUrl = `data:audio/mpeg;${'x'.repeat(20_000)},`;
+
+    assert.deepEqual(resolveMediaContent({ dataUrl }), { dataUrl, bytes: null });
+});

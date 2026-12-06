@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { parseRecoveryHash, parseRecoveryInput } from '../src/shared/lib/recovery';
 import { compress, compressBytes } from '../src/shared/lib/compression';
 import { encodeImageDataUrl } from '../src/shared/lib/image';
+import { encodePdfDataUrl } from '../src/shared/lib/pdf';
+import { encodeVideoDataUrl } from '../src/shared/lib/video';
+import { encodeAudioDataUrl } from '../src/shared/lib/audio';
 
 test('recovery parses legacy aliases from hash and query transport', () => {
     for (const marker of ['#d=', '#data=', '?d=', '?data=']) {
@@ -55,6 +58,55 @@ test('raw compressed binary media recovers bytes instead of decoding it as text'
 
 test('raw text mentioning file formats is not mistaken for binary content', () => {
     for (const text of ['GIF pictures', 'RIFF tutorial', 'PK inventory', '%PDF guide']) {
+        assert.deepEqual(parseRecoveryInput(compress(text)), {
+            type: 'txt', data: text, isCompressed: false, mimeType: 'text/plain',
+        });
+    }
+});
+
+test('query transport stops at a trailing fragment', () => {
+    assert.deepEqual(parseRecoveryHash('https://example.com/r/?d=h-payload#top'), {
+        type: 'html', data: 'payload', isCompressed: true,
+    });
+});
+
+test('recovery infers the media type from render routes and decodes compact payloads', () => {
+    const pdfBytes = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d]);
+    const pdf = encodePdfDataUrl('data:application/pdf;base64,JVBERi0=');
+    assert.deepEqual(parseRecoveryInput(`https://example.com/render/pdf?d=${pdf}`), {
+        type: 'pdf', data: pdfBytes, mimeType: 'application/pdf', isCompressed: false,
+    });
+
+    const mediaBytes = new Uint8Array([0, 1, 2, 3]);
+    const video = encodeVideoDataUrl('data:video/webm;base64,AAECAw==');
+    assert.deepEqual(parseRecoveryInput(`https://example.com/render/video#data=${video}`), {
+        type: 'video', data: mediaBytes, mimeType: 'video/webm', isCompressed: false,
+    });
+
+    const audio = encodeAudioDataUrl('data:audio/wav;base64,AAECAw==');
+    assert.deepEqual(parseRecoveryInput(`https://example.com/render/audio#d=${audio}`), {
+        type: 'audio', data: mediaBytes, mimeType: 'audio/wav', isCompressed: false,
+    });
+});
+
+test('media render routes reject payloads that are not compact tokens', () => {
+    assert.equal(parseRecoveryInput('https://example.com/render/image#d=not.a.token'), null);
+    assert.equal(parseRecoveryInput('https://example.com/render/image#d=b-%%%'), null);
+    assert.equal(parseRecoveryInput('https://example.com/render/pdf#d=short'), null);
+});
+
+test('data URLs without base64 are rejected and unmapped MIME types fall back by family', () => {
+    assert.equal(parseRecoveryHash('data:text/plain,hello'), null);
+    assert.deepEqual(parseRecoveryHash('data:image/webp;base64,AAECAw=='), {
+        type: 'image', data: new Uint8Array([0, 1, 2, 3]), isCompressed: false, mimeType: 'image/webp',
+    });
+    assert.deepEqual(parseRecoveryHash('data:application/octet-stream;base64,AAECAw=='), {
+        type: 'txt', data: new Uint8Array([0, 1, 2, 3]), isCompressed: false, mimeType: 'application/octet-stream',
+    });
+});
+
+test('incomplete markdown links are recovered as plain text', () => {
+    for (const text of ['[link](https://example', '[note] see (docs)', '[](https://example.com)']) {
         assert.deepEqual(parseRecoveryInput(compress(text)), {
             type: 'txt', data: text, isCompressed: false, mimeType: 'text/plain',
         });

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { compress } from '../src/shared/lib/compression';
+import { compress, compressBytes } from '../src/shared/lib/compression';
 import { readRecoveredContent, resolveEditableText } from '../src/features/create/lib/recoveredContent';
 
 test('recovered content preserves compressed text and its MIME type', () => {
@@ -30,4 +30,19 @@ test('editable content decodes known payloads without replacing normal input', (
     assert.equal(resolveEditableText(compress('not HTML'), 'html'), compress('not HTML'));
     assert.equal(resolveEditableText(`html-${compress('<html>Olá</html>')}`, 'html'), '<html>Olá</html>');
     assert.equal(resolveEditableText('txt-plain', 'pdf'), 'txt-plain');
+});
+
+test('binary type-prefixed links decompress to bytes with the default MIME type', () => {
+    const bytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0, 1, 2, 3]);
+    assert.deepEqual(readRecoveredContent(`i-${compressBytes(bytes)}`), {
+        type: 'image', data: bytes, mimeType: 'image/png',
+    });
+});
+
+test('HTML stays HTML when it embeds no media or only non-media data URLs', () => {
+    const plain = '<html><body>Olá</body></html>';
+    assert.deepEqual(readRecoveredContent(`h-${compress(plain)}`), { type: 'html', data: plain, mimeType: 'text/html' });
+
+    const textLink = '<html><a href="data:text/plain;base64,T2zDoQ==">note</a></html>';
+    assert.deepEqual(readRecoveredContent(`h-${compress(textLink)}`), { type: 'html', data: textLink, mimeType: 'text/html' });
 });

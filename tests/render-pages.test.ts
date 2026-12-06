@@ -161,3 +161,11 @@ test('creation layout exposes generated-link actions and the requested preview',
     const otherTool = renderCreationLayout({ generatedLink: link, showPreview: true, isCreateTool: false });
     assert.doesNotMatch(otherTool, /Previewed content|Generated link|Download original/);
 });
+
+test('missing-page recovery without a silent flag still recognizes coded, custom and reference short links', () => {
+    for (const pathname of ['/s/h-abc', '/s/zz-abc', '/s/AT9x', '/shorturl/AT123', '/ra/c-content']) {
+        const html = renderMissingLocation(`https://example.test${BASE_PATH}${pathname}`);
+        assert.doesNotMatch(html, />404<\/h1>/, pathname);
+        assert.match(html, /<h1\b/, pathname);
+    }
+});
