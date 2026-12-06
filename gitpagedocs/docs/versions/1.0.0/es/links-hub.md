@@ -1,6 +1,6 @@
 # Página de perfil y enlaces
 
-/create-links recibe profileName, profileBio, bioFonts, avatarUrl, websiteUrl/websiteLabel, mode y enlaces id/platform/url. Permite elegir template y previsualizar.
+/create-links recibe profileName, profileBio (HTML del editor de texto con formato), avatarUrl, websiteUrl/websiteLabel, mode y enlaces id/platform/url. Permite elegir template y previsualizar.
 
 loadTemplatesLinks carga modelos, buildTemplateLinksHtml genera HTML y generateHtmlRenderAllLink crea enlace autocontenido. Estado de formulario/salida queda en cliente. No existe perfil en banco ni analytics.
 

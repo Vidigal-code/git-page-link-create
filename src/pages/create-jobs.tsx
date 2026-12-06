@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import Head from 'next/head';
 import { Card } from '@/shared/ui/Card';
-import { Input, TextArea } from '@/shared/ui/Input';
+import { Input } from '@/shared/ui/Input';
 import { Select } from '@/shared/ui/Select';
 import { Button } from '@/shared/ui/Button';
 import { ReadOnlyTextarea } from '@/shared/ui/ReadOnlyTextarea';
@@ -11,9 +11,6 @@ import { generateHtmlRenderAllLink } from '@/features/render-all/lib/generateHtm
 import {
     Actions,
     ErrorText,
-    FontOptionButton,
-    FontOptionsGrid,
-    FontSelectorPanel,
     FormGrid,
     Grid,
     HelperText,
@@ -33,7 +30,8 @@ import {
     loadTemplatesJob,
 } from '@/shared/lib/templatesjob';
 import { TemplateLivePreview } from '@/shared/ui/templateslinks';
-import { RICH_TEXT_FONTS } from '@/shared/lib/richTextFormatting';
+import { RichTextEditor } from '@/shared/ui/RichTextEditor';
+import { isRichTextEmpty } from '@/shared/lib/richText';
 
 const initialData: JobTemplateFormData = {
     mode: 'auto',
@@ -43,7 +41,6 @@ const initialData: JobTemplateFormData = {
     recruiterEmail: '',
     jobTitle: '',
     jobDescription: '',
-    descriptionFonts: ['1'],
     workModel: 'remote',
     customWorkModel: '',
     contractModel: '',
@@ -67,15 +64,6 @@ export default function CreateJobsPage() {
     const [success, setSuccess] = useState('');
     const [finalHtml, setFinalHtml] = useState('');
     const [renderAllLink, setRenderAllLink] = useState('');
-
-    const toggleDescriptionFont = (fontId: string) => {
-        setFormData((prev) => {
-            const current = prev.descriptionFonts || [];
-            const exists = current.includes(fontId);
-            const next = exists ? current.filter((id) => id !== fontId) : [...current, fontId];
-            return { ...prev, descriptionFonts: next };
-        });
-    };
 
     useEffect(() => {
         const load = async () => {
@@ -147,7 +135,7 @@ export default function CreateJobsPage() {
             setError(t('createJobs.jobTitleRequired'));
             return;
         }
-        if (!formData.jobDescription.trim()) {
+        if (isRichTextEmpty(formData.jobDescription)) {
             setError(t('createJobs.jobDescriptionRequired'));
             return;
         }
@@ -283,31 +271,12 @@ export default function CreateJobsPage() {
                                         placeholder={t('createJobs.customWorkModelPlaceholder')}
                                     />
                                 )}
-                                <TextArea
+                                <RichTextEditor
                                     label={t('createJobs.jobDescription')}
                                     value={formData.jobDescription}
-                                    onChange={(event) => setFormData((prev) => ({ ...prev, jobDescription: event.target.value }))}
-                                    placeholder={t('createJobs.jobDescriptionPlaceholder')}
-                                    rows={5}
+                                    onChange={(html) => setFormData((prev) => ({ ...prev, jobDescription: html }))}
                                 />
-                                <div>
-                                    <FontSelectorPanel>
-                                        <HelperText>{t('createJobs.richTextHelp')}</HelperText>
-                                        <HelperText>{t('createJobs.richTextFontsHelp')}</HelperText>
-                                        <FontOptionsGrid>
-                                        {RICH_TEXT_FONTS.map((font) => (
-                                            <FontOptionButton
-                                                key={font.id}
-                                                type="button"
-                                                $active={(formData.descriptionFonts || []).includes(font.id)}
-                                                onClick={() => toggleDescriptionFont(font.id)}
-                                            >
-                                                {`${font.id} - ${font.label}`}
-                                            </FontOptionButton>
-                                        ))}
-                                        </FontOptionsGrid>
-                                    </FontSelectorPanel>
-                                </div>
+                                <HelperText>{t('createJobs.richTextHelp')}</HelperText>
                                 <Input
                                     label={t('createJobs.applyUrl')}
                                     value={formData.applyUrl}

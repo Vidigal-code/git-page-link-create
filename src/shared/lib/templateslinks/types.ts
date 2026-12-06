@@ -58,8 +58,8 @@ export interface SocialLinkInput {
 export interface TemplateLinksFormData {
     locale?: 'pt' | 'en' | 'es';
     profileName: string;
+    /** Sanitized rich text HTML produced by the bio editor. */
     profileBio: string;
-    bioFonts?: string[];
     avatarUrl: string;
     websiteUrl: string;
     websiteLabel: string;

@@ -30,14 +30,14 @@ function portfolioForm(overrides: Partial<PortfolioTemplateFormData> = {}): Port
 test('job output escapes user text and URL attributes while preserving supported rich text', () => {
     const html = buildJobTemplateHtml(JOB_TEMPLATE, jobForm({
         jobTitle: '<img src=x onerror="boom">', companyName: 'Research & Development',
-        jobDescription: '**Strong** /*Emphasis*/\n<script>unsafe</script>', descriptionFonts: ['2'],
+        jobDescription: '<p><strong>Strong</strong> <em>Emphasis</em><script>unsafe</script><span onclick="boom">x</span></p>',
         applyUrl: 'https://example.test/apply?q="quoted"&x=<value>', applyLabel: 'Apply <now>',
         coverImageUrl: 'https://example.test/photo?q="photo"', tags: ['TypeScript', '<unsafe>'],
     }));
 
     assert.ok(html.includes('<h1 class="title">&lt;img src=x onerror=&quot;boom&quot;&gt;</h1>'));
     assert.ok(html.includes('Research &amp; Development'));
-    assert.ok(html.includes('<span class="rt-font-2"><strong>Strong</strong> <em>Emphasis</em><br />&lt;script&gt;unsafe&lt;/script&gt;</span>'));
+    assert.ok(html.includes('<div class="desc"><p><strong>Strong</strong> <em>Emphasis</em><span>x</span></p></div>'));
     assert.ok(html.includes('href="https://example.test/apply?q=&quot;quoted&quot;&amp;x=&lt;value&gt;"'));
     assert.ok(html.includes('>Apply &lt;now&gt;</a>'));
     assert.ok(html.includes('src="https://example.test/photo?q=&quot;photo&quot;"'));

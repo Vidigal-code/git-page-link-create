@@ -1,5 +1,5 @@
 import { JobSalaryCurrency, JobTemplate, JobTemplateFormData, JobWorkModel } from './types';
-import { buildRichTextFontsCss, formatRichTextHtml } from '@/shared/lib/richTextFormatting';
+import { buildRichTextContentCss, sanitizeRichTextHtml } from '@/shared/lib/richText';
 import { RICH_TEXT_FONT_STYLESHEET } from '@/shared/lib/richTextFontAssets';
 
 function escapeHtml(value: string): string {
@@ -170,7 +170,7 @@ export function buildJobTemplateHtml(
 
     const title = escapeHtml(formData.jobTitle.trim() || 'Job Opportunity');
     const company = escapeHtml(formData.companyName.trim() || 'Company');
-    const description = formatRichTextHtml(formData.jobDescription.trim() || '', formData.descriptionFonts || []);
+    const description = sanitizeRichTextHtml(formData.jobDescription);
     const workModel = escapeHtml(resolveWorkModelLabel(formData.workModel, formData.customWorkModel, workModels));
     const contractModel = formData.contractModel.trim();
     const workSchedule = formData.workSchedule.trim();
@@ -279,10 +279,9 @@ body{
   width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;display:block;
 }
 .desc{
-  margin:0;color:var(--text);line-height:1.55;font-size:clamp(1rem,1.2vw,1.18rem);white-space:pre-wrap;
+  margin:0;color:var(--text);line-height:1.55;font-size:clamp(1rem,1.2vw,1.18rem);overflow-wrap:anywhere;
 }
-.desc strong{font-weight:800}
-.desc em{font-style:italic}
+${buildRichTextContentCss('.desc')}
 .meta{
   margin-top:clamp(14px,2vw,20px);display:flex;flex-wrap:wrap;gap:10px;
 }
@@ -343,7 +342,6 @@ body{
 @keyframes waveFlow{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-8px) scale(1.04)}}
 @keyframes spotlightMove{0%{transform:translateX(-6px)}100%{transform:translateX(8px)}}
 @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
-${buildRichTextFontsCss()}
 </style>
 </head>
 <body>
@@ -364,7 +362,7 @@ ${buildRichTextFontsCss()}
       <section class="hero">
         ${coverImage}
         <div>
-          <p class="desc">${description}</p>
+          <div class="desc">${description}</div>
           <div class="meta">
             <span class="chip">${escapeHtml((localeTexts.workModelTitle || 'Work model') + ': ' + workModel)}</span>
             ${contractModel ? `<span class="chip">${escapeHtml(contractTitle + ': ' + contractModel)}</span>` : ''}

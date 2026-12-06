@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Head from 'next/head';
 import { Card } from '@/shared/ui/Card';
-import { Input, TextArea } from '@/shared/ui/Input';
+import { Input } from '@/shared/ui/Input';
 import { Button } from '@/shared/ui/Button';
 import { ReadOnlyTextarea } from '@/shared/ui/ReadOnlyTextarea';
 import {
@@ -15,13 +15,10 @@ import { copyTextToClipboard, safeOpenUrl } from '@/shared/lib/browser';
 import { useI18n } from '@/shared/lib/i18n';
 import { generateHtmlRenderAllLink } from '@/features/render-all/lib/generateHtmlRenderAllLink';
 import { SocialLinksForm, TemplateLivePreview, TemplateSelector } from '@/shared/ui/templateslinks';
-import { RICH_TEXT_FONTS } from '@/shared/lib/richTextFormatting';
+import { RichTextEditor } from '@/shared/ui/RichTextEditor';
 import {
     Actions,
     ErrorText,
-    FontOptionButton,
-    FontOptionsGrid,
-    FontSelectorPanel,
     FormGrid,
     Grid,
     HelperText,
@@ -42,7 +39,6 @@ const createInitialLink = (): SocialLinkInput => ({
 const initialFormData: TemplateLinksFormData = {
     profileName: '',
     profileBio: '',
-    bioFonts: ['1'],
     avatarUrl: '',
     websiteUrl: '',
     websiteLabel: '',
@@ -59,15 +55,6 @@ export default function CreateLinksPage() {
     const [success, setSuccess] = useState('');
     const [finalHtml, setFinalHtml] = useState('');
     const [renderAllLink, setRenderAllLink] = useState('');
-
-    const toggleBioFont = (fontId: string) => {
-        setFormData((prev) => {
-            const current = prev.bioFonts || [];
-            const exists = current.includes(fontId);
-            const next = exists ? current.filter((id) => id !== fontId) : [...current, fontId];
-            return { ...prev, bioFonts: next };
-        });
-    };
 
     useEffect(() => {
         const load = async () => {
@@ -204,31 +191,12 @@ export default function CreateLinksPage() {
                                     onChange={(event) => setFormData((prev) => ({ ...prev, profileName: event.target.value }))}
                                     placeholder={t('createLinks.profileNamePlaceholder')}
                                 />
-                                <TextArea
+                                <RichTextEditor
                                     label={t('createLinks.profileBio')}
                                     value={formData.profileBio}
-                                    onChange={(event) => setFormData((prev) => ({ ...prev, profileBio: event.target.value }))}
-                                    placeholder={t('createLinks.profileBioPlaceholder')}
-                                    rows={3}
+                                    onChange={(html) => setFormData((prev) => ({ ...prev, profileBio: html }))}
                                 />
-                                <div>
-                                    <FontSelectorPanel>
-                                        <HelperText>{t('createLinks.richTextHelp')}</HelperText>
-                                        <HelperText>{t('createLinks.richTextFontsHelp')}</HelperText>
-                                        <FontOptionsGrid>
-                                        {RICH_TEXT_FONTS.map((font) => (
-                                            <FontOptionButton
-                                                key={font.id}
-                                                type="button"
-                                                $active={(formData.bioFonts || []).includes(font.id)}
-                                                onClick={() => toggleBioFont(font.id)}
-                                            >
-                                                {`${font.id} - ${font.label}`}
-                                            </FontOptionButton>
-                                        ))}
-                                        </FontOptionsGrid>
-                                    </FontSelectorPanel>
-                                </div>
+                                <HelperText>{t('createLinks.richTextHelp')}</HelperText>
                                 <Input
                                     label={t('createLinks.avatarUrl')}
                                     value={formData.avatarUrl}

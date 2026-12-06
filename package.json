@@ -17,6 +17,13 @@
     "test:coverage": "c8 --all --src src --include \"src/**/*.{ts,tsx}\" --reporter=lcov --reporter=text tsx --tsconfig tests/tsconfig.json --test \"tests/**/*.test.ts\""
   },
   "dependencies": {
+    "@tiptap/core": "3.35.0",
+    "@tiptap/extension-highlight": "3.35.0",
+    "@tiptap/extension-text-align": "3.35.0",
+    "@tiptap/extension-text-style": "3.35.0",
+    "@tiptap/pm": "3.35.0",
+    "@tiptap/react": "3.35.0",
+    "@tiptap/starter-kit": "3.35.0",
     "jszip": "^3.10.1",
     "mammoth": "^1.11.0",
     "marked": "^15.0.7",
@@ -33,6 +40,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.60.0",
+    "@types/jsdom": "30.0.0",
     "@types/node": "^22.13.4",
     "@types/pako": "^2.0.4",
     "@types/papaparse": "^5.5.2",
@@ -43,6 +51,7 @@
     "c8": "12.0.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "~15.5.29",
+    "jsdom": "31.0.1",
     "tsx": "^4.23.15",
     "typescript": "^5.7.3"
   },

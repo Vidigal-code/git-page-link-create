@@ -6,6 +6,7 @@ import { buildTemplateLinksHtml } from '../src/shared/lib/templateslinks/buildHt
 import { buildJobTemplateHtml } from '../src/shared/lib/templatesjob/buildHtml';
 import type { LinksTemplate } from '../src/shared/lib/templateslinks/types';
 import type { JobTemplate } from '../src/shared/lib/templatesjob/types';
+import { RICH_TEXT_FONT_STYLESHEET, RICH_TEXT_FONT_STYLESHEET_URL } from '../src/shared/lib/richTextFontAssets';
 
 function assertWebFonts(html: string): void {
     const head = html.slice(html.indexOf('<head>'), html.indexOf('</head>'));
@@ -25,7 +26,7 @@ function assertWebFonts(html: string): void {
 
 test('link documents load every web font with bold and italic variants', () => {
     const html = buildTemplateLinksHtml(linksTemplateJson as LinksTemplate, {
-        profileName: 'Name', profileBio: 'Bio', bioFonts: ['9'], avatarUrl: '',
+        profileName: 'Name', profileBio: '<p>Bio</p>', avatarUrl: '',
         websiteUrl: '', websiteLabel: '', mode: 'auto', links: [],
     });
     assertWebFonts(html);
@@ -34,9 +35,16 @@ test('link documents load every web font with bold and italic variants', () => {
 test('job documents load every web font with bold and italic variants', () => {
     const html = buildJobTemplateHtml(jobTemplateJson as JobTemplate, {
         mode: 'auto', companyName: '', companyWebsiteUrl: '', recruiterWhatsapp: '', recruiterEmail: '',
-        jobTitle: '', jobDescription: 'Description', descriptionFonts: ['12'], workModel: 'remote',
+        jobTitle: '', jobDescription: '<p>Description</p>', workModel: 'remote',
         customWorkModel: '', contractModel: '', workSchedule: '', salary: '', salaryCurrency: 'USD',
         salaryCustomCurrency: '', applyUrl: '', applyLabel: '', coverImageUrl: '', tags: [],
     });
     assertWebFonts(html);
+});
+
+test('the editor pages share the same web font stylesheet as generated documents', () => {
+    const url = new URL(RICH_TEXT_FONT_STYLESHEET_URL);
+    assert.equal(url.origin, 'https://fonts.googleapis.com');
+    assert.equal(url.searchParams.getAll('family').length, 4);
+    assert.equal(RICH_TEXT_FONT_STYLESHEET, `<link rel="stylesheet" href="${RICH_TEXT_FONT_STYLESHEET_URL.replaceAll('&', '&amp;')}" />`);
 });

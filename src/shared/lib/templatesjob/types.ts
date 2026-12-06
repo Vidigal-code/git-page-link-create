@@ -46,8 +46,8 @@ export interface JobTemplateFormData {
     recruiterWhatsapp: string;
     recruiterEmail: string;
     jobTitle: string;
+    /** Sanitized rich text HTML produced by the description editor. */
     jobDescription: string;
-    descriptionFonts?: string[];
     workModel: JobWorkModel;
     customWorkModel: string;
     contractModel: string;

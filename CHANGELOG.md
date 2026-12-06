@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- Job description and profile bio are edited in a visual rich text editor with bold, italic, underline, strikethrough, font family, font size, text color, highlight, alignment, lists and headings
+- Generated pages embed the editor HTML through an allowlist sanitizer instead of the former marker syntax
+
 ## [1.0.0] - 2026-02-04
 
 ### Added

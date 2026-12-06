@@ -1,6 +1,6 @@
 # Profile and links page
 
-/create-links accepts profileName, profileBio, bioFonts, avatarUrl, websiteUrl/websiteLabel, mode and social links with id/platform/url. Users choose a template and preview before generation.
+/create-links accepts profileName, profileBio (HTML from the rich text editor), avatarUrl, websiteUrl/websiteLabel, mode and social links with id/platform/url. Users choose a template and preview before generation.
 
 loadTemplatesLinks loads templates, buildTemplateLinksHtml creates HTML and generateHtmlRenderAllLink builds a self-contained renderer link. Form/output state remains client-side. There is no database-backed profile or analytics dashboard.
 
