@@ -494,7 +494,13 @@
         "alignJustify": "Justificar",
         "bulletList": "Lista con viñetas",
         "orderedList": "Lista numerada",
-        "clearFormatting": "Borrar formato"
+        "clearFormatting": "Borrar formato",
+        "emoji": "Insertar emoji",
+        "emojiSearch": "Buscar emoji",
+        "emojiSkinTone": "Tono de piel",
+        "emojiLoading": "Cargando emojis…",
+        "emojiEmpty": "No se encontró ningún emoji.",
+        "emojiClose": "Cerrar"
     },
     "createPortfolio": {
         "title": "Crear Portfolio",

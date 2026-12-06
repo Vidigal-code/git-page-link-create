@@ -121,3 +121,19 @@ test('content parsed from browser-serialized styles keeps its font and color in 
     assert.equal(state.textAlign, 'right');
     assert.equal(state.fontFamily, 'Courier New, Courier, monospace');
 });
+
+test('an emoji replaces the selection, keeps the surrounding style and survives the sanitizer', () => {
+    const { editor, actions } = openEditor('<p><strong>Hello</strong> world</p>');
+
+    actions.insertEmoji('👋🏽');
+    assert.equal(editor.getHTML(), '<p><strong>👋🏽</strong> world</p>');
+
+    editor.commands.focus('end');
+    actions.insertEmoji('👨‍👩‍👧');
+    const html = editor.getHTML();
+    assert.equal(html, '<p><strong>👋🏽</strong> world👨‍👩‍👧</p>');
+    assert.equal(sanitizeRichTextHtml(html), html);
+
+    actions.undo();
+    assert.equal(editor.getHTML(), '<p><strong>👋🏽</strong> world</p>');
+});

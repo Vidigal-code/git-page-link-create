@@ -25,6 +25,8 @@ import {
     type ToolbarState,
 } from './toolbarModel';
 import { Select, type SelectOption } from '@/shared/ui/Select';
+import type { EmojiPickerLabels } from '@/shared/ui/EmojiPicker';
+import { EmojiToolbarButton } from './EmojiToolbarButton';
 import { ColorInput, Toolbar, ToolbarButton, ToolbarGroup } from './RichTextEditor.styles';
 
 export interface ToolbarLabels {
@@ -54,6 +56,12 @@ export interface ToolbarLabels {
     bulletList: string;
     orderedList: string;
     clearFormatting: string;
+    emoji: string;
+    emojiSearch: string;
+    emojiSkinTone: string;
+    emojiLoading: string;
+    emojiEmpty: string;
+    emojiClose: string;
 }
 
 interface RichTextToolbarProps {
@@ -107,6 +115,14 @@ export function RichTextToolbar({ state, actions, labels }: Readonly<RichTextToo
         { value: '', label: labels.defaultSize },
         ...RICH_TEXT_FONT_SIZES.map((size) => ({ value: size, label: size.replace('px', '') })),
     ];
+    const emojiLabels: EmojiPickerLabels = {
+        title: labels.emoji,
+        search: labels.emojiSearch,
+        skinTone: labels.emojiSkinTone,
+        loading: labels.emojiLoading,
+        empty: labels.emojiEmpty,
+        close: labels.emojiClose,
+    };
 
     return (
         <Toolbar role="toolbar" aria-label={labels.toolbar}>
@@ -154,6 +170,10 @@ export function RichTextToolbar({ state, actions, labels }: Readonly<RichTextToo
                 <ToolbarButton type="button" title={labels.clearFormatting} aria-label={labels.clearFormatting} disabled={disabled} onClick={call(actions?.clearFormatting)}>
                     <FaRemoveFormat aria-hidden="true" />
                 </ToolbarButton>
+            </ToolbarGroup>
+
+            <ToolbarGroup>
+                <EmojiToolbarButton labels={emojiLabels} disabled={disabled} onSelect={(emoji) => actions?.insertEmoji(emoji)} />
             </ToolbarGroup>
         </Toolbar>
     );

@@ -63,6 +63,7 @@ export interface ToolbarActions {
     toggleBulletList: () => void;
     toggleOrderedList: () => void;
     clearFormatting: () => void;
+    insertEmoji: (emoji: string) => void;
 }
 
 function readBlockType(editor: Editor): BlockType {
@@ -128,5 +129,6 @@ export function createToolbarActions(editor: Editor): ToolbarActions {
         toggleBulletList: () => { chain().toggleBulletList().run(); },
         toggleOrderedList: () => { chain().toggleOrderedList().run(); },
         clearFormatting: () => { chain().unsetAllMarks().clearNodes().run(); },
+        insertEmoji: (emoji) => { chain().insertContent(emoji).run(); },
     };
 }

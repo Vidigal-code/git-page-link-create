@@ -24,6 +24,7 @@
     "@tiptap/pm": "3.35.0",
     "@tiptap/react": "3.35.0",
     "@tiptap/starter-kit": "3.35.0",
+    "frimousse": "0.4.0",
     "jszip": "^3.10.1",
     "mammoth": "^1.11.0",
     "marked": "^15.0.7",

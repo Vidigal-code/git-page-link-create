@@ -6,6 +6,9 @@ export const TOUCH_TARGET_SIZE = '44px';
 /** Viewport width up to which layouts switch to their compact, touch-first form. */
 export const COMPACT_VIEWPORT = '900px';
 
+/** Media query matching the compact, touch-first viewports. */
+export const COMPACT_VIEWPORT_QUERY = `(max-width: ${COMPACT_VIEWPORT})`;
+
 /**
  * Theme-driven appearance shared by every text-like form control
  * (inputs, text areas and native pickers such as date, time and number).

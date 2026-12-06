@@ -1,6 +1,11 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": {
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "paths": {
+      "@/*": ["../src/*"],
+      // The CommonJS build of frimousse 0.4.0 is broken; tests load its ES module build like the app does.
+      "frimousse": ["../node_modules/frimousse/dist/index.js"]
+    }
   }
 }

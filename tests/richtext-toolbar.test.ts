@@ -11,6 +11,12 @@ import { I18nProvider } from '../src/shared/lib/i18n';
 
 const labels = buildToolbarLabels((key) => key.replace('richTextEditor.', 'label:'));
 
+/** Labels of the toolbar itself, of the selected options and of the emoji picker, which only renders once opened. */
+const CLOSED_TOOLBAR_HIDDEN_LABELS: ReadonlySet<string> = new Set([
+    'toolbar', 'paragraph', 'heading1', 'heading2', 'heading3', 'defaultFont', 'defaultSize',
+    'emojiSearch', 'emojiSkinTone', 'emojiLoading', 'emojiEmpty', 'emojiClose',
+]);
+
 function render(element: React.ReactElement): string {
     return renderToStaticMarkup(createElement(ThemeProvider, { theme: { ...theme, mode: 'dark' as const }, children: element }));
 }
@@ -24,7 +30,7 @@ test('the toolbar exposes every control with an accessible name and the catalog 
 
     assert.match(html, /role="toolbar"[^>]*aria-label="label:toolbar"/);
     for (const key of Object.keys(labels) as Array<keyof ToolbarLabels>) {
-        if (['toolbar', 'paragraph', 'heading1', 'heading2', 'heading3', 'defaultFont', 'defaultSize'].includes(key)) continue;
+        if (CLOSED_TOOLBAR_HIDDEN_LABELS.has(key)) continue;
         assert.ok(html.includes(`aria-label="label:${key}"`), key);
     }
     assert.match(html, /aria-label="label:blockType"[^>]*data-value="paragraph"[^>]*>.*?label:paragraph/);
@@ -46,7 +52,7 @@ test('active marks, alignment, lists and colors are reflected in the controls', 
     const actions: ToolbarActions = {
         undo: noop, redo: noop, setBlockType: noop, toggleBold: noop, toggleItalic: noop, toggleUnderline: noop,
         toggleStrike: noop, setFontFamily: noop, setFontSize: noop, setColor: noop, setHighlight: noop,
-        setTextAlign: noop, toggleBulletList: noop, toggleOrderedList: noop, clearFormatting: noop,
+        setTextAlign: noop, toggleBulletList: noop, toggleOrderedList: noop, clearFormatting: noop, insertEmoji: noop,
     };
     const html = renderToolbar({
         bold: true, strike: true, textAlign: 'center', orderedList: true, blockType: 'heading1',

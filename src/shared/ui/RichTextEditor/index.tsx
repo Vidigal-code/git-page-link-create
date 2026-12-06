@@ -18,6 +18,7 @@ const LABEL_KEYS: readonly (keyof ToolbarLabels)[] = [
     'bold', 'italic', 'underline', 'strikethrough', 'fontFamily', 'defaultFont', 'fontSize', 'defaultSize',
     'textColor', 'highlight', 'removeHighlight', 'alignLeft', 'alignCenter', 'alignRight', 'alignJustify',
     'bulletList', 'orderedList', 'clearFormatting',
+    'emoji', 'emojiSearch', 'emojiSkinTone', 'emojiLoading', 'emojiEmpty', 'emojiClose',
 ];
 
 export function buildToolbarLabels(translate: (key: string) => string): ToolbarLabels {
