@@ -2,7 +2,8 @@ import { type KeyboardEvent, type MouseEvent, type JSX } from 'react';
 import { createPortal } from 'react-dom';
 import { useI18n } from '@/shared/lib/i18n';
 import { PLACEHOLDER_OPTION_PREFIX, type SelectOption } from './types';
-import { CloseButton, DialogHeader } from '@/shared/ui/Dialog/Dialog.styles';
+import { CloseButton } from '@/shared/ui/Dialog/CloseButton';
+import { DialogHeader } from '@/shared/ui/Dialog/Dialog.styles';
 import { isBackdropClick, useModalDialog } from '@/shared/ui/Dialog/useModalDialog';
 import { Dialog, OptionList, OptionButton } from './SelectDialog.styles';
 
@@ -60,7 +61,7 @@ export function SelectDialog({ id, title, options, value, onSelect, onDismiss }:
             onClose={(event) => { if (!event.currentTarget.open) onDismiss(); }} onClick={dismissBackdrop} onKeyDown={containFocus}>
             <DialogHeader>
                 <h2 id={`${id}-title`}>{title}</h2>
-                <CloseButton type="button" aria-label={closeLabel} onClick={onDismiss}>×</CloseButton>
+                <CloseButton label={closeLabel} onClick={onDismiss} />
             </DialogHeader>
             <OptionList onKeyDown={navigateOptions}>
                 {options.filter((option) => !option.value.startsWith(PLACEHOLDER_OPTION_PREFIX)).map((option) => (

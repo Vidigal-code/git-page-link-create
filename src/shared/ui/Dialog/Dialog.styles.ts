@@ -34,12 +34,16 @@ export const DialogHeader = styled.div`
   }
 `;
 
-export const CloseButton = styled.button`
+export const CloseButtonRoot = styled.button`
   flex: none;
-  min-width: ${TOUCH_TARGET_SIZE};
-  min-height: ${TOUCH_TARGET_SIZE};
+  display: inline-grid;
+  place-items: center;
+  width: ${TOUCH_TARGET_SIZE};
+  height: ${TOUCH_TARGET_SIZE};
+  padding: 0;
   color: inherit;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
+  line-height: 1;
   border-radius: ${({ theme }) => theme.components.select.borderRadius};
 
   &:hover,

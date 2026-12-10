@@ -10,7 +10,7 @@ import {
     MobileMenuContainer,
     MobileNav,
     MobileNavLink,
-    CloseButton,
+    MobileCloseButton,
     MobileControls
 } from './Header.styles';
 import { Select } from '../Select';
@@ -133,9 +133,7 @@ export const Header: React.FC<Readonly<HeaderProps>> = ({
 
             {/* Mobile Menu */}
             <MobileMenuContainer isOpen={isMobileMenuOpen}>
-                <CloseButton onClick={closeMobileMenu} aria-label="Close menu">
-                    ✕
-                </CloseButton>
+                <MobileCloseButton label="Close menu" onClick={closeMobileMenu} />
 
                 <MobileNav>
                     <MobileNavLink href="/" onClick={closeMobileMenu}>

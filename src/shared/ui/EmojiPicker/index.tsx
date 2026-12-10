@@ -3,7 +3,8 @@ import { createPortal } from 'react-dom';
 import { EmojiPicker } from 'frimousse';
 import { useI18n } from '@/shared/lib/i18n';
 import { COMPACT_VIEWPORT_QUERY } from '@/shared/styles/formControl';
-import { CloseButton, DialogHeader } from '@/shared/ui/Dialog/Dialog.styles';
+import { CloseButton } from '@/shared/ui/Dialog/CloseButton';
+import { DialogHeader } from '@/shared/ui/Dialog/Dialog.styles';
 import { isBackdropClick, useModalDialog } from '@/shared/ui/Dialog/useModalDialog';
 import { Dialog, Picker, SearchRow } from './EmojiPicker.styles';
 import { EMOJI_POPOVER_SIZE, emojiColumnsForWidth, MAX_EMOJI_COLUMNS, placeBesideAnchor } from './layout';
@@ -79,7 +80,7 @@ export function EmojiPickerDialog({ id, anchorRef, labels, onSelect, onDismiss }
             onClose={(event) => { if (!event.currentTarget.open) onDismiss(); }} onClick={dismissBackdrop}>
             <DialogHeader>
                 <h2 id={`${id}-title`}>{labels.title}</h2>
-                <CloseButton type="button" aria-label={labels.close} onClick={onDismiss}>×</CloseButton>
+                <CloseButton label={labels.close} onClick={onDismiss} />
             </DialogHeader>
             <Picker ref={pickerRef} locale={locale} columns={columns} onEmojiSelect={({ emoji }) => select(emoji)}>
                 <SearchRow>

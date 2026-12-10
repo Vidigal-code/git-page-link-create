@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import Link from 'next/link';
+import { CloseButton } from '@/shared/ui/Dialog/CloseButton';
 
 export const StyledHeader = styled.header`
   height: ${({ theme }) => theme.components.header.height};
@@ -221,26 +222,11 @@ export const MobileMenuContainer = styled.div<{ isOpen: boolean }>`
   }
 `;
 
-export const CloseButton = styled.button`
+export const MobileCloseButton = styled(CloseButton)`
   position: absolute;
   top: 15px;
   right: 15px;
-  background: transparent;
-  border: none;
-  font-size: 30px;
   color: ${({ theme }) => theme.colors.primary};
-  cursor: pointer;
-  padding: 5px;
-  line-height: 1;
-  transition: transform 0.2s ease;
-
-  &:hover {
-    transform: rotate(90deg);
-  }
-
-  &:focus {
-    outline: none;
-  }
 `;
 
 export const MobileNav = styled.nav`
