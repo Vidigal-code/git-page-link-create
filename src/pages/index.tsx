@@ -189,9 +189,9 @@ function LinksRegisterEntryCard({
   siteOrigin,
   smallButtonStyle,
 }: Readonly<LinksRegisterEntryCardProps>) {
-  const key = `${entry.ReferenceName}-${index}`;
+  const key = `${entry.referenceName}-${index}`;
   const isCopied = copiedKey === key;
-  const refUrl = buildLinksRegisterReferenceUrl(siteOrigin, entry.ReferenceName, '1');
+  const refUrl = buildLinksRegisterReferenceUrl(siteOrigin, entry.referenceName, '1');
 
   return (
     <div
@@ -205,15 +205,15 @@ function LinksRegisterEntryCard({
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
         <div>
           <div style={{ fontWeight: 700, marginBottom: 4 }}>
-            {entry.Name || entry.ReferenceName}
+            {entry.name || entry.referenceName}
           </div>
           <div style={{ opacity: 0.8, fontSize: 13 }}>
-            <strong>{t('home.linksRegisterRefLabel')}:</strong> {entry.ReferenceName}
+            <strong>{t('home.linksRegisterRefLabel')}:</strong> {entry.referenceName}
           </div>
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <Button
-            onClick={() => onCopy(key, entry.LinkOriginal)}
+            onClick={() => onCopy(key, entry.linkOriginal)}
             variant="secondary"
             style={smallButtonStyle}
           >
@@ -234,7 +234,7 @@ function LinksRegisterEntryCard({
             {t('home.linksRegisterOpenRef')}
           </Button>
           <Button
-            onClick={() => safeOpenUrl(entry.LinkOriginal, '_blank', 'noopener,noreferrer')}
+            onClick={() => safeOpenUrl(entry.linkOriginal, '_blank', 'noopener,noreferrer')}
             variant="secondary"
             style={smallButtonStyle}
           >
@@ -245,7 +245,7 @@ function LinksRegisterEntryCard({
 
       <ReadOnlyTextarea
         readOnly
-        value={entry.LinkOriginal}
+        value={entry.linkOriginal}
         rows={3}
         style={{ marginTop: 10 }}
       />
@@ -455,7 +455,7 @@ export default function Home() {
               >
                 {linksRegisterEntries.map((entry, idx) => (
                   <LinksRegisterEntryCard
-                    key={`${entry.ReferenceName}-${idx}`}
+                    key={`${entry.referenceName}-${idx}`}
                     entry={entry}
                     index={idx}
                     copiedKey={copiedKey}

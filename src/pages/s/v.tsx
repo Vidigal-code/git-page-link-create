@@ -45,10 +45,10 @@ function LinksRegisterMatchCard({
     theme,
     siteOrigin,
 }: Readonly<LinksRegisterMatchCardProps>) {
-    const key = `${entry.ReferenceName}-${index}`;
+    const key = `${entry.referenceName}-${index}`;
     const isCopied = copiedKey === key;
     const isRefCopied = copiedKey === `${key}-ref`;
-    const refUrl = buildLinksRegisterReferenceUrl(siteOrigin, entry.ReferenceName, '1');
+    const refUrl = buildLinksRegisterReferenceUrl(siteOrigin, entry.referenceName, '1');
 
     return (
         <div
@@ -63,15 +63,15 @@ function LinksRegisterMatchCard({
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
                 <div>
                     <div style={{ fontWeight: 700, marginBottom: 4 }}>
-                        {entry.Name || t('linksRegister.item')}
+                        {entry.name || t('linksRegister.item')}
                     </div>
                     <div style={{ opacity: 0.8, fontSize: 13 }}>
-                        <strong>{t('linksRegister.refLabel')}:</strong> {entry.ReferenceName}
+                        <strong>{t('linksRegister.refLabel')}:</strong> {entry.referenceName}
                     </div>
                 </div>
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                     <Button
-                        onClick={() => onCopy(key, entry.LinkOriginal)}
+                        onClick={() => onCopy(key, entry.linkOriginal)}
                         variant="secondary"
                         style={{ padding: '8px 14px', fontSize: '0.85rem', letterSpacing: '0.5px' }}
                     >
@@ -92,7 +92,7 @@ function LinksRegisterMatchCard({
                         {t('home.linksRegisterOpenRef')}
                     </Button>
                     <Button
-                        onClick={() => safeOpenUrl(entry.LinkOriginal, '_blank', 'noopener,noreferrer')}
+                        onClick={() => safeOpenUrl(entry.linkOriginal, '_blank', 'noopener,noreferrer')}
                         variant="secondary"
                         style={{ padding: '8px 14px', fontSize: '0.85rem', letterSpacing: '0.5px' }}
                     >
@@ -103,7 +103,7 @@ function LinksRegisterMatchCard({
 
             <ReadOnlyTextarea
                 readOnly
-                value={entry.LinkOriginal}
+                value={entry.linkOriginal}
                 rows={3}
                 style={{ marginTop: 10 }}
             />
@@ -183,7 +183,7 @@ export default function LinksRegisterVPage() {
         if (matches.length !== 1) return; // duplicates: show list instead
         setAutoRedirectDone(true);
         setIsRedirecting(true);
-        safeLocationReplace(matches[0]!.LinkOriginal);
+        safeLocationReplace(matches[0]!.linkOriginal);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [router.isReady, loading, requestedRef, matches.length, refFromQuery, autoRedirectDone]);
 
@@ -208,7 +208,7 @@ export default function LinksRegisterVPage() {
         }
         if (m.length === 1) {
             setIsRedirecting(true);
-            safeLocationReplace(m[0]!.LinkOriginal);
+            safeLocationReplace(m[0]!.linkOriginal);
         }
         // duplicates: render list below
     };
@@ -304,7 +304,7 @@ export default function LinksRegisterVPage() {
                                 >
                                     {matches.map((m, idx) => (
                                         <LinksRegisterMatchCard
-                                            key={`${m.ReferenceName}-${idx}`}
+                                            key={`${m.referenceName}-${idx}`}
                                             entry={m}
                                             index={idx}
                                             copiedKey={copiedKey}
