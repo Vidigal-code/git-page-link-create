@@ -7,9 +7,9 @@
       "pt": true,
       "es": true
     },
-    "HideThemeSelector": true,
-    "ThemeDefault": "violet-dark",
-    "ThemeModeDefault": "dark",
+    "hideThemeSelector": true,
+    "defaultTheme": "violet-dark",
+    "defaultThemeMode": "dark",
     "backToTop": {
       "enabled": true,
       "minPageHeightViewports": 3
@@ -92,7 +92,7 @@
         "imgWidth": 20,
         "imgHeight": 20
       },
-      "BackgroundAnimationPause": {
+      "backgroundAnimationPause": {
         "tag": "FiPause",
         "colorDark": "currentColor",
         "colorLight": "currentColor",
@@ -102,7 +102,7 @@
         "imgWidth": null,
         "imgHeight": null
       },
-      "BackgroundAnimationResume": {
+      "backgroundAnimationResume": {
         "tag": "FiPlay",
         "colorDark": "currentColor",
         "colorLight": "currentColor",
@@ -112,7 +112,7 @@
         "imgWidth": null,
         "imgHeight": null
       },
-      "QuickNavigation": {
+      "quickNavigation": {
         "tag": "LuSearch",
         "colorDark": "currentColor",
         "colorLight": "currentColor",
@@ -122,7 +122,7 @@
         "imgWidth": null,
         "imgHeight": null
       },
-      "LanguageSelector": {
+      "languageSelector": {
         "tag": "SiGoogletranslate",
         "colorDark": "currentColor",
         "colorLight": "currentColor",
@@ -132,7 +132,7 @@
         "imgWidth": null,
         "imgHeight": null
       },
-      "ThemeSelector": {
+      "themeSelector": {
         "tag": "LuPencil",
         "colorDark": "currentColor",
         "colorLight": "currentColor",
@@ -142,7 +142,7 @@
         "imgWidth": null,
         "imgHeight": null
       },
-      "VersionSelector": {
+      "versionSelector": {
         "tag": "LuGitBranch",
         "colorDark": "currentColor",
         "colorLight": "currentColor",
@@ -152,7 +152,7 @@
         "imgWidth": null,
         "imgHeight": null
       },
-      "FocusMode": {
+      "focusMode": {
         "tag": "LuScanEye",
         "colorDark": "currentColor",
         "colorLight": "currentColor",
@@ -162,7 +162,7 @@
         "imgWidth": null,
         "imgHeight": null
       },
-      "PdfDownload": {
+      "pdfDownload": {
         "tag": "LuDownload",
         "colorDark": "currentColor",
         "colorLight": "currentColor",
@@ -172,7 +172,7 @@
         "imgWidth": null,
         "imgHeight": null
       },
-      "PdfOpenInNewTab": {
+      "pdfOpenInNewTab": {
         "tag": "LuExternalLink",
         "colorDark": "currentColor",
         "colorLight": "currentColor",
@@ -182,7 +182,7 @@
         "imgWidth": null,
         "imgHeight": null
       },
-      "DocumentPrevious": {
+      "documentPrevious": {
         "tag": "LuChevronLeft",
         "colorDark": "currentColor",
         "colorLight": "currentColor",
@@ -192,7 +192,7 @@
         "imgWidth": null,
         "imgHeight": null
       },
-      "DocumentNext": {
+      "documentNext": {
         "tag": "LuChevronRight",
         "colorDark": "currentColor",
         "colorLight": "currentColor",
@@ -202,132 +202,132 @@
         "imgWidth": null,
         "imgHeight": null
       },
-      "ImageMenuHeader": {
+      "imageMenuHeader": {
         "tag": "FaGithubAlt"
       },
-      "ProjectLink": {
+      "projectLink": {
         "tag": "FaGithubAlt",
         "size": null
       },
-      "VersionLinks": {
+      "versionLinks": {
         "tag": "FaCodeBranch"
       },
-      "InfoHeaderMenu": {
+      "infoHeaderMenu": {
         "tag": "BsInfoSquareFill"
       },
-      "PreviewProjectLink": {
+      "previewProjectLink": {
         "tag": "CiGlobe"
       },
-      "NavMenuOpen": {
+      "navMenuOpen": {
         "tag": "FaBars"
       },
-      "NavMenuClose": {
+      "navMenuClose": {
         "tag": "IoMdClose"
       },
-      "NavMenuMobileOpen": {
+      "navMenuMobileOpen": {
         "tag": "FaBars"
       },
-      "NavMenuMobileClose": {
+      "navMenuMobileClose": {
         "tag": "IoMdClose"
       },
-      "NavMenuBlockActive": {
+      "navMenuBlockActive": {
         "tag": "FiLock"
       },
-      "NavMenuBlockInactive": {
+      "navMenuBlockInactive": {
         "tag": "FiUnlock"
       },
-      "DocsLock": {
+      "docsLock": {
         "tag": "FiLock",
         "size": "22px"
       },
-      "AudioPlay": {
+      "audioPlay": {
         "tag": "CiPlay1",
         "imgDark": null,
         "imgLight": null,
         "imgWidth": null,
         "imgHeight": null
       },
-      "AudioPause": {
+      "audioPause": {
         "tag": "FaPause",
         "imgDark": null,
         "imgLight": null,
         "imgWidth": null,
         "imgHeight": null
       },
-      "AudioPlayerPopoverClose": {
+      "audioPlayerPopoverClose": {
         "tag": "IoMdClose"
       },
-      "AudioPlayerPopoverPlay": {
+      "audioPlayerPopoverPlay": {
         "tag": "CiPlay1"
       },
-      "AudioPlayerPopoverPause": {
+      "audioPlayerPopoverPause": {
         "tag": "FaPause"
       },
-      "AudioPlayerPopoverRestart": {
+      "audioPlayerPopoverRestart": {
         "tag": "FiRefreshCw"
       },
-      "AudioPlayerPopoverLoopOn": {
+      "audioPlayerPopoverLoopOn": {
         "tag": "FiRepeat"
       },
-      "AudioPlayerPopoverLoopOff": {
+      "audioPlayerPopoverLoopOff": {
         "tag": "FiRepeat"
       },
-      "AiChatOpen": {
+      "aiChatOpen": {
         "tag": "BsRobot",
         "size": "22px"
       },
-      "AiChatClose": {
+      "aiChatClose": {
         "tag": "IoMdClose",
         "size": "22px"
       },
-      "AiChatSettings": {
+      "aiChatSettings": {
         "tag": "FiSettings",
         "size": "20px"
       },
-      "AiChatSend": {
+      "aiChatSend": {
         "tag": "FiSend",
         "size": "20px"
       },
-      "AiChatCancel": {
+      "aiChatCancel": {
         "tag": "FiXCircle",
         "size": "20px"
       },
-      "AiChatTrash": {
+      "aiChatTrash": {
         "tag": "FiTrash2",
         "size": "20px"
       },
-      "AiChatClearChat": {
+      "aiChatClearChat": {
         "tag": "FiMessageSquare",
         "size": "20px"
       },
-      "AiChatClearData": {
+      "aiChatClearData": {
         "tag": "FiDatabase",
         "size": "20px"
       },
-      "AiChatExpand": {
+      "aiChatExpand": {
         "tag": "FiMaximize2",
         "size": "20px"
       },
-      "AiChatCollapse": {
+      "aiChatCollapse": {
         "tag": "FiMinimize2",
         "size": "20px"
       },
-      "SidebarCollapse": {
+      "sidebarCollapse": {
         "tag": "FiChevronsLeft",
         "size": "22px"
       },
-      "SidebarExpand": {
+      "sidebarExpand": {
         "tag": "FiChevronsRight",
         "size": "22px"
       }
     },
-    "ActiveNavigation": true,
-    "FocusMode": true,
+    "activeNavigation": true,
     "focusMode": {
       "copyEnabled": true,
       "downloadEnabled": true,
       "sectionNavigationEnabled": true,
-      "documentNavigationEnabled": true
+      "documentNavigationEnabled": true,
+      "enabled": true
     },
     "nestedMenusEnabled": true,
     "pdf": {
@@ -336,7 +336,7 @@
       "downloadEnabled": true,
       "openInNewTabEnabled": true
     },
-    "RouteGuide": true,
+    "routeGuide": true,
     "accessibility": {
       "enabled": true,
       "narration": {
@@ -345,16 +345,16 @@
         "defaultVolume": 1
       }
     },
-    "FooterEnabled": true,
-    "FooterLinkName": "Git Page Link Create",
-    "FooterLinkUrl": "https://github.com/Vidigal-code/git-page-link-create",
-    "FooterDateMode": "browser",
-    "FooterDateCustom": "",
-    "ProjectLink": "https://github.com/Vidigal-code/git-page-link-create",
-    "SiteIconPath": "/icon.svg",
-    "SiteHeaderName": "Git Page Link Create",
-    "RouteguideBrandPositionDefault": "center",
-    "RouteguideBrandContainerTopDefault": false,
+    "footerEnabled": true,
+    "footerLinkName": "Git Page Link Create",
+    "footerLinkUrl": "https://github.com/Vidigal-code/git-page-link-create",
+    "footerDateMode": "browser",
+    "footerDateCustom": "",
+    "projectLink": "https://github.com/Vidigal-code/git-page-link-create",
+    "iconPath": "/icon.svg",
+    "headerName": "Git Page Link Create",
+    "routeGuideBrandPositionDefault": "center",
+    "routeGuideBrandContainerTopDefault": false,
     "audioPlayerEnabled": false,
     "audioAutoPlayOnLoad": false,
     "audioLoopEnabled": false,
@@ -362,7 +362,7 @@
     "audioPopoverHideSource": false,
     "audioPopoverShowMinutes": false,
     "mediaExclusivePlayback": true,
-    "AiChatAutoLockSeconds": 30,
+    "aiChatAutoLockSeconds": 30,
     "audioTracks": [
       {
         "url": "https://www.youtube.com/watch?v=xAR6N9N8e6U",
@@ -383,30 +383,29 @@
         }
       }
     ],
-    "TocScrollMaxHeightDesktop": "min(65vh, 400px)",
-    "TocScrollMaxHeightMobile": "min(45vh, 280px)",
-    "layoutsConfigPathOficial": true,
-    "layoutsConfigPathTemplatesOficial": "https://github.com/Vidigal-code/git-page-docs/blob/v0.0.33/gitpagelayouts/templates",
-    "layoutsConfigPathOficialUrl": "https://github.com/Vidigal-code/git-page-docs/blob/v0.0.33/gitpagelayouts/config.json",
+    "tocScrollMaxHeightDesktop": "min(65vh, 400px)",
+    "tocScrollMaxHeightMobile": "min(45vh, 280px)",
+    "layoutsConfigPathOfficial": true,
+    "layoutsConfigPathTemplatesOfficial": "https://github.com/Vidigal-code/git-page-docs/blob/v0.0.33/gitpagelayouts/templates",
+    "layoutsConfigPathOfficialUrl": "https://github.com/Vidigal-code/git-page-docs/blob/v0.0.33/gitpagelayouts/config.json",
     "layoutsConfigPath": "",
     "layoutsConfigPathTemplates": "",
     "repositorySearchHome": true,
     "rendering": "https://vidigal-code.github.io/git-page-docs/",
-    "AiChatEnabled": true,
+    "aiChatEnabled": true,
     "docsAccess": {
       "enabled": false,
       "publicKey": ""
     }
   },
-  "VersionControl": {
+  "versionControl": {
     "versions": [
       {
         "id": "1.0.0",
+        "projectLink": "https://github.com/Vidigal-code/git-page-link-create",
         "path": "gitpagedocs/docs/versions/1.0.0/config.json",
-        "ProjectLink": "https://github.com/Vidigal-code/git-page-link-create",
-        "PathConfig": "gitpagedocs/docs/versions/1.0.0/config.json",
-        "PreviewProject": "",
-        "UpdateDate": "2026-10-29",
+        "previewProject": "",
+        "updateDate": "2026-10-29",
         "branch": [
           {
             "name": "main",
@@ -420,8 +419,8 @@
             "url": "https://github.com/Vidigal-code/git-page-link-create/commit/809f77e8fe2bd6c78a223db28a4c5e42973a0d91"
           }
         ],
-        "source-viewer": true,
-        "source-viewer-path": "https://github.com/Vidigal-code/git-page-link-create/tree/main"
+        "sourceViewer": true,
+        "sourceViewerPath": "https://github.com/Vidigal-code/git-page-link-create/tree/main"
       }
     ]
   }

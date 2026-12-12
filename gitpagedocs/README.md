@@ -1,6 +1,6 @@
 # git-page-link-create documentation
 
-Documentation contract: **GitPageDocs 0.0.33**. Application documentation version: **1.0.0**.
+The configuration uses the key names checked by GitPageDocs 0.0.53. The application documentation version is **1.0.0**.
 
 Use the official viewer. This repository does not deploy documentation.
 
@@ -18,12 +18,12 @@ The root configuration retains project identity, theme and version history. Offi
 The documentation CLI requires Node.js 20 or later. For application development, use Node.js 22.20 or Node.js 24; the deployment workflow uses Node.js 24. Inspect the pinned CLI version without regenerating project content:
 
 ```sh
-npx --yes --package @gitpagedocs/cli@0.0.33 gitpagedocs version
+npx --yes --package @gitpagedocs/cli@0.0.53 gitpagedocs version
 ```
 
 The generic scaffold is a template, not an updater for project-specific prose. Review and merge defaults explicitly. `--push`, `deploy` and `pages deploy` publish changes and are outside this local editing workflow.
 
-Runtime documentation: [GitPageDocs v0.0.33](https://github.com/Vidigal-code/git-page-docs/blob/v0.0.33/cli/README.md).
+See the [GitPageDocs CLI documentation](https://github.com/Vidigal-code/git-page-docs/blob/main/cli/README.md) for configuration and command details.
 
 ## Fixed theme family and light/dark mode
 
