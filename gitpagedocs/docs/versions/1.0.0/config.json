@@ -47,7 +47,7 @@
     "blockLink": true,
     "browseAll": false
   },
-  "routes-md": [
+  "routesMd": [
     {
       "id": 9,
       "title": {
@@ -61,8 +61,8 @@
         "es": "gitpagedocs/docs/versions/1.0.0/es/project-guide.md"
       },
       "fullscreenEnabled": true,
-      "RouteguideBrand": true,
-      "RouteGuideTags": [
+      "routeGuideBrand": true,
+      "routeGuideTags": [
         "h1",
         "h2",
         "h3"
@@ -81,8 +81,8 @@
         "es": "gitpagedocs/docs/versions/1.0.0/es/source-reference.md"
       },
       "fullscreenEnabled": true,
-      "RouteguideBrand": true,
-      "RouteGuideTags": [
+      "routeGuideBrand": true,
+      "routeGuideTags": [
         "h1",
         "h2",
         "h3"
@@ -106,8 +106,8 @@
         "es": "gitpagedocs/docs/versions/1.0.0/es/architecture.md"
       },
       "fullscreenEnabled": true,
-      "RouteguideBrand": true,
-      "RouteGuideTags": [
+      "routeGuideBrand": true,
+      "routeGuideTags": [
         "h1",
         "h2",
         "h3"
@@ -131,8 +131,8 @@
         "es": "gitpagedocs/docs/versions/1.0.0/es/url-shortener.md"
       },
       "fullscreenEnabled": true,
-      "RouteguideBrand": true,
-      "RouteGuideTags": [
+      "routeGuideBrand": true,
+      "routeGuideTags": [
         "h1",
         "h2",
         "h3"
@@ -156,8 +156,8 @@
         "es": "gitpagedocs/docs/versions/1.0.0/es/job-generator.md"
       },
       "fullscreenEnabled": true,
-      "RouteguideBrand": true,
-      "RouteGuideTags": [
+      "routeGuideBrand": true,
+      "routeGuideTags": [
         "h1",
         "h2",
         "h3"
@@ -181,8 +181,8 @@
         "es": "gitpagedocs/docs/versions/1.0.0/es/portfolio-generator.md"
       },
       "fullscreenEnabled": true,
-      "RouteguideBrand": true,
-      "RouteGuideTags": [
+      "routeGuideBrand": true,
+      "routeGuideTags": [
         "h1",
         "h2",
         "h3"
@@ -206,8 +206,8 @@
         "es": "gitpagedocs/docs/versions/1.0.0/es/links-hub.md"
       },
       "fullscreenEnabled": true,
-      "RouteguideBrand": true,
-      "RouteGuideTags": [
+      "routeGuideBrand": true,
+      "routeGuideTags": [
         "h1",
         "h2",
         "h3"
@@ -231,8 +231,8 @@
         "es": "gitpagedocs/docs/versions/1.0.0/es/chat-links.md"
       },
       "fullscreenEnabled": true,
-      "RouteguideBrand": true,
-      "RouteGuideTags": [
+      "routeGuideBrand": true,
+      "routeGuideTags": [
         "h1",
         "h2",
         "h3"
@@ -256,15 +256,15 @@
         "es": "gitpagedocs/docs/versions/1.0.0/es/render-engine.md"
       },
       "fullscreenEnabled": true,
-      "RouteguideBrand": true,
-      "RouteGuideTags": [
+      "routeGuideBrand": true,
+      "routeGuideTags": [
         "h1",
         "h2",
         "h3"
       ]
     }
   ],
-  "routes-source-viewer": [
+  "routesSourceViewer": [
     {
       "id": 8,
       "title": {
@@ -278,139 +278,139 @@
         "es": "Explora el arbol del repositorio, navega por carpetas y previsualiza archivos directamente en la documentacion."
       },
       "fullscreenEnabled": false,
-      "RouteguideBrand": false,
-      "RouteGuideSpeciFicbrand": [],
-      "RouteguideBrandPosition": "center",
-      "RouteguideBrandContainerTop": false,
-      "source-viewer": true,
-      "source-viewer-path": "https://github.com/Vidigal-code/git-page-link-create/tree/main"
+      "routeGuideBrand": false,
+      "routeGuideSpecificBrand": [],
+      "routeGuideBrandPosition": "center",
+      "routeGuideBrandContainerTop": false,
+      "sourceViewer": true,
+      "sourceViewerPath": "https://github.com/Vidigal-code/git-page-link-create/tree/main"
     }
   ],
-  "routes-html": [],
-  "routes-video": [],
-  "routes-audio": [],
-  "menus-header-md": [
+  "routesHtml": [],
+  "routesVideo": [],
+  "routesAudio": [],
+  "menusHeaderMd": [
     {
       "id": 9,
       "pt": {
         "title": "Contexto e fluxos do projeto",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/project-guide.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/pt/project-guide.md"
       },
       "en": {
         "title": "Project context and workflows",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/project-guide.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/en/project-guide.md"
       },
       "es": {
         "title": "Contexto y flujos del proyecto",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/project-guide.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/es/project-guide.md"
       }
     },
     {
       "id": 10,
       "pt": {
         "title": "Referência do código",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/source-reference.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/pt/source-reference.md"
       },
       "en": {
         "title": "Source reference",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/source-reference.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/en/source-reference.md"
       },
       "es": {
         "title": "Referencia del código",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/source-reference.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/es/source-reference.md"
       }
     },
     {
       "id": 1,
       "pt": {
         "title": "Arquitetura FSD",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/architecture.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/pt/architecture.md"
       },
       "en": {
         "title": "FSD Architecture",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/architecture.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/en/architecture.md"
       },
       "es": {
         "title": "Arquitectura FSD",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/architecture.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/es/architecture.md"
       }
     },
     {
       "id": 2,
       "pt": {
         "title": "Encurtador reversível e QR Code",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/url-shortener.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/pt/url-shortener.md"
       },
       "en": {
         "title": "Reversible URL shortener and QR code",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/url-shortener.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/en/url-shortener.md"
       },
       "es": {
         "title": "Acortador reversible y QR",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/url-shortener.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/es/url-shortener.md"
       }
     },
     {
       "id": 3,
       "pt": {
         "title": "Gerador de portfólio",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/portfolio-generator.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/pt/portfolio-generator.md"
       },
       "en": {
         "title": "Portfolio generator",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/portfolio-generator.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/en/portfolio-generator.md"
       },
       "es": {
         "title": "Generador de portafolio",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/portfolio-generator.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/es/portfolio-generator.md"
       }
     },
     {
       "id": 4,
       "pt": {
         "title": "Conteúdo, arquivos e renderização",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/render-engine.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/pt/render-engine.md"
       },
       "en": {
         "title": "Content, files and rendering",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/render-engine.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/en/render-engine.md"
       },
       "es": {
         "title": "Contenido, archivos y renderizado",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/render-engine.md"
+        "pathClick": "gitpagedocs/docs/versions/1.0.0/es/render-engine.md"
       }
     }
   ],
-  "menus-header-source-viewer": [
+  "menusHeaderSourceViewer": [
     {
       "id": 8,
       "pt": {
         "title": "Codigo fonte",
-        "path-click": "page:8"
+        "pathClick": "page:8"
       },
       "en": {
         "title": "Source code",
-        "path-click": "page:8"
+        "pathClick": "page:8"
       },
       "es": {
         "title": "Codigo fuente",
-        "path-click": "page:8"
+        "pathClick": "page:8"
       }
     }
   ],
-  "menus-header-html": [],
-  "menus-header-video": [],
-  "menus-header-audio": [],
+  "menusHeaderHtml": [],
+  "menusHeaderVideo": [],
+  "menusHeaderAudio": [],
   "hierarchyPage": {
     "md": 0,
-    "source-viewer": 1,
+    "sourceViewer": 1,
     "html": 2,
     "video": 3,
     "audio": 4
   },
   "hierarchyMenu": {
     "md": 0,
-    "source-viewer": 1,
+    "sourceViewer": 1,
     "html": 2,
     "video": 3,
     "audio": 4
