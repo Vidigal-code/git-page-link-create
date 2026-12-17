@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { renderMarkdown } from '@/shared/lib/contentHtml';
 import { useI18n } from '@/shared/lib/i18n';
 import { decompress } from '@/shared/lib/compression';
-import { Button, LinkButton } from '@/shared/ui/Button';
+import { Button, ButtonRow, LinkButton } from '@/shared/ui/Button';
 import { decodePlatformType } from '@/shared/lib/shorturl/typeCodes';
 import { prepareHtmlForIframe } from '@/shared/lib/html';
 import { useContentHash } from '@/features/render/model/useContentHash';
@@ -129,12 +129,12 @@ export default function RenderAll() {
                 </Head>
                 <ErrorTitle>{t('notFound.title')}</ErrorTitle>
                 <ErrorDescription>{t('notFound.description')}</ErrorDescription>
-                <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
+                <ButtonRow style={{ justifyContent: 'center' }}>
                     <Button onClick={() => window.history.back()} variant="secondary">
                         {t('notFound.goBack')}
                     </Button>
                     <LinkButton href="/">{t('notFound.backHome')}</LinkButton>
-                </div>
+                </ButtonRow>
             </ErrorContainer>
         );
     }
@@ -212,12 +212,12 @@ export default function RenderAll() {
                     <ErrorTitle>{t('renderError.title')}</ErrorTitle>
                     <ErrorDescription>{t('renderError.description')}</ErrorDescription>
                     <p style={{ marginBottom: '24px', fontStyle: 'italic', color: '#666' }}>{t('renderError.hint')}</p>
-                    <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
+                    <ButtonRow style={{ justifyContent: 'center' }}>
                         <Button onClick={() => window.history.back()} variant="secondary">
                             {t('notFound.goBack')}
                         </Button>
                         <LinkButton href="/">{t('notFound.backHome')}</LinkButton>
-                    </div>
+                    </ButtonRow>
                 </ErrorContainer>
             );
         }

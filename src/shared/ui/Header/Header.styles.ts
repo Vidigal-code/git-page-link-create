@@ -269,14 +269,9 @@ export const MobileControls = styled.div`
   align-items: center;
   gap: 20px;
   width: 100%;
-  padding: 0 10px;
   
   > div {
     width: 100%;
     min-width: 0; /* Allow flex children to shrink/grow properly */
-  }
-
-  > button {
-    margin: 10px auto 0;
   }
 `;

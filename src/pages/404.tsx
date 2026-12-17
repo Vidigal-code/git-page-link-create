@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Head from 'next/head';
 import styled from 'styled-components';
-import { Button, LinkButton } from '@/shared/ui/Button';
+import { Button, ButtonRow, LinkButton } from '@/shared/ui/Button';
 import { useI18n } from '@/shared/lib/i18n';
 import { BASE_PATH, withBasePath } from '@/shared/lib/basePath';
 import { SHORTURL_REF_CODES } from '@/shared/lib/shorturl/refcodes';
@@ -32,11 +32,9 @@ const Description = styled.p`
   opacity: 0.8;
 `;
 
-const ButtonGroup = styled.div`
-  display: flex;
+const ButtonGroup = styled(ButtonRow)`
   gap: 16px;
   justify-content: center;
-  flex-wrap: wrap;
 `;
 
 const SHORTURL_CODE_SET = Object.freeze(

@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { COMPACT_VIEWPORT_QUERY } from '@/shared/styles/formControl';
 
 export const RenderContainer = styled.div`
   max-width: 1000px;
@@ -174,7 +175,7 @@ export const ButtonGroup = styled.div`
   margin-top: 16px;
   align-items: center;
 
-  @media (max-width: 768px) {
+  @media ${COMPACT_VIEWPORT_QUERY} {
     width: 100%;
     justify-content: center;
   }

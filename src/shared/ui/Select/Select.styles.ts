@@ -1,9 +1,8 @@
 import styled, { css } from 'styled-components';
-import { COMPACT_VIEWPORT, TOUCH_TARGET_SIZE } from '@/shared/styles/formControl';
+import { COMPACT_CONTROL_HEIGHT, COMPACT_VIEWPORT, TOUCH_TARGET_SIZE } from '@/shared/styles/formControl';
 
 const COMPACT_HEIGHT = '34px';
 const COMPACT_MAX_WIDTH = '170px';
-const COMPACT_VIEWPORT_HEIGHT = '50px';
 const CONTROL_PADDING_X = '16px';
 
 export const SelectField = styled.div<{ $compact?: boolean }>`
@@ -107,7 +106,7 @@ export const SelectTrigger = styled.button<SelectTriggerProps>`
     width: 100% !important;
     padding: 0 20px;
     font-size: ${({ theme }) => theme.typography.fontSize.medium};
-    height: ${COMPACT_VIEWPORT_HEIGHT};
+    height: ${COMPACT_CONTROL_HEIGHT};
   }
 
   ${({ $compact }) => $compact && compactSelectStyles}

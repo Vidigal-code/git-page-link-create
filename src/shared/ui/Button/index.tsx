@@ -2,6 +2,8 @@ import React, { ButtonHTMLAttributes } from 'react';
 import Link from 'next/link';
 import { StyledButton, SecondaryButton } from './Button.styles';
 
+export { ButtonRow } from './Button.styles';
+
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     variant?: 'primary' | 'secondary';
     children: React.ReactNode;

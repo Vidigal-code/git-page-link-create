@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { COMPACT_VIEWPORT_QUERY, compactFullWidthActionStyles } from '@/shared/styles/formControl';
 
 export const StyledButton = styled.button`
   padding: ${({ theme }) => theme.components.button.padding};
@@ -33,6 +34,19 @@ export const StyledButton = styled.button`
   &:focus-visible {
     outline: 2px solid ${({ theme }) => theme.colors.primary};
     outline-offset: 2px;
+  }
+
+  ${compactFullWidthActionStyles}
+`;
+
+/** Wrapping row of buttons that becomes a full-width column on compact viewports. */
+export const ButtonRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  @media ${COMPACT_VIEWPORT_QUERY} {
+    width: 100%;
   }
 `;
 

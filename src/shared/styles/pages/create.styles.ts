@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { COMPACT_VIEWPORT_QUERY, compactFullWidthActionStyles } from '@/shared/styles/formControl';
 
 export const Container = styled.div`
   max-width: 1600px;
@@ -45,7 +46,7 @@ export const FormSection = styled.div`
   max-width: 520px;
   margin: 0 auto 24px;
 
-  @media (max-width: 720px) {
+  @media ${COMPACT_VIEWPORT_QUERY} {
     max-width: 100%;
     margin-bottom: 16px;
   }
@@ -96,6 +97,8 @@ export const FileInputLabel = styled.label`
     border-color: ${({ theme }) => theme.colors.primary};
     color: ${({ theme }) => theme.colors.primary};
   }
+
+  ${compactFullWidthActionStyles}
 `;
 
 export const ResultSection = styled.div`

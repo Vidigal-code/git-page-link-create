@@ -3,11 +3,27 @@ import { css } from 'styled-components';
 /** Smallest comfortable touch target for interactive controls. */
 export const TOUCH_TARGET_SIZE = '44px';
 
+/** Height shared by the header controls stacked in the compact menu. */
+export const COMPACT_CONTROL_HEIGHT = '50px';
+
 /** Viewport width up to which layouts switch to their compact, touch-first form. */
 export const COMPACT_VIEWPORT = '900px';
 
 /** Media query matching the compact, touch-first viewports. */
 export const COMPACT_VIEWPORT_QUERY = `(max-width: ${COMPACT_VIEWPORT})`;
+
+/** Makes an action fill its row on compact viewports, so stacked actions share one width. */
+export const compactFullWidthActionStyles = css`
+  @media ${COMPACT_VIEWPORT_QUERY} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: ${TOUCH_TARGET_SIZE};
+    line-height: normal;
+    text-align: center;
+  }
+`;
 
 /**
  * Theme-driven appearance shared by every text-like form control

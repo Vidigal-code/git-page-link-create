@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { COMPACT_VIEWPORT_QUERY } from '@/shared/styles/formControl';
 import { buildRichTextContentCss } from '@/shared/lib/richText/contentCss';
 
 function clamp01(value: number): number {
@@ -110,6 +111,10 @@ export const TopBarLeft = styled.div`
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
+
+  @media ${COMPACT_VIEWPORT_QUERY} {
+    width: 100%;
+  }
 `;
 
 export const SmallNote = styled.span`
@@ -246,6 +251,11 @@ export const ReplyBar = styled.div`
   border-radius: 12px;
   background: ${({ theme }) => theme.colors.background};
   border: 1px solid ${({ theme }) => theme.colors.cardBorder};
+
+  @media ${COMPACT_VIEWPORT_QUERY} {
+    flex-direction: column;
+    align-items: stretch;
+  }
 `;
 
 export const ReplyText = styled.div`
@@ -261,8 +271,8 @@ export const FieldGrid = styled.div`
   grid-template-columns: 220px 1fr auto;
   gap: 10px;
 
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
+  @media ${COMPACT_VIEWPORT_QUERY} {
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 

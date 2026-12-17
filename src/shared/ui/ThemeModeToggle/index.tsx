@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { BsSun, BsMoon } from 'react-icons/bs';
+import { COMPACT_CONTROL_HEIGHT, COMPACT_VIEWPORT_QUERY } from '@/shared/styles/formControl';
 
 const ToggleButton = styled.button`
     background: ${({ theme }) => theme.components.headerControls?.common.backgroundColor || 'transparent'};
@@ -35,13 +36,9 @@ const ToggleButton = styled.button`
         transform: scale(0.95);
     }
 
-    @media (max-width: 768px) {
-        /* Keep mobile style somewhat consistent or allow overrides if needed */
-        width: 36px;
-        height: 36px;
-        font-size: 1.1rem;
-        padding: 0;
-        border-radius: 10%; /* Often better for mobile touch targets if space is tight */
+    @media ${COMPACT_VIEWPORT_QUERY} {
+        width: 100%;
+        height: ${COMPACT_CONTROL_HEIGHT};
     }
 `;
 

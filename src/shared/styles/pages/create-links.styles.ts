@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { COMPACT_VIEWPORT_QUERY } from '@/shared/styles/formControl';
 
 export const PageContainer = styled.div`
   max-width: 1280px;
@@ -50,12 +51,8 @@ export const Actions = styled.div`
     min-width: 190px;
   }
 
-  @media (max-width: 680px) {
-    flex-direction: column;
-    align-items: stretch;
-
+  @media ${COMPACT_VIEWPORT_QUERY} {
     > * {
-      width: 100%;
       min-width: 0;
     }
   }
