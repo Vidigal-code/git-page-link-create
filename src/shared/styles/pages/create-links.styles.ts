@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { COMPACT_VIEWPORT_QUERY } from '@/shared/styles/formControl';
+import { actionStackStyles } from '@/shared/styles/formControl';
 
 export const PageContainer = styled.div`
   max-width: 1280px;
@@ -42,20 +42,15 @@ export const FormGrid = styled.div`
 `;
 
 export const Actions = styled.div`
+  ${actionStackStyles}
+`;
+
+/** Wrapping list of removable tags, sized by their own text. */
+export const TagList = styled.div`
   display: flex;
-  gap: 10px;
   flex-wrap: wrap;
   justify-content: center;
-
-  > * {
-    min-width: 190px;
-  }
-
-  @media ${COMPACT_VIEWPORT_QUERY} {
-    > * {
-      min-width: 0;
-    }
-  }
+  gap: 10px;
 `;
 
 export const HelperText = styled.p`

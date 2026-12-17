@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Emoji picker in the rich text editor toolbar with the full emoji catalog, search in the interface language, categories and skin tones; it floats beside its button on wide screens and opens as a full-width modal on small ones
 
 ### Changed
-- On small screens every button fills its row with the same width, centered and stacked; the light/dark toggle in the mobile menu matches the language and theme selectors
+- Action buttons are centered and stacked with the same width on every screen size, filling the row on small ones; the light/dark toggle in the mobile menu matches the language and theme selectors
 - Job description and profile bio are edited in a visual rich text editor with bold, italic, underline, strikethrough, font family, font size, text color, highlight, alignment, lists and headings
 - Generated pages embed the editor HTML through an allowlist sanitizer instead of the former marker syntax
 

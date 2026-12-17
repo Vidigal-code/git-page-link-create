@@ -201,7 +201,7 @@ export default function RenderOffice() {
                         <ErrorTitle>{t('renderError.title')}</ErrorTitle>
                         <ErrorDescription>{t('renderOffice.missingSource')}</ErrorDescription>
                         <p style={{ marginBottom: '24px', fontStyle: 'italic', color: '#666' }}>{t('renderOffice.hint')}</p>
-                        <ButtonGroup style={{ justifyContent: 'center' }}>
+                        <ButtonGroup>
                             <Button onClick={() => window.history.back()} variant="secondary">
                                 {t('notFound.goBack')}
                             </Button>

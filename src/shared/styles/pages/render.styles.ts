@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { COMPACT_VIEWPORT_QUERY } from '@/shared/styles/formControl';
+import { actionStackStyles } from '@/shared/styles/formControl';
 
 export const RenderContainer = styled.div`
   max-width: 1000px;
@@ -169,14 +169,6 @@ export const ErrorDescription = styled.p`
 `;
 
 export const ButtonGroup = styled.div`
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
+  ${actionStackStyles}
   margin-top: 16px;
-  align-items: center;
-
-  @media ${COMPACT_VIEWPORT_QUERY} {
-    width: 100%;
-    justify-content: center;
-  }
 `;

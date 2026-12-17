@@ -170,7 +170,7 @@ export default function ShortUrlRedirectPage() {
                         <p style={{ marginBottom: '24px', fontStyle: 'italic', color: '#666' }}>
                             {error}
                         </p>
-                        <ButtonGroup style={{ justifyContent: 'center' }}>
+                        <ButtonGroup>
                             <Button onClick={() => window.history.back()} variant="secondary">
                                 {t('notFound.goBack')}
                             </Button>

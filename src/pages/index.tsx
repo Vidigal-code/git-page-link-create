@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Head from 'next/head';
 import styled from 'styled-components';
 import { Card } from '@/shared/ui/Card';
-import { Button, ButtonRow, LinkButton } from '@/shared/ui/Button';
+import { Button, ButtonStack, LinkButton } from '@/shared/ui/Button';
 import { ReadOnlyTextarea } from '@/shared/ui/ReadOnlyTextarea';
 import { useI18n } from '@/shared/lib/i18n';
 import { withBasePath } from '@/shared/lib/basePath';
@@ -211,7 +211,7 @@ function LinksRegisterEntryCard({
             <strong>{t('home.linksRegisterRefLabel')}:</strong> {entry.referenceName}
           </div>
         </div>
-        <ButtonRow>
+        <ButtonStack>
           <Button
             onClick={() => onCopy(key, entry.linkOriginal)}
             variant="secondary"
@@ -240,7 +240,7 @@ function LinksRegisterEntryCard({
           >
             {t('home.linksRegisterOpen')}
           </Button>
-        </ButtonRow>
+        </ButtonStack>
       </div>
 
       <ReadOnlyTextarea

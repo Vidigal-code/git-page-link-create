@@ -24,6 +24,7 @@ import {
     ProgressTrack,
     ResultStack,
     RightColumn,
+    TagList,
 } from '@/shared/styles/pages/create-links.styles';
 import { TemplateLivePreview } from '@/shared/ui/templateslinks';
 import { RichTextEditor } from '@/shared/ui/RichTextEditor';
@@ -336,11 +337,11 @@ export default function CreatePortfolioPage() {
                                     <Input label={t('createPortfolio.skillLabel')} value={skillInput} onChange={(event) => setSkillInput(event.target.value)} placeholder={t('createPortfolio.skillPlaceholder')} />
                                     <Actions><Button type="button" onClick={addSkill}>{t('createPortfolio.addSkill')}</Button></Actions>
                                     {formData.skills.length > 0 && (
-                                        <Actions>
+                                        <TagList>
                                             {formData.skills.map((skill) => (
                                                 <Button key={skill} type="button" variant="secondary" onClick={() => removeSkill(skill)}>{`${skill} ×`}</Button>
                                             ))}
-                                        </Actions>
+                                        </TagList>
                                     )}
                                 </FormGrid>
                             </Card>

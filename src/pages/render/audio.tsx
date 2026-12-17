@@ -138,7 +138,7 @@ export default function RenderAudio() {
                         <ErrorTitle>{t('renderError.title')}</ErrorTitle>
                         <ErrorDescription>{t('renderError.description')}</ErrorDescription>
                         <p style={{ marginBottom: '24px', fontStyle: 'italic', color: '#666' }}>{t('renderError.hint')}</p>
-                        <ButtonGroup style={{ justifyContent: 'center' }}>
+                        <ButtonGroup>
                             <Button onClick={() => window.history.back()} variant="secondary">
                                 {t('notFound.goBack')}
                             </Button>

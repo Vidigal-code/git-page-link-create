@@ -40,7 +40,7 @@ import {
     ReplyText,
     SmallNote,
     TopBar,
-    TopBarLeft,
+    TopBarActions,
 } from '@/shared/styles/pages/chat-link.styles';
 import { HelperText } from '@/shared/styles/pages/create-links.styles';
 
@@ -187,7 +187,7 @@ export default function ChatLinkPage() {
 
                 <Card title={t('chatLink.shareTitle')}>
                     <TopBar>
-                        <TopBarLeft>
+                        <TopBarActions>
                             <Button onClick={handleCopy} variant="secondary">
                                 {copied ? t('chatLink.copied') : t('chatLink.copyLink')}
                             </Button>
@@ -198,7 +198,7 @@ export default function ChatLinkPage() {
                                 {t('chatLink.clear')}
                             </Button>
                             {error && <SmallNote>{error}</SmallNote>}
-                        </TopBarLeft>
+                        </TopBarActions>
                         <SmallNote>{t('chatLink.shareHint')}</SmallNote>
                     </TopBar>
                     <div style={{ marginTop: '12px' }}>

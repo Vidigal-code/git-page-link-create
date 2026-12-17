@@ -2,7 +2,15 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const COMPACT_WIDTHS = [320, 375, 768, 900];
 const DESKTOP_WIDTH = 1280;
+const DESKTOP_WIDTHS = [901, DESKTOP_WIDTH, 1920];
 const TOLERANCE_PX = 1;
+/** The page scrollbar may shift the content center by half of its width. */
+const CENTERING_TOLERANCE_PX = 10;
+const STACKED_ACTIONS = [
+    { route: 'shorturl-create/', actions: ['Gerar', 'Limpar'] },
+    { route: 'chat-link/', actions: ['Copiar link', 'Abrir link', 'Limpar chat'] },
+    { route: '404.html', actions: ['Voltar', 'Voltar para Início'] },
+];
 
 interface Box { x: number; y: number; width: number; height: number }
 
@@ -22,6 +30,10 @@ async function boxOf(locator: Locator): Promise<Box> {
 /** The menu slides in, so positions are only meaningful once its transition ends. */
 async function waitForAnimations(page: Page): Promise<void> {
     await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+}
+
+function centerX(box: Box): number {
+    return box.x + box.width / 2;
 }
 
 function expectStackedWithSameWidth(boxes: Box[]): void {
@@ -68,10 +80,35 @@ for (const width of COMPACT_WIDTHS) {
     });
 }
 
-test('desktop keeps actions side by side and the mode toggle compact', async ({ page }) => {
+for (const width of DESKTOP_WIDTHS) {
+    test(`create actions are centered and stacked with one size at ${width}px`, async ({ page }) => {
+        await openPage(page, width, 'create/');
+        const main = page.getByRole('main');
+        const boxes = await Promise.all([
+            main.locator('label[for="file-upload"]'),
+            main.getByRole('button', { name: 'Gerar link a partir da URL', exact: true }),
+            ...mainButtons(page),
+        ].map(boxOf));
+        expectStackedWithSameWidth(boxes);
+        boxes.forEach((box) => expect(Math.abs(box.height - boxes[0].height)).toBeLessThanOrEqual(TOLERANCE_PX));
+
+        const contentType = await boxOf(main.getByRole('combobox').first());
+        expect(Math.abs(centerX(boxes[0]) - centerX(contentType))).toBeLessThanOrEqual(TOLERANCE_PX);
+    });
+}
+
+for (const { route, actions } of STACKED_ACTIONS) {
+    test(`${route} centers and stacks its actions on desktop`, async ({ page }) => {
+        await openPage(page, DESKTOP_WIDTH, route);
+        const controls = page.getByRole('button').or(page.getByRole('link'));
+        const boxes = await Promise.all(actions.map((name) => boxOf(controls.and(page.getByText(name, { exact: true })))));
+        expectStackedWithSameWidth(boxes);
+        boxes.forEach((box) => expect(Math.abs(centerX(box) - DESKTOP_WIDTH / 2)).toBeLessThanOrEqual(CENTERING_TOLERANCE_PX));
+    });
+}
+
+test('the mode toggle stays compact on desktop', async ({ page }) => {
     await openPage(page, DESKTOP_WIDTH, 'create/');
-    const [generate, preview] = await Promise.all(mainButtons(page).slice(0, 2).map(boxOf));
-    expect(preview.x).toBeGreaterThanOrEqual(generate.x + generate.width);
     const toggle = await boxOf(page.getByRole('button', { name: /^Switch to (light|dark) mode$/ }));
     expect(Math.abs(toggle.width - toggle.height)).toBeLessThanOrEqual(TOLERANCE_PX);
 });

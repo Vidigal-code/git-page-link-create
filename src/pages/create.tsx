@@ -1623,7 +1623,7 @@ export default function Create() {
                         <ErrorTitle>{t('renderError.title')}</ErrorTitle>
                         <ErrorDescription>{t('renderError.description')}</ErrorDescription>
                         <ErrorHint>{t('renderError.hint')}</ErrorHint>
-                        <ButtonGroup style={{ justifyContent: 'center' }}>
+                        <ButtonGroup>
                             <Button onClick={() => setQrHasError(false)} variant="secondary">
                                 {t('notFound.goBack')}
                             </Button>

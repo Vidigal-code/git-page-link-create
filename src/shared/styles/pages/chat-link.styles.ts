@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { COMPACT_VIEWPORT_QUERY } from '@/shared/styles/formControl';
+import { actionStackStyles, COMPACT_VIEWPORT_QUERY } from '@/shared/styles/formControl';
 import { buildRichTextContentCss } from '@/shared/lib/richText/contentCss';
 
 function clamp01(value: number): number {
@@ -100,21 +100,13 @@ export const IntroText = styled.p`
 
 export const TopBar = styled.div`
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 12px;
   align-items: center;
-  justify-content: space-between;
 `;
 
-export const TopBarLeft = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-
-  @media ${COMPACT_VIEWPORT_QUERY} {
-    width: 100%;
-  }
+export const TopBarActions = styled.div`
+  ${actionStackStyles}
 `;
 
 export const SmallNote = styled.span`

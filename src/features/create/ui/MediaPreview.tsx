@@ -2,7 +2,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { useI18n, type Locale } from '@/shared/lib/i18n';
 import { readCaptionFile } from '../lib/captions';
 import { useObjectUrl } from '../model/useObjectUrl';
-import { Button } from '@/shared/ui/Button';
+import { Button, ButtonStack } from '@/shared/ui/Button';
 import { Input } from '@/shared/ui/Input';
 import { Select } from '@/shared/ui/Select';
 
@@ -108,7 +108,11 @@ export function MediaPreview({ source, type }: Readonly<MediaPreviewProps>): Rea
             <Input id={uploadId} label={t('create.captionsUpload')} type="file" accept=".vtt,text/vtt" onChange={handleUpload} />
             <Select id={`${uploadId}-language`} label={t('create.captionsLanguage')} value={language}
                 options={CAPTION_LANGUAGES} onChange={(value) => setLanguage(value as Locale)} />
-            {captionFile && <Button type="button" variant="secondary" onClick={removeCaptions}>{t('create.captionsRemove')}</Button>}
+            {captionFile && (
+                <ButtonStack>
+                    <Button type="button" variant="secondary" onClick={removeCaptions}>{t('create.captionsRemove')}</Button>
+                </ButtonStack>
+            )}
             <p>{t('create.captionsLocalOnly')}</p>
             {error && <p role="alert">{error}</p>}
         </div>

@@ -89,9 +89,11 @@ export const SocialLinksForm: React.FC<SocialLinksFormProps> = ({
                         </Row>
                     );
                 })}
-                <Button type="button" onClick={onAddLink}>
-                    {addLabel}
-                </Button>
+                <Actions>
+                    <Button type="button" onClick={onAddLink}>
+                        {addLabel}
+                    </Button>
+                </Actions>
             </List>
         </Card>
     );

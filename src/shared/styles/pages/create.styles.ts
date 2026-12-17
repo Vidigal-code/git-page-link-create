@@ -1,5 +1,11 @@
 import styled from 'styled-components';
-import { COMPACT_VIEWPORT_QUERY, compactFullWidthActionStyles } from '@/shared/styles/formControl';
+import {
+  actionLabelStyles,
+  actionStackStyles,
+  COMPACT_VIEWPORT_QUERY,
+  formColumnStyles,
+  TOUCH_TARGET_SIZE,
+} from '@/shared/styles/formControl';
 
 export const Container = styled.div`
   max-width: 1600px;
@@ -42,12 +48,10 @@ export const PreviewColumn = styled.div`
 `;
 
 export const FormSection = styled.div`
-  width: 100%;
-  max-width: 520px;
-  margin: 0 auto 24px;
+  ${formColumnStyles}
+  margin-bottom: 24px;
 
   @media ${COMPACT_VIEWPORT_QUERY} {
-    max-width: 100%;
     margin-bottom: 16px;
   }
 `;
@@ -84,11 +88,16 @@ export const FileInput = styled.input`
 `;
 
 export const FileInputLabel = styled.label`
-  display: inline-block;
-  padding: 12px 24px;
-  border: 2px solid ${({ theme }) => theme.colors.secondary};
-  border-radius: 4px;
+  ${actionLabelStyles}
+  ${formColumnStyles}
+  display: flex;
+  min-height: ${TOUCH_TARGET_SIZE};
+  padding: ${({ theme }) => theme.components.button.padding};
+  border: ${({ theme }) => theme.components.button.border};
+  border-color: ${({ theme }) => theme.colors.secondary};
+  border-radius: ${({ theme }) => theme.components.button.borderRadius};
   color: ${({ theme }) => theme.colors.text};
+  font-size: ${({ theme }) => theme.typography.fontSize.base};
   cursor: pointer;
   transition: all ${({ theme }) => theme.animations.transitionDuration};
   margin-top: 12px;
@@ -97,8 +106,6 @@ export const FileInputLabel = styled.label`
     border-color: ${({ theme }) => theme.colors.primary};
     color: ${({ theme }) => theme.colors.primary};
   }
-
-  ${compactFullWidthActionStyles}
 `;
 
 export const ResultSection = styled.div`
@@ -177,11 +184,8 @@ export const CheckboxLabel = styled.label`
 `;
 
 export const ButtonGroup = styled.div`
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
+  ${actionStackStyles}
   margin-top: 24px;
-  align-items: center;
 `;
 
 export const ErrorMessage = styled.div`

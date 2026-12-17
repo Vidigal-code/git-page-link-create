@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Head from 'next/head';
 import styled from 'styled-components';
-import { Button, ButtonRow, LinkButton } from '@/shared/ui/Button';
+import { Button, ButtonStack, LinkButton } from '@/shared/ui/Button';
 import { useI18n } from '@/shared/lib/i18n';
 import { BASE_PATH, withBasePath } from '@/shared/lib/basePath';
 import { SHORTURL_REF_CODES } from '@/shared/lib/shorturl/refcodes';
@@ -30,11 +30,6 @@ const Description = styled.p`
   margin-bottom: 40px;
   color: ${({ theme }) => theme.colors.text};
   opacity: 0.8;
-`;
-
-const ButtonGroup = styled(ButtonRow)`
-  gap: 16px;
-  justify-content: center;
 `;
 
 const SHORTURL_CODE_SET = Object.freeze(
@@ -123,12 +118,12 @@ export default function Custom404() {
             </Head>
             <Title>404</Title>
             <Description>{t('notFound.description')}</Description>
-            <ButtonGroup>
+            <ButtonStack>
                 <Button onClick={() => window.history.back()} variant="secondary">
                     {t('notFound.goBack')}
                 </Button>
                 <LinkButton href="/">{t('notFound.backHome')}</LinkButton>
-            </ButtonGroup>
+            </ButtonStack>
         </Container>
     );
 }

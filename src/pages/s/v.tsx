@@ -8,7 +8,7 @@ import { withBasePath } from '@/shared/lib/basePath';
 import { copyTextToClipboard, getSiteOrigin, safeLocationReplace, safeOpenUrl } from '@/shared/lib/browser';
 import { Card } from '@/shared/ui/Card';
 import { Input } from '@/shared/ui/Input';
-import { Button, ButtonRow } from '@/shared/ui/Button';
+import { Button, ButtonStack } from '@/shared/ui/Button';
 import { ReadOnlyTextarea } from '@/shared/ui/ReadOnlyTextarea';
 import { Container, FormSection, ButtonGroup, ErrorMessage } from '@/shared/styles/pages/create.styles';
 
@@ -69,7 +69,7 @@ function LinksRegisterMatchCard({
                         <strong>{t('linksRegister.refLabel')}:</strong> {entry.referenceName}
                     </div>
                 </div>
-                <ButtonRow>
+                <ButtonStack>
                     <Button
                         onClick={() => onCopy(key, entry.linkOriginal)}
                         variant="secondary"
@@ -98,7 +98,7 @@ function LinksRegisterMatchCard({
                     >
                         {t('linksRegister.open')}
                     </Button>
-                </ButtonRow>
+                </ButtonStack>
             </div>
 
             <ReadOnlyTextarea

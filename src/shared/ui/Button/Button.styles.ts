@@ -1,7 +1,8 @@
 import styled from 'styled-components';
-import { COMPACT_VIEWPORT_QUERY, compactFullWidthActionStyles } from '@/shared/styles/formControl';
+import { actionLabelStyles, actionStackStyles, compactFullWidthActionStyles } from '@/shared/styles/formControl';
 
 export const StyledButton = styled.button`
+  ${actionLabelStyles}
   padding: ${({ theme }) => theme.components.button.padding};
   border-radius: ${({ theme }) => theme.components.button.borderRadius};
   border: ${({ theme }) => theme.components.button.border};
@@ -39,15 +40,9 @@ export const StyledButton = styled.button`
   ${compactFullWidthActionStyles}
 `;
 
-/** Wrapping row of buttons that becomes a full-width column on compact viewports. */
-export const ButtonRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-
-  @media ${COMPACT_VIEWPORT_QUERY} {
-    width: 100%;
-  }
+/** Centered column of buttons that all share one width. */
+export const ButtonStack = styled.div`
+  ${actionStackStyles}
 `;
 
 export const SecondaryButton = styled(StyledButton)`

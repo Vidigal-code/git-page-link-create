@@ -20,6 +20,7 @@ import {
     PageContainer,
     ResultStack,
     RightColumn,
+    TagList,
 } from '@/shared/styles/pages/create-links.styles';
 import {
     buildJobTemplateHtml,
@@ -349,13 +350,13 @@ export default function CreateJobsPage() {
                                     </Button>
                                 </Actions>
                                 {formData.tags.length > 0 && (
-                                    <Actions>
+                                    <TagList>
                                         {formData.tags.map((tag) => (
                                             <Button key={tag} type="button" variant="secondary" onClick={() => removeTag(tag)}>
                                                 {`${tag} ×`}
                                             </Button>
                                         ))}
-                                    </Actions>
+                                    </TagList>
                                 )}
                             </FormGrid>
                         </Card>

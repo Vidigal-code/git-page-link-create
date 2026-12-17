@@ -12,16 +12,48 @@ export const COMPACT_VIEWPORT = '900px';
 /** Media query matching the compact, touch-first viewports. */
 export const COMPACT_VIEWPORT_QUERY = `(max-width: ${COMPACT_VIEWPORT})`;
 
+/** Centers the label of an action, whichever element renders it. */
+export const actionLabelStyles = css`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: normal;
+  text-align: center;
+`;
+
 /** Makes an action fill its row on compact viewports, so stacked actions share one width. */
 export const compactFullWidthActionStyles = css`
   @media ${COMPACT_VIEWPORT_QUERY} {
     display: flex;
-    align-items: center;
-    justify-content: center;
     width: 100%;
     min-height: ${TOUCH_TARGET_SIZE};
-    line-height: normal;
-    text-align: center;
+  }
+`;
+
+/** Widest a form column grows on large viewports, shared by its fields and actions. */
+export const FORM_COLUMN_MAX_WIDTH = '520px';
+
+/** Centers a block in the form column; on compact viewports it fills the row. */
+export const formColumnStyles = css`
+  width: 100%;
+  max-width: ${FORM_COLUMN_MAX_WIDTH};
+  margin-inline: auto;
+
+  @media ${COMPACT_VIEWPORT_QUERY} {
+    max-width: 100%;
+  }
+`;
+
+/** Stacks actions in the centered form column, all sharing its width and minimum height. */
+export const actionStackStyles = css`
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  ${formColumnStyles}
+
+  > * {
+    min-height: ${TOUCH_TARGET_SIZE};
   }
 `;
 
