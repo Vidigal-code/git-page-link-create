@@ -19,10 +19,17 @@ const Frame = styled.iframe`
   }
 `;
 
+/**
+ * The preview is a static rendering, so its sandbox runs no scripts. Keeping the
+ * document in the page's own process lets it follow the page's device metrics;
+ * a script-enabled sandbox is rendered out of process and ignores emulated ones.
+ */
+const PREVIEW_SANDBOX = 'allow-same-origin';
+
 export const TemplateLivePreview: React.FC<TemplateLivePreviewProps> = ({ title, html }) => {
     return (
         <Card title={title}>
-            <Frame srcDoc={html} sandbox="allow-scripts" title={title} />
+            <Frame srcDoc={html} sandbox={PREVIEW_SANDBOX} title={title} />
         </Card>
     );
 };

@@ -6,7 +6,7 @@ import { ThemeProvider } from 'styled-components';
 import theme from '../public/layouts/templates/matrix-dark.json';
 import { TemplateLivePreview } from '../src/shared/ui/templateslinks/TemplateLivePreview';
 
-test('template previews execute in an isolated sandbox without application origin access', () => {
+test('template previews render in a sandbox that never executes scripts', () => {
     const preview = createElement(TemplateLivePreview, {
         title: 'Preview',
         html: '<h1>Example</h1>',
@@ -16,6 +16,5 @@ test('template previews execute in an isolated sandbox without application origi
     const sandbox = /<iframe\b[^>]*\bsandbox="([^"]*)"/.exec(html)?.[1];
 
     assert.notEqual(sandbox, undefined);
-    assert.ok(sandbox?.split(' ').includes('allow-scripts'));
-    assert.equal(sandbox?.split(' ').includes('allow-same-origin'), false);
+    assert.equal(sandbox?.split(' ').includes('allow-scripts'), false);
 });
