@@ -58,6 +58,25 @@ export const actionStackStyles = css`
 `;
 
 /**
+ * Lays actions side by side in equal-width columns that fill the row;
+ * on compact viewports they stack, one per row, still sharing one width.
+ */
+export const actionRowStyles = css`
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 12px;
+
+  > * {
+    min-height: ${TOUCH_TARGET_SIZE};
+  }
+
+  @media ${COMPACT_VIEWPORT_QUERY} {
+    grid-auto-flow: row;
+  }
+`;
+
+/**
  * Theme-driven appearance shared by every text-like form control
  * (inputs, text areas and native pickers such as date, time and number).
  */

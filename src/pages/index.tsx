@@ -2,15 +2,13 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Head from 'next/head';
 import styled from 'styled-components';
 import { Card } from '@/shared/ui/Card';
-import { Button, ButtonStack, LinkButton } from '@/shared/ui/Button';
+import { LinkButton } from '@/shared/ui/Button';
 import { ReadOnlyTextarea } from '@/shared/ui/ReadOnlyTextarea';
 import { useI18n } from '@/shared/lib/i18n';
 import { withBasePath } from '@/shared/lib/basePath';
-import { buildLinksRegisterReferenceUrl } from '@/shared/lib/linksRegister';
 import { fetchLinksRegister, type LinksRegisterEntry } from '@/shared/lib/linksRegister';
-import { copyTextToClipboard, getSiteOrigin, safeOpenUrl } from '@/shared/lib/browser';
-
-type TFn = ReturnType<typeof useI18n>['t'];
+import { copyTextToClipboard, getSiteOrigin } from '@/shared/lib/browser';
+import { LinksRegisterEntryCard } from '@/features/links-register/ui/LinksRegisterEntryCard';
 
 const HomeContainer = styled.div`
   display: flex;
@@ -170,89 +168,6 @@ const CTASection = styled.div`
   }
 `;
 
-type LinksRegisterEntryCardProps = {
-  entry: LinksRegisterEntry;
-  index: number;
-  copiedKey: string;
-  onCopy: (key: string, url: string) => void;
-  t: TFn;
-  siteOrigin: string;
-  smallButtonStyle: React.CSSProperties;
-};
-
-function LinksRegisterEntryCard({
-  entry,
-  index,
-  copiedKey,
-  onCopy,
-  t,
-  siteOrigin,
-  smallButtonStyle,
-}: Readonly<LinksRegisterEntryCardProps>) {
-  const key = `${entry.referenceName}-${index}`;
-  const isCopied = copiedKey === key;
-  const refUrl = buildLinksRegisterReferenceUrl(siteOrigin, entry.referenceName, '1');
-
-  return (
-    <div
-      style={{
-        border: '1px solid rgba(255,255,255,0.12)',
-        borderRadius: 12,
-        padding: 12,
-        background: 'rgba(255,255,255,0.03)',
-      }}
-    >
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-        <div>
-          <div style={{ fontWeight: 700, marginBottom: 4 }}>
-            {entry.name || entry.referenceName}
-          </div>
-          <div style={{ opacity: 0.8, fontSize: 13 }}>
-            <strong>{t('home.linksRegisterRefLabel')}:</strong> {entry.referenceName}
-          </div>
-        </div>
-        <ButtonStack>
-          <Button
-            onClick={() => onCopy(key, entry.linkOriginal)}
-            variant="secondary"
-            style={smallButtonStyle}
-          >
-            {isCopied ? t('create.linkCopied') : t('create.copyLink')}
-          </Button>
-          <Button
-            onClick={() => onCopy(`${key}-ref`, refUrl)}
-            variant="secondary"
-            style={smallButtonStyle}
-          >
-            {copiedKey === `${key}-ref` ? t('create.linkCopied') : t('home.linksRegisterCopyRef')}
-          </Button>
-          <Button
-            onClick={() => safeOpenUrl(refUrl, '_blank', 'noopener,noreferrer')}
-            variant="secondary"
-            style={smallButtonStyle}
-          >
-            {t('home.linksRegisterOpenRef')}
-          </Button>
-          <Button
-            onClick={() => safeOpenUrl(entry.linkOriginal, '_blank', 'noopener,noreferrer')}
-            variant="secondary"
-            style={smallButtonStyle}
-          >
-            {t('home.linksRegisterOpen')}
-          </Button>
-        </ButtonStack>
-      </div>
-
-      <ReadOnlyTextarea
-        readOnly
-        value={entry.linkOriginal}
-        rows={3}
-        style={{ marginTop: 10 }}
-      />
-    </div>
-  );
-}
-
 export default function Home() {
   const { t } = useI18n();
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
@@ -265,11 +180,6 @@ export default function Home() {
   const [linksRegisterError, setLinksRegisterError] = useState('');
   const [copiedKey, setCopiedKey] = useState<string>('');
   const siteOrigin = useMemo(() => getSiteOrigin(), []);
-  const smallButtonStyle = useMemo(
-    () => ({ padding: '8px 14px', fontSize: '0.85rem', letterSpacing: '0.5px' } as React.CSSProperties),
-    []
-  );
-
   useEffect(() => {
     let alive = true;
     setLinksRegisterLoading(true);
@@ -457,12 +367,10 @@ export default function Home() {
                   <LinksRegisterEntryCard
                     key={`${entry.referenceName}-${idx}`}
                     entry={entry}
-                    index={idx}
+                    entryKey={`${entry.referenceName}-${idx}`}
                     copiedKey={copiedKey}
-                    onCopy={handleCopy}
-                    t={t}
                     siteOrigin={siteOrigin}
-                    smallButtonStyle={smallButtonStyle}
+                    onCopy={handleCopy}
                   />
                 ))}
               </div>

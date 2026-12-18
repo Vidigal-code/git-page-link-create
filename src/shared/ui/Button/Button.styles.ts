@@ -1,5 +1,10 @@
 import styled from 'styled-components';
-import { actionLabelStyles, actionStackStyles, compactFullWidthActionStyles } from '@/shared/styles/formControl';
+import {
+  actionLabelStyles,
+  actionRowStyles,
+  actionStackStyles,
+  compactFullWidthActionStyles,
+} from '@/shared/styles/formControl';
 
 export const StyledButton = styled.button`
   ${actionLabelStyles}
@@ -43,6 +48,11 @@ export const StyledButton = styled.button`
 /** Centered column of buttons that all share one width. */
 export const ButtonStack = styled.div`
   ${actionStackStyles}
+`;
+
+/** Row of equal-width buttons that becomes a stack on compact viewports. */
+export const ButtonRow = styled.div`
+  ${actionRowStyles}
 `;
 
 export const SecondaryButton = styled(StyledButton)`
