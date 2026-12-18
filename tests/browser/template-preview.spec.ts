@@ -25,3 +25,23 @@ for (const route of TEMPLATE_ROUTES) {
         await expect(preview.locator('body')).not.toHaveCSS('background-color', lightBackground);
     });
 }
+
+test.describe('on a high density phone screen', () => {
+    test.use({ viewport: { width: 412, height: 968 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true });
+
+    for (const route of TEMPLATE_ROUTES) {
+        test(`${route} live preview lays out on the full size of its frame`, async ({ page, context }) => {
+            await context.route('https://fonts.googleapis.com/**', (request) => request.fulfill({ contentType: 'text/css', body: '' }));
+            await page.goto(route);
+
+            const frame = page.getByRole('main').locator('iframe');
+            await expect(page.getByRole('main').frameLocator('iframe').locator('body')).toBeVisible();
+            const sizes = await frame.evaluate((element: HTMLIFrameElement) => ({
+                frame: [element.clientWidth, element.clientHeight],
+                document: [element.contentWindow?.innerWidth, element.contentWindow?.innerHeight],
+            }));
+
+            expect(sizes.document).toEqual(sizes.frame);
+        });
+    }
+});

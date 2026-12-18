@@ -10,7 +10,7 @@ Failures include malformed tokens, unknown types, invalid files, long URLs and C
 
 Markdown and converted DOCX are filtered with a shared sanitize-html policy before HTML insertion. Active markup and unsafe URL schemes are removed while supported document formatting remains. Raw HTML still runs in a sandboxed iframe with scripts allowed and without `allow-same-origin`; it cannot read the parent page DOM or its same-origin storage. This isolation can break HTML that expects access to the host page. Remote resources still depend on network availability and CORS, and compression does not encrypt shared content.
 
-Links allow HTTP, HTTPS, mailto and tel schemes, plus relative URLs. Images retain HTTP/HTTPS and relative sources; inline data images are limited to base64 PNG, JPEG, GIF, WebP, AVIF and BMP. Inline SVG and HTML data images are removed. Template previews also run in a sandbox without same-origin access.
+Links allow HTTP, HTTPS, mailto and tel schemes, plus relative URLs. Images retain HTTP/HTTPS and relative sources; inline data images are limited to base64 PNG, JPEG, GIF, WebP, AVIF and BMP. Inline SVG and HTML data images are removed. Template previews run their scripts in a sandbox with same-origin access, so they follow the page's device metrics; the sandbox still blocks popups, forms, downloads and top-level navigation.
 
 ## Navigation and accessible media previews
 
