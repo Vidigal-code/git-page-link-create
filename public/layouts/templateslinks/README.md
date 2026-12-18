@@ -2,7 +2,7 @@
 
 This folder contains JSON templates used by the custom links page (`/create-links`).
 
-Current pack size: **120 templates** (`template-01.json` to `template-120.json`). The loader reads exactly `TEMPLATE_PACK_SIZE` files (`src/shared/lib/templateLoader.ts`), so update that constant when adding one.
+All templates live in one file, `templates.json`: a JSON array with one object per template (currently **120**). The page loads that single file.
 
 ## Goal
 
@@ -14,15 +14,17 @@ Each template defines visual tokens for a fully responsive profile links page wi
 
 ## Existing Examples
 
-- `template-01.json`: GitHub style
-- `template-02.json`: Modern style
-- `template-03.json`: Spatial style
-- `template-04.json`: Cyberpunk style
-- `template-05.json`: Space style
+The first entries of `templates.json`:
+
+- `github-style`: GitHub style
+- `modern-style`: Modern style
+- `spatial-style`: Spatial style
+- `cyberpunk-style`: Cyberpunk style
+- `space-style`: Space style
 
 ## How To Add A New Template
 
-1. Create a new JSON file in this folder (for example: `template-05.json`).
+1. Append a new object to the array in `templates.json`.
 2. Follow the same structure used by existing templates.
 3. Use a unique `id`.
 4. Include both `modes.light` and `modes.dark`.

@@ -14,15 +14,9 @@ Each template defines a fully configurable visual style for HR teams and recruit
 - Light and dark mode palettes
 - Background and hover effects
 
-## File naming
+## File
 
-Use this format:
-
-- `template-01.json`
-- `template-02.json`
-- ...
-
-Keep two-digit numbering (`01`, `02`, ..., `20`).
+All templates live in one file, `templates.json`: a JSON array with one object per template. To add a template, append a new object with a unique `id` to that array.
 
 ## Required structure
 

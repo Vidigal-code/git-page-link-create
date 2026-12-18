@@ -1,13 +1,13 @@
 import { afterEach, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { TEMPLATE_PACK_SIZE, createTemplatePackLoader, getTemplatePackPaths } from '../src/shared/lib/templateLoader';
+import { createTemplatePackLoader, getTemplatePackPath } from '../src/shared/lib/templateLoader';
 import { loadTemplateById, loadTemplatesLinks } from '../src/shared/lib/templateslinks/loadTemplates';
 import { loadTemplatesJob } from '../src/shared/lib/templatesjob/loadTemplates';
 import { loadTemplatesPortfolio } from '../src/shared/lib/templatesportfolio/loadTemplates';
 
-const LAYOUTS_DIRECTORY = join(process.cwd(), 'public', 'layouts');
+const PUBLIC_DIRECTORY = join(process.cwd(), 'public');
 const PACKS = [
     { directory: 'templateslinks', shapeKey: 'avatarShape' },
     { directory: 'templatesjob', shapeKey: 'imageShape' },
@@ -24,8 +24,8 @@ const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CSS_COLOR = /^(?:#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\))$/i;
 /** WCAG AA threshold for normal text. */
 const MIN_TEXT_CONTRAST = 4.5;
-/** Templates from this file number on use opaque hex colors authored against the contrast threshold. */
-const FIRST_CONTRAST_CHECKED_FILE = 21;
+/** Templates from this position on use opaque hex colors authored against the contrast threshold. */
+const FIRST_CONTRAST_CHECKED_POSITION = 21;
 
 interface Palette { [key: string]: string }
 interface PackTemplate {
@@ -38,11 +38,9 @@ interface PackTemplate {
 }
 
 function readPack(directory: string): { file: string; template: PackTemplate }[] {
-    const folder = join(LAYOUTS_DIRECTORY, directory);
-    return readdirSync(folder)
-        .filter((file) => file.endsWith('.json'))
-        .sort((first, second) => first.localeCompare(second, undefined, { numeric: true }))
-        .map((file) => ({ file, template: JSON.parse(readFileSync(join(folder, file), 'utf8')) as PackTemplate }));
+    const pack: unknown = JSON.parse(readFileSync(join(PUBLIC_DIRECTORY, getTemplatePackPath(directory)), 'utf8'));
+    assert.ok(Array.isArray(pack), directory);
+    return (pack as PackTemplate[]).map((template, index) => ({ file: `${directory} #${index + 1} (${template.id})`, template }));
 }
 
 function collectKeys(value: unknown): string[] {
@@ -66,10 +64,8 @@ for (const { directory, shapeKey } of PACKS) {
     describe(`${directory} template pack`, () => {
         const pack = readPack(directory);
 
-        test('contains exactly the files the loader requests', () => {
-            const expectedFiles = getTemplatePackPaths(directory).map((path) => path.split('/').at(-1));
-            assert.deepEqual(pack.map(({ file }) => file), expectedFiles);
-            assert.equal(pack.length, TEMPLATE_PACK_SIZE);
+        test('ships templates in the single file the loader requests', () => {
+            assert.ok(pack.length > 0);
         });
 
         test('uses unique kebab-case ids and unique names', () => {
@@ -114,7 +110,7 @@ for (const { directory, shapeKey } of PACKS) {
                 ['text', 'background'], ['text', 'surface'], ['mutedText', 'surface'], ['mutedText', 'background'],
                 ['primaryText', 'primary'], ['primary', 'chip'],
             ];
-            for (const { file, template } of pack.slice(FIRST_CONTRAST_CHECKED_FILE - 1)) {
+            for (const { file, template } of pack.slice(FIRST_CONTRAST_CHECKED_POSITION - 1)) {
                 for (const [mode, palette] of Object.entries(template.modes)) {
                     for (const [foreground, background] of readablePairs) {
                         const ratio = contrastRatio(palette[foreground], palette[background]);
@@ -125,7 +121,7 @@ for (const { directory, shapeKey } of PACKS) {
         });
 
         test('uses a lighter background in light mode than in dark mode of the newer templates', () => {
-            for (const { file, template } of pack.slice(FIRST_CONTRAST_CHECKED_FILE - 1)) {
+            for (const { file, template } of pack.slice(FIRST_CONTRAST_CHECKED_POSITION - 1)) {
                 const { light, dark } = template.modes;
                 assert.ok(relativeLuminance(light.background) > relativeLuminance(dark.background), file);
             }
@@ -148,39 +144,44 @@ describe('template pack loader', () => {
 
     afterEach(() => { globalThis.fetch = originalFetch; });
 
-    test('fetches every file of the pack once and reuses the result', async () => {
-        stubFetch((url) => Response.json({ id: url }));
+    test('fetches the pack file once and reuses the result', async () => {
+        stubFetch((url) => Response.json([{ id: url }, { id: 'second' }]));
         const load = createTemplatePackLoader<{ id: string }>('templatesjob');
 
         const first = await load();
         const second = await load();
 
-        assert.equal(first.length, TEMPLATE_PACK_SIZE);
         assert.equal(second, first);
-        assert.equal(requestedUrls.length, TEMPLATE_PACK_SIZE);
-        assert.ok(first[0].id.endsWith('/layouts/templatesjob/template-01.json'));
-        assert.ok(first.at(-1)?.id.endsWith(`/layouts/templatesjob/template-${TEMPLATE_PACK_SIZE}.json`));
+        assert.deepEqual(requestedUrls.map((url) => url.slice(url.indexOf('/layouts/'))), ['/layouts/templatesjob/templates.json']);
+        assert.deepEqual(first.map((template) => template.id), [requestedUrls[0], 'second']);
     });
 
-    test('reports the failing file and retries on the next call', async () => {
+    test('reports a failed request and retries on the next call', async () => {
         stubFetch(() => new Response(null, { status: 404 }));
         const load = createTemplatePackLoader<{ id: string }>('templateslinks');
 
-        await assert.rejects(load(), /Failed to load template: \/layouts\/templateslinks\/template-\d{2,3}\.json/);
+        await assert.rejects(load(), /Failed to load template pack: \/layouts\/templateslinks\/templates\.json \(status 404\)/);
 
-        stubFetch((url) => Response.json({ id: url }));
-        assert.equal((await load()).length, TEMPLATE_PACK_SIZE);
+        stubFetch(() => Response.json([{ id: 'recovered' }]));
+        assert.deepEqual(await load(), [{ id: 'recovered' }]);
+    });
+
+    test('rejects a pack file that is not a list', async () => {
+        stubFetch(() => Response.json({ id: 'single' }));
+        const load = createTemplatePackLoader<{ id: string }>('templatesportfolio');
+
+        await assert.rejects(load(), new TypeError('Template pack is not a list: /layouts/templatesportfolio/templates.json'));
     });
 
     test('each page loader reads its own pack and finds templates by id', async () => {
-        stubFetch((url) => Response.json({ id: url.split('/layouts/')[1] }));
+        stubFetch((url) => Response.json([{ id: url.split('/layouts/')[1] }]));
 
         const [links, jobs, portfolios] = await Promise.all([loadTemplatesLinks(), loadTemplatesJob(), loadTemplatesPortfolio()]);
 
-        assert.equal(links[0].id, 'templateslinks/template-01.json');
-        assert.equal(jobs[0].id, 'templatesjob/template-01.json');
-        assert.equal(portfolios[0].id, 'templatesportfolio/template-01.json');
-        assert.equal((await loadTemplateById('templateslinks/template-21.json'))?.id, 'templateslinks/template-21.json');
+        assert.equal(links[0].id, 'templateslinks/templates.json');
+        assert.equal(jobs[0].id, 'templatesjob/templates.json');
+        assert.equal(portfolios[0].id, 'templatesportfolio/templates.json');
+        assert.equal((await loadTemplateById('templateslinks/templates.json'))?.id, 'templateslinks/templates.json');
         assert.equal(await loadTemplateById('missing'), null);
     });
 });

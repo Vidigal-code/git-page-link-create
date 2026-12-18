@@ -15,14 +15,9 @@ A full responsive portfolio page with:
 - Footer text
 - Light, dark and auto mode support
 
-## File naming
+## File
 
-Use:
-
-- `template-01.json`
-- `template-02.json`
-- ...
-- `template-120.json`
+All templates live in one file, `templates.json`: a JSON array with one object per template. To add a template, append a new object with a unique `id` to that array.
 
 ## Required JSON structure
 

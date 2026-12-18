@@ -1,11 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import jobTemplateJson from '../public/layouts/templatesjob/template-01.json';
-import portfolioTemplateJson from '../public/layouts/templatesportfolio/template-01.json';
+import jobTemplatesJson from '../public/layouts/templatesjob/templates.json';
+import portfolioTemplatesJson from '../public/layouts/templatesportfolio/templates.json';
 import { buildJobTemplateHtml } from '../src/shared/lib/templatesjob/buildHtml';
 import { buildPortfolioTemplateHtml } from '../src/shared/lib/templatesportfolio/buildHtml';
 import type { JobTemplate, JobTemplateFormData } from '../src/shared/lib/templatesjob/types';
 import type { PortfolioTemplate, PortfolioTemplateFormData } from '../src/shared/lib/templatesportfolio/types';
+
+const [jobTemplateJson] = jobTemplatesJson;
+const [portfolioTemplateJson] = portfolioTemplatesJson;
 
 const JOB_TEMPLATE = jobTemplateJson as JobTemplate;
 const PORTFOLIO_TEMPLATE = portfolioTemplateJson as PortfolioTemplate;

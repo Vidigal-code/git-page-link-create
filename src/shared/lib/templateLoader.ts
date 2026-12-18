@@ -1,23 +1,24 @@
 import { withBasePath } from '@/shared/lib/basePath';
 
-/** Number of `template-NN.json` files in each template pack under `public/layouts`. */
-export const TEMPLATE_PACK_SIZE = 120;
+/** Each template pack under `public/layouts` ships as one JSON array in this file. */
+const PACK_FILE_NAME = 'templates.json';
 
-const FILE_NUMBER_MIN_DIGITS = 2;
-
-export function getTemplatePackPaths(directory: string): string[] {
-    return Array.from({ length: TEMPLATE_PACK_SIZE }, (_, index) => {
-        const number = String(index + 1).padStart(FILE_NUMBER_MIN_DIGITS, '0');
-        return `/layouts/${directory}/template-${number}.json`;
-    });
+export function getTemplatePackPath(directory: string): string {
+    return `/layouts/${directory}/${PACK_FILE_NAME}`;
 }
 
-async function fetchTemplate<Template>(path: string): Promise<Template> {
+async function fetchTemplatePack<Template>(directory: string): Promise<Template[]> {
+    const path = getTemplatePackPath(directory);
     const response = await fetch(withBasePath(path));
     if (!response.ok) {
-        throw new Error(`Failed to load template: ${path}`);
+        throw new Error(`Failed to load template pack: ${path} (status ${response.status})`);
     }
-    return (await response.json()) as Template;
+
+    const pack: unknown = await response.json();
+    if (!Array.isArray(pack)) {
+        throw new TypeError(`Template pack is not a list: ${path}`);
+    }
+    return pack as Template[];
 }
 
 /**
@@ -28,7 +29,7 @@ export function createTemplatePackLoader<Template>(directory: string): () => Pro
     let cache: Template[] | null = null;
 
     return async () => {
-        cache ??= await Promise.all(getTemplatePackPaths(directory).map((path) => fetchTemplate<Template>(path)));
+        cache ??= await fetchTemplatePack<Template>(directory);
         return cache;
     };
 }

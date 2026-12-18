@@ -1,12 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import linksTemplateJson from '../public/layouts/templateslinks/template-01.json';
-import jobTemplateJson from '../public/layouts/templatesjob/template-01.json';
+import linksTemplatesJson from '../public/layouts/templateslinks/templates.json';
+import jobTemplatesJson from '../public/layouts/templatesjob/templates.json';
 import { buildTemplateLinksHtml } from '../src/shared/lib/templateslinks/buildHtml';
 import { buildJobTemplateHtml } from '../src/shared/lib/templatesjob/buildHtml';
 import type { LinksTemplate } from '../src/shared/lib/templateslinks/types';
 import type { JobTemplate } from '../src/shared/lib/templatesjob/types';
 import { RICH_TEXT_FONT_STYLESHEET, RICH_TEXT_FONT_STYLESHEET_URL } from '../src/shared/lib/richTextFontAssets';
+
+const [linksTemplateJson] = linksTemplatesJson;
+const [jobTemplateJson] = jobTemplatesJson;
 
 function assertWebFonts(html: string): void {
     const head = html.slice(html.indexOf('<head>'), html.indexOf('</head>'));

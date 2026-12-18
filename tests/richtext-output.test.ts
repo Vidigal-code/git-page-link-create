@@ -1,16 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import linksTemplateJson from '../public/layouts/templateslinks/template-01.json';
-import jobTemplateJson from '../public/layouts/templatesjob/template-01.json';
+import linksTemplatesJson from '../public/layouts/templateslinks/templates.json';
+import jobTemplatesJson from '../public/layouts/templatesjob/templates.json';
 import { buildTemplateLinksHtml } from '../src/shared/lib/templateslinks/buildHtml';
 import { buildJobTemplateHtml } from '../src/shared/lib/templatesjob/buildHtml';
 import type { LinksTemplate, TemplateLinksFormData } from '../src/shared/lib/templateslinks/types';
 import type { JobTemplate, JobTemplateFormData } from '../src/shared/lib/templatesjob/types';
-import portfolioTemplateJson from '../public/layouts/templatesportfolio/template-01.json';
+import portfolioTemplatesJson from '../public/layouts/templatesportfolio/templates.json';
 import { buildPortfolioTemplateHtml } from '../src/shared/lib/templatesportfolio/buildHtml';
 import type { PortfolioTemplate, PortfolioTemplateFormData } from '../src/shared/lib/templatesportfolio/types';
 import { buildRichTextContentCss } from '../src/shared/lib/richText/contentCss';
 import { RICH_TEXT_FONT_STYLESHEET } from '../src/shared/lib/richTextFontAssets';
+
+const [linksTemplateJson] = linksTemplatesJson;
+const [jobTemplateJson] = jobTemplatesJson;
+const [portfolioTemplateJson] = portfolioTemplatesJson;
 
 const RICH_HTML = '<h2 style="text-align:center">Role</h2><p><strong>Bold</strong> <span style="font-family:Georgia, serif;color:#ff0000">red</span></p><ul><li><p>item</p></li></ul>';
 const UNSAFE_HTML = '<p>ok<script>alert(1)</script><a href="https://x">x</a></p><p></p>';

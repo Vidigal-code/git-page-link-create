@@ -1,0 +1,4562 @@
+[
+  {
+    "id": "portfolio-github-style",
+    "name": "GitHub Portfolio",
+    "description": "Clean GitHub inspired portfolio layout.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 980,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f6f8fa",
+        "surface": "#ffffff",
+        "text": "#1f2328",
+        "mutedText": "#57606a",
+        "primary": "#0969da",
+        "primaryText": "#ffffff",
+        "border": "#d0d7de",
+        "chip": "#f3f4f6",
+        "shadow": "0 12px 28px rgba(31,35,40,0.12)"
+      },
+      "dark": {
+        "background": "#0d1117",
+        "surface": "#161b22",
+        "text": "#e6edf3",
+        "mutedText": "#9da7b3",
+        "primary": "#2f81f7",
+        "primaryText": "#0d1117",
+        "border": "#30363d",
+        "chip": "#21262d",
+        "shadow": "0 16px 32px rgba(0,0,0,0.55)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-modern-glass",
+    "name": "Modern Glass",
+    "description": "Translucent modern style with smooth contrast.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1040,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#ecf6ff",
+        "surface": "rgba(255,255,255,0.9)",
+        "text": "#17324d",
+        "mutedText": "#4c6f8f",
+        "primary": "#1683d4",
+        "primaryText": "#ffffff",
+        "border": "rgba(185,214,237,0.86)",
+        "chip": "rgba(230,242,252,0.94)",
+        "shadow": "0 16px 34px rgba(29,110,174,0.2)"
+      },
+      "dark": {
+        "background": "#081522",
+        "surface": "rgba(16,34,50,0.88)",
+        "text": "#e5f2ff",
+        "mutedText": "#9ec1de",
+        "primary": "#49b2ff",
+        "primaryText": "#05243a",
+        "border": "rgba(46,78,104,0.7)",
+        "chip": "rgba(23,46,67,0.9)",
+        "shadow": "0 18px 38px rgba(0,0,0,0.6)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-space-grid",
+    "name": "Space Grid",
+    "description": "Spatial style with stars and strong readability.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1080,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f3f6ff",
+        "surface": "#ffffff",
+        "text": "#203262",
+        "mutedText": "#5d73ad",
+        "primary": "#4a68ee",
+        "primaryText": "#ffffff",
+        "border": "#d6def9",
+        "chip": "#eaf0ff",
+        "shadow": "0 18px 36px rgba(74,104,184,0.2)"
+      },
+      "dark": {
+        "background": "#070d1f",
+        "surface": "#111c3e",
+        "text": "#e8eeff",
+        "mutedText": "#afbbe7",
+        "primary": "#8ea8ff",
+        "primaryText": "#12234d",
+        "border": "#2f4179",
+        "chip": "#1d2f63",
+        "shadow": "0 22px 40px rgba(0,0,0,0.6)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-cyberpunk",
+    "name": "Cyberpunk Neon",
+    "description": "Neon cyberpunk portfolio with bold visuals.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1040,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#fff3fe",
+        "surface": "#ffffff",
+        "text": "#321d47",
+        "mutedText": "#734b94",
+        "primary": "#e83fce",
+        "primaryText": "#ffffff",
+        "border": "#f0d0f8",
+        "chip": "#fcecff",
+        "shadow": "0 20px 36px rgba(166,64,168,0.25)"
+      },
+      "dark": {
+        "background": "#10031d",
+        "surface": "#1f0b33",
+        "text": "#ffe7ff",
+        "mutedText": "#d2a9eb",
+        "primary": "#00e8ff",
+        "primaryText": "#062029",
+        "border": "#43245d",
+        "chip": "#2d1247",
+        "shadow": "0 24px 44px rgba(0,0,0,0.62)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-minimal-pro",
+    "name": "Minimal Pro",
+    "description": "Minimal clean portfolio with focus on content.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1020,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f8f9fb",
+        "surface": "#ffffff",
+        "text": "#1f2329",
+        "mutedText": "#616875",
+        "primary": "#232b36",
+        "primaryText": "#ffffff",
+        "border": "#dde2e9",
+        "chip": "#f1f4f8",
+        "shadow": "0 12px 26px rgba(23,29,37,0.12)"
+      },
+      "dark": {
+        "background": "#111317",
+        "surface": "#1a1f26",
+        "text": "#edf1f5",
+        "mutedText": "#a9b3bf",
+        "primary": "#f3f6fa",
+        "primaryText": "#1c232d",
+        "border": "#313844",
+        "chip": "#242b35",
+        "shadow": "0 16px 32px rgba(0,0,0,0.58)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-nordic-frost",
+    "name": "Nordic Frost",
+    "description": "Elegant frozen palette for professional portfolios.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1040,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#eef5fb",
+        "surface": "rgba(255,255,255,0.9)",
+        "text": "#1c3247",
+        "mutedText": "#53718c",
+        "primary": "#2f7abf",
+        "primaryText": "#ffffff",
+        "border": "rgba(186,209,229,0.82)",
+        "chip": "rgba(229,240,249,0.9)",
+        "shadow": "0 18px 34px rgba(55,102,138,0.18)"
+      },
+      "dark": {
+        "background": "#0d1a28",
+        "surface": "rgba(18,34,50,0.88)",
+        "text": "#e5f0fa",
+        "mutedText": "#9bb5cd",
+        "primary": "#6db1ff",
+        "primaryText": "#0f2538",
+        "border": "rgba(74,106,135,0.5)",
+        "chip": "rgba(26,49,73,0.9)",
+        "shadow": "0 20px 38px rgba(0,0,0,0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-solar-flare",
+    "name": "Solar Flare",
+    "description": "Warm energetic design for creative portfolio sites.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1040,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#fff4ea",
+        "surface": "#ffffff",
+        "text": "#4b2713",
+        "mutedText": "#87553a",
+        "primary": "#ff6a2f",
+        "primaryText": "#ffffff",
+        "border": "#ffd9c4",
+        "chip": "#fff0e6",
+        "shadow": "0 16px 32px rgba(194,99,52,0.2)"
+      },
+      "dark": {
+        "background": "#1d120c",
+        "surface": "#2a1911",
+        "text": "#ffe9dc",
+        "mutedText": "#e2b8a2",
+        "primary": "#ff914d",
+        "primaryText": "#2c160d",
+        "border": "#523224",
+        "chip": "#382217",
+        "shadow": "0 20px 36px rgba(0,0,0,0.52)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-forest-moss",
+    "name": "Forest Moss",
+    "description": "Natural green style for eco and product portfolios.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1020,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#eff7ef",
+        "surface": "#ffffff",
+        "text": "#1f3528",
+        "mutedText": "#4f6f5d",
+        "primary": "#2d8a58",
+        "primaryText": "#ffffff",
+        "border": "#d4e8d8",
+        "chip": "#e8f4ea",
+        "shadow": "0 14px 30px rgba(51,117,78,0.15)"
+      },
+      "dark": {
+        "background": "#0e1a13",
+        "surface": "#17261d",
+        "text": "#e5f4e9",
+        "mutedText": "#a6c5b1",
+        "primary": "#56c07d",
+        "primaryText": "#102015",
+        "border": "#2e4938",
+        "chip": "#213629",
+        "shadow": "0 18px 34px rgba(0,0,0,0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-ocean-depth",
+    "name": "Ocean Depth",
+    "description": "Deep blue professional portfolio style.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1100,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#eaf6ff",
+        "surface": "#ffffff",
+        "text": "#163755",
+        "mutedText": "#4e7394",
+        "primary": "#1683d4",
+        "primaryText": "#ffffff",
+        "border": "#d0e7f7",
+        "chip": "#e6f3fd",
+        "shadow": "0 18px 34px rgba(30,110,170,0.17)"
+      },
+      "dark": {
+        "background": "#071726",
+        "surface": "#0f2436",
+        "text": "#e2f2ff",
+        "mutedText": "#9ec2de",
+        "primary": "#42b3ff",
+        "primaryText": "#042036",
+        "border": "#244760",
+        "chip": "#173248",
+        "shadow": "0 20px 40px rgba(0,0,0,0.55)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-midnight-neon",
+    "name": "Midnight Neon",
+    "description": "Dark neon style for standout portfolio presentation.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1040,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f7f6ff",
+        "surface": "#ffffff",
+        "text": "#2b2045",
+        "mutedText": "#625382",
+        "primary": "#7a4dff",
+        "primaryText": "#ffffff",
+        "border": "#dfd6ff",
+        "chip": "#f0ebff",
+        "shadow": "0 18px 35px rgba(111,87,190,0.22)"
+      },
+      "dark": {
+        "background": "#0b0620",
+        "surface": "#150d33",
+        "text": "#eee8ff",
+        "mutedText": "#b8a9e6",
+        "primary": "#9b7bff",
+        "primaryText": "#1b103e",
+        "border": "#392c6e",
+        "chip": "#23174b",
+        "shadow": "0 20px 40px rgba(0,0,0,0.58)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-retro-wave",
+    "name": "Retro Wave",
+    "description": "Synthwave style portfolio with bold gradients.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1060,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#fff1fb",
+        "surface": "#ffffff",
+        "text": "#40224d",
+        "mutedText": "#86589a",
+        "primary": "#e64fcf",
+        "primaryText": "#ffffff",
+        "border": "#f3d1ee",
+        "chip": "#fdeafb",
+        "shadow": "0 20px 36px rgba(184,73,154,0.24)"
+      },
+      "dark": {
+        "background": "#180722",
+        "surface": "#281037",
+        "text": "#ffe8ff",
+        "mutedText": "#d5a6e2",
+        "primary": "#ff7cf0",
+        "primaryText": "#2a1035",
+        "border": "#4f2464",
+        "chip": "#37184a",
+        "shadow": "0 22px 42px rgba(0,0,0,0.58)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-paper-clean",
+    "name": "Paper Clean",
+    "description": "Editorial style portfolio for clarity and reading.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1060,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f8f8f7",
+        "surface": "#ffffff",
+        "text": "#1e1f21",
+        "mutedText": "#5c6168",
+        "primary": "#2f3742",
+        "primaryText": "#ffffff",
+        "border": "#e2e5e9",
+        "chip": "#f0f2f5",
+        "shadow": "0 12px 24px rgba(24,32,44,0.11)"
+      },
+      "dark": {
+        "background": "#121315",
+        "surface": "#1a1d21",
+        "text": "#eceff3",
+        "mutedText": "#b0b7c0",
+        "primary": "#f2f5f9",
+        "primaryText": "#20262f",
+        "border": "#30353d",
+        "chip": "#262b32",
+        "shadow": "0 14px 28px rgba(0,0,0,0.52)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-violet-haze",
+    "name": "Violet Haze",
+    "description": "Atmospheric purple style for creative professionals.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1100,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f6f1ff",
+        "surface": "#ffffff",
+        "text": "#35215a",
+        "mutedText": "#6f58a0",
+        "primary": "#7a49e8",
+        "primaryText": "#ffffff",
+        "border": "#dfd3ff",
+        "chip": "#f0e9ff",
+        "shadow": "0 18px 34px rgba(108,77,170,0.2)"
+      },
+      "dark": {
+        "background": "#140a24",
+        "surface": "#211138",
+        "text": "#f1e8ff",
+        "mutedText": "#c6b0e6",
+        "primary": "#b18bff",
+        "primaryText": "#261642",
+        "border": "#473066",
+        "chip": "#2f1d4d",
+        "shadow": "0 20px 38px rgba(0,0,0,0.58)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-emerald-luxe",
+    "name": "Emerald Luxe",
+    "description": "Premium emerald layout for executive portfolios.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1060,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#eefcf6",
+        "surface": "#ffffff",
+        "text": "#1f3d2f",
+        "mutedText": "#4e7a63",
+        "primary": "#1fa369",
+        "primaryText": "#ffffff",
+        "border": "#cceee0",
+        "chip": "#e2f7ed",
+        "shadow": "0 16px 30px rgba(39,129,91,0.2)"
+      },
+      "dark": {
+        "background": "#0a1d14",
+        "surface": "#123026",
+        "text": "#e6fff2",
+        "mutedText": "#a8d4be",
+        "primary": "#4dd896",
+        "primaryText": "#0d3323",
+        "border": "#27513f",
+        "chip": "#1a3f30",
+        "shadow": "0 18px 34px rgba(0,0,0,0.54)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-ruby-night",
+    "name": "Ruby Night",
+    "description": "Strong ruby style for bold personal branding.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1060,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#fff1f3",
+        "surface": "#ffffff",
+        "text": "#4b202b",
+        "mutedText": "#8b4a59",
+        "primary": "#d93b63",
+        "primaryText": "#ffffff",
+        "border": "#f3d1d8",
+        "chip": "#fde8ec",
+        "shadow": "0 18px 32px rgba(170,63,93,0.22)"
+      },
+      "dark": {
+        "background": "#220913",
+        "surface": "#34101d",
+        "text": "#ffe8ee",
+        "mutedText": "#d7a8b5",
+        "primary": "#ff6a91",
+        "primaryText": "#3a1220",
+        "border": "#5b2734",
+        "chip": "#431827",
+        "shadow": "0 20px 38px rgba(0,0,0,0.56)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-amber-sand",
+    "name": "Amber Sand",
+    "description": "Warm neutral portfolio style for all professions.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1040,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#fff8ef",
+        "surface": "#ffffff",
+        "text": "#4a331f",
+        "mutedText": "#88684a",
+        "primary": "#c6883a",
+        "primaryText": "#ffffff",
+        "border": "#f1dfc5",
+        "chip": "#fbf0e1",
+        "shadow": "0 15px 30px rgba(154,112,57,0.18)"
+      },
+      "dark": {
+        "background": "#1f160d",
+        "surface": "#2d2115",
+        "text": "#ffefdf",
+        "mutedText": "#d3b89b",
+        "primary": "#e8b56e",
+        "primaryText": "#362312",
+        "border": "#55402a",
+        "chip": "#3d2d1d",
+        "shadow": "0 18px 34px rgba(0,0,0,0.55)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-electric-lime",
+    "name": "Electric Lime",
+    "description": "High-energy lime style for modern portfolios.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1120,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f7ffef",
+        "surface": "#ffffff",
+        "text": "#283b1c",
+        "mutedText": "#5f7f48",
+        "primary": "#7ecf2d",
+        "primaryText": "#15240b",
+        "border": "#e2f4cf",
+        "chip": "#f0fae6",
+        "shadow": "0 18px 34px rgba(114,160,52,0.2)"
+      },
+      "dark": {
+        "background": "#101b08",
+        "surface": "#1b2a12",
+        "text": "#efffe2",
+        "mutedText": "#b8d49d",
+        "primary": "#b6ff5f",
+        "primaryText": "#1a2a11",
+        "border": "#385224",
+        "chip": "#263a1a",
+        "shadow": "0 20px 38px rgba(0,0,0,0.56)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-skyline-blue",
+    "name": "Skyline Blue",
+    "description": "Enterprise-ready blue portfolio layout.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1120,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#eef4ff",
+        "surface": "#ffffff",
+        "text": "#1d3352",
+        "mutedText": "#55719a",
+        "primary": "#2f66c4",
+        "primaryText": "#ffffff",
+        "border": "#d3e0f7",
+        "chip": "#e8effe",
+        "shadow": "0 16px 30px rgba(59,99,170,0.19)"
+      },
+      "dark": {
+        "background": "#0b1322",
+        "surface": "#15233c",
+        "text": "#e5eeff",
+        "mutedText": "#a8bedf",
+        "primary": "#6fa5ff",
+        "primaryText": "#0e2648",
+        "border": "#2b456f",
+        "chip": "#1d3457",
+        "shadow": "0 20px 38px rgba(0,0,0,0.56)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-mono-terminal",
+    "name": "Mono Terminal",
+    "description": "Monochrome portfolio inspired by terminal interfaces.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1120,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f4f4f4",
+        "surface": "#ffffff",
+        "text": "#141414",
+        "mutedText": "#4f4f4f",
+        "primary": "#1f1f1f",
+        "primaryText": "#ffffff",
+        "border": "#dcdcdc",
+        "chip": "#efefef",
+        "shadow": "0 12px 25px rgba(25,25,25,0.14)"
+      },
+      "dark": {
+        "background": "#0d0d0d",
+        "surface": "#151515",
+        "text": "#f1f1f1",
+        "mutedText": "#a9a9a9",
+        "primary": "#f7f7f7",
+        "primaryText": "#141414",
+        "border": "#303030",
+        "chip": "#202020",
+        "shadow": "0 14px 28px rgba(0,0,0,0.62)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-cosmos-orbit",
+    "name": "Cosmos Orbit",
+    "description": "Cinematic space portfolio with premium look.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1140,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f5ff",
+        "surface": "rgba(255,255,255,0.9)",
+        "text": "#212a59",
+        "mutedText": "#5f6ea8",
+        "primary": "#5062f4",
+        "primaryText": "#ffffff",
+        "border": "rgba(209,219,255,0.9)",
+        "chip": "rgba(232,238,255,0.9)",
+        "shadow": "0 20px 36px rgba(84,100,184,0.2)"
+      },
+      "dark": {
+        "background": "#070b1f",
+        "surface": "rgba(16,25,61,0.88)",
+        "text": "#e8edff",
+        "mutedText": "#b3bde8",
+        "primary": "#97a6ff",
+        "primaryText": "#18245a",
+        "border": "rgba(58,76,140,0.66)",
+        "chip": "rgba(29,43,90,0.92)",
+        "shadow": "0 24px 44px rgba(0,0,0,0.62)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-coral-reef",
+    "name": "Coral Reef",
+    "description": "Warm coral accents over calm sea tones for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 980,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f7f9",
+        "surface": "#ffffff",
+        "text": "#163136",
+        "mutedText": "#50757c",
+        "primary": "#c83814",
+        "primaryText": "#ffffff",
+        "border": "#d1e2e6",
+        "chip": "#e7f1f4",
+        "shadow": "0 16px 34px rgba(33, 72, 80, 0.14)"
+      },
+      "dark": {
+        "background": "#0c1618",
+        "surface": "#142224",
+        "text": "#e6f2f4",
+        "mutedText": "#9bb9bf",
+        "primary": "#f27454",
+        "primaryText": "#0c1618",
+        "border": "#254046",
+        "chip": "#1e3438",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-arctic-mint",
+    "name": "Arctic Mint",
+    "description": "Fresh mint highlights on icy neutrals for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1100,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f8f8",
+        "surface": "#ffffff",
+        "text": "#183535",
+        "mutedText": "#547878",
+        "primary": "#1d7c5f",
+        "primaryText": "#ffffff",
+        "border": "#d2e5e5",
+        "chip": "#e7f3f3",
+        "shadow": "0 16px 34px rgba(35, 77, 77, 0.14)"
+      },
+      "dark": {
+        "background": "#0c1717",
+        "surface": "#152323",
+        "text": "#e7f4f4",
+        "mutedText": "#9fbcbc",
+        "primary": "#5edeb8",
+        "primaryText": "#0c1717",
+        "border": "#284343",
+        "chip": "#203737",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-royal-indigo",
+    "name": "Royal Indigo",
+    "description": "Deep indigo with a formal, elegant feel for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1060,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f1f9",
+        "surface": "#ffffff",
+        "text": "#161636",
+        "mutedText": "#50507c",
+        "primary": "#2e23c7",
+        "primaryText": "#ffffff",
+        "border": "#d1d1e6",
+        "chip": "#e7e7f4",
+        "shadow": "0 16px 34px rgba(33, 33, 80, 0.14)"
+      },
+      "dark": {
+        "background": "#0c0c18",
+        "surface": "#141424",
+        "text": "#e6e6f4",
+        "mutedText": "#9b9bbf",
+        "primary": "#817aeb",
+        "primaryText": "#0c0c18",
+        "border": "#252546",
+        "chip": "#1e1e38",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-sakura-bloom",
+    "name": "Sakura Bloom",
+    "description": "Soft cherry blossom pinks with gentle contrast for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1020,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f1f3",
+        "surface": "#ffffff",
+        "text": "#371521",
+        "mutedText": "#814b5d",
+        "primary": "#c81e5c",
+        "primaryText": "#ffffff",
+        "border": "#e7cfd7",
+        "chip": "#f4e6eb",
+        "shadow": "0 16px 34px rgba(81, 31, 48, 0.14)"
+      },
+      "dark": {
+        "background": "#190b10",
+        "surface": "#261319",
+        "text": "#f4e6eb",
+        "mutedText": "#c398a6",
+        "primary": "#ea578d",
+        "primaryText": "#190b10",
+        "border": "#48232f",
+        "chip": "#3a1d26",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-desert-dune",
+    "name": "Desert Dune",
+    "description": "Sandy neutrals with a burnt orange accent for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1120,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f6f1",
+        "surface": "#ffffff",
+        "text": "#372a15",
+        "mutedText": "#7e6b4e",
+        "primary": "#9c5c1c",
+        "primaryText": "#ffffff",
+        "border": "#e7ded0",
+        "chip": "#f4efe6",
+        "shadow": "0 16px 34px rgba(81, 61, 31, 0.14)"
+      },
+      "dark": {
+        "background": "#18130b",
+        "surface": "#251e13",
+        "text": "#f4efe6",
+        "mutedText": "#c1b19a",
+        "primary": "#e69e56",
+        "primaryText": "#18130b",
+        "border": "#473924",
+        "chip": "#392e1d",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-lavender-mist",
+    "name": "Lavender Mist",
+    "description": "Light lavender tones with a dreamy mood for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1080,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f4f1f9",
+        "surface": "#ffffff",
+        "text": "#221636",
+        "mutedText": "#60507c",
+        "primary": "#6c31b9",
+        "primaryText": "#ffffff",
+        "border": "#d8d1e6",
+        "chip": "#ebe7f4",
+        "shadow": "0 16px 34px rgba(50, 33, 80, 0.14)"
+      },
+      "dark": {
+        "background": "#100c18",
+        "surface": "#1a1424",
+        "text": "#ebe6f4",
+        "mutedText": "#a99bbf",
+        "primary": "#a173de",
+        "primaryText": "#100c18",
+        "border": "#312546",
+        "chip": "#281e38",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-copper-forge",
+    "name": "Copper Forge",
+    "description": "Industrial copper over smoky neutrals for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1040,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f7f4f2",
+        "surface": "#ffffff",
+        "text": "#32221b",
+        "mutedText": "#70635c",
+        "primary": "#a75525",
+        "primaryText": "#ffffff",
+        "border": "#e2d9d5",
+        "chip": "#f1ece9",
+        "shadow": "0 16px 34px rgba(73, 50, 39, 0.14)"
+      },
+      "dark": {
+        "background": "#16110e",
+        "surface": "#211a17",
+        "text": "#f2ebe8",
+        "mutedText": "#b6aba5",
+        "primary": "#e08d5c",
+        "primaryText": "#16110e",
+        "border": "#3f322c",
+        "chip": "#332924",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-teal-harbor",
+    "name": "Teal Harbor",
+    "description": "Maritime teal with crisp, clean surfaces for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 980,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f7f8",
+        "surface": "#ffffff",
+        "text": "#172d36",
+        "mutedText": "#52707a",
+        "primary": "#15787f",
+        "primaryText": "#ffffff",
+        "border": "#d1e0e5",
+        "chip": "#e7f0f3",
+        "shadow": "0 16px 34px rgba(34, 67, 79, 0.14)"
+      },
+      "dark": {
+        "background": "#0c1518",
+        "surface": "#142024",
+        "text": "#e6f0f4",
+        "mutedText": "#9db5be",
+        "primary": "#54dee8",
+        "primaryText": "#0c1518",
+        "border": "#273d45",
+        "chip": "#1f3137",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-crimson-ink",
+    "name": "Crimson Ink",
+    "description": "Bold crimson accent on ink-like neutrals for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1100,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f7f3f3",
+        "surface": "#ffffff",
+        "text": "#301c20",
+        "mutedText": "#6e5e61",
+        "primary": "#ce1c3a",
+        "primaryText": "#ffffff",
+        "border": "#e0d6d8",
+        "chip": "#f1eaeb",
+        "shadow": "0 16px 34px rgba(71, 42, 46, 0.14)"
+      },
+      "dark": {
+        "background": "#150f10",
+        "surface": "#201819",
+        "text": "#f1e9ea",
+        "mutedText": "#b4a7a9",
+        "primary": "#ed5e76",
+        "primaryText": "#150f10",
+        "border": "#3d2e31",
+        "chip": "#312527",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-golden-hour",
+    "name": "Golden Hour",
+    "description": "Sunset gold with warm cream backgrounds for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1060,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f5f0",
+        "surface": "#ffffff",
+        "text": "#372915",
+        "mutedText": "#836a49",
+        "primary": "#8b6409",
+        "primaryText": "#ffffff",
+        "border": "#e8ddce",
+        "chip": "#f5eee6",
+        "shadow": "0 16px 34px rgba(81, 59, 31, 0.14)"
+      },
+      "dark": {
+        "background": "#19130b",
+        "surface": "#261d12",
+        "text": "#f4eee6",
+        "mutedText": "#c4b097",
+        "primary": "#f7c245",
+        "primaryText": "#19130b",
+        "border": "#493822",
+        "chip": "#3b2d1c",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-slate-steel",
+    "name": "Slate Steel",
+    "description": "Understated steel blue for a corporate look for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1020,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f2f4f7",
+        "surface": "#ffffff",
+        "text": "#1b2532",
+        "mutedText": "#5c6570",
+        "primary": "#4d6b8f",
+        "primaryText": "#ffffff",
+        "border": "#d5dae2",
+        "chip": "#e9edf1",
+        "shadow": "0 16px 34px rgba(39, 54, 73, 0.14)"
+      },
+      "dark": {
+        "background": "#0e1116",
+        "surface": "#171b21",
+        "text": "#e8ecf2",
+        "mutedText": "#a5acb6",
+        "primary": "#7d9cbf",
+        "primaryText": "#0e1116",
+        "border": "#2c343f",
+        "chip": "#242a33",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-mango-tango",
+    "name": "Mango Tango",
+    "description": "Juicy mango orange with playful warmth for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1120,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#faf7f0",
+        "surface": "#ffffff",
+        "text": "#372e15",
+        "mutedText": "#806f42",
+        "primary": "#ab5407",
+        "primaryText": "#ffffff",
+        "border": "#eae2cd",
+        "chip": "#f5f1e5",
+        "shadow": "0 16px 34px rgba(81, 68, 31, 0.14)"
+      },
+      "dark": {
+        "background": "#1a160a",
+        "surface": "#272111",
+        "text": "#f4f0e6",
+        "mutedText": "#c8ba93",
+        "primary": "#fb9841",
+        "primaryText": "#1a160a",
+        "border": "#4b4020",
+        "chip": "#3d331a",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-deep-plum",
+    "name": "Deep Plum",
+    "description": "Rich plum purple with velvet depth for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1080,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f7f1f8",
+        "surface": "#ffffff",
+        "text": "#2f1835",
+        "mutedText": "#715478",
+        "primary": "#a238b2",
+        "primaryText": "#ffffff",
+        "border": "#e1d2e5",
+        "chip": "#f1e7f3",
+        "shadow": "0 16px 34px rgba(69, 35, 77, 0.14)"
+      },
+      "dark": {
+        "background": "#150c17",
+        "surface": "#201523",
+        "text": "#f1e7f4",
+        "mutedText": "#b69fbc",
+        "primary": "#c668d4",
+        "primaryText": "#150c17",
+        "border": "#3e2843",
+        "chip": "#322037",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-glacier-blue",
+    "name": "Glacier Blue",
+    "description": "Bright glacier blue on frosted surfaces for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1040,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f6f9",
+        "surface": "#ffffff",
+        "text": "#152a37",
+        "mutedText": "#4b6b81",
+        "primary": "#14709f",
+        "primaryText": "#ffffff",
+        "border": "#cfdee7",
+        "chip": "#e6eff4",
+        "shadow": "0 16px 34px rgba(31, 61, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#0b1319",
+        "surface": "#131e26",
+        "text": "#e6eff4",
+        "mutedText": "#98b2c3",
+        "primary": "#4fb9ee",
+        "primaryText": "#0b1319",
+        "border": "#233948",
+        "chip": "#1d2e3a",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-olive-grove",
+    "name": "Olive Grove",
+    "description": "Earthy olive greens with natural calm for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 980,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f7f8f2",
+        "surface": "#ffffff",
+        "text": "#2e3319",
+        "mutedText": "#6f7458",
+        "primary": "#5e7529",
+        "primaryText": "#ffffff",
+        "border": "#e0e3d3",
+        "chip": "#f0f2e8",
+        "shadow": "0 16px 34px rgba(68, 75, 37, 0.14)"
+      },
+      "dark": {
+        "background": "#15160d",
+        "surface": "#202216",
+        "text": "#f1f3e7",
+        "mutedText": "#b4b9a2",
+        "primary": "#b2d06c",
+        "primaryText": "#15160d",
+        "border": "#3d412a",
+        "chip": "#313522",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-peach-sorbet",
+    "name": "Peach Sorbet",
+    "description": "Soft peach tones with a sweet, light feel for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1100,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#faf4ef",
+        "surface": "#ffffff",
+        "text": "#372315",
+        "mutedText": "#8b5f41",
+        "primary": "#b9410e",
+        "primaryText": "#ffffff",
+        "border": "#ebd8cc",
+        "chip": "#f6ebe4",
+        "shadow": "0 16px 34px rgba(81, 51, 31, 0.14)"
+      },
+      "dark": {
+        "background": "#1a1009",
+        "surface": "#281a10",
+        "text": "#f4ece6",
+        "mutedText": "#cba890",
+        "primary": "#f57b47",
+        "primaryText": "#1a1009",
+        "border": "#4d311e",
+        "chip": "#3e2818",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-cobalt-wave",
+    "name": "Cobalt Wave",
+    "description": "Vivid cobalt blue with energetic contrast for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1060,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f3f9",
+        "surface": "#ffffff",
+        "text": "#152137",
+        "mutedText": "#4e5e7e",
+        "primary": "#134ed8",
+        "primaryText": "#ffffff",
+        "border": "#d0d7e7",
+        "chip": "#e6ebf4",
+        "shadow": "0 16px 34px rgba(31, 48, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#0b1018",
+        "surface": "#131925",
+        "text": "#e6ebf4",
+        "mutedText": "#9aa7c1",
+        "primary": "#5c8af5",
+        "primaryText": "#0b1018",
+        "border": "#243047",
+        "chip": "#1d2739",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-rose-quartz",
+    "name": "Rose Quartz",
+    "description": "Delicate rose with polished, soft surfaces for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1020,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f1f2",
+        "surface": "#ffffff",
+        "text": "#36161c",
+        "mutedText": "#7c5057",
+        "primary": "#bc2f4b",
+        "primaryText": "#ffffff",
+        "border": "#e6d1d4",
+        "chip": "#f4e7e9",
+        "shadow": "0 16px 34px rgba(80, 33, 40, 0.14)"
+      },
+      "dark": {
+        "background": "#180c0e",
+        "surface": "#241416",
+        "text": "#f4e6e8",
+        "mutedText": "#bf9ba1",
+        "primary": "#de6880",
+        "primaryText": "#180c0e",
+        "border": "#46252b",
+        "chip": "#381e23",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-jade-temple",
+    "name": "Jade Temple",
+    "description": "Serene jade green with balanced neutrals for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1120,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f2f8f5",
+        "surface": "#ffffff",
+        "text": "#183429",
+        "mutedText": "#567669",
+        "primary": "#20794f",
+        "primaryText": "#ffffff",
+        "border": "#d3e4dd",
+        "chip": "#e8f3ee",
+        "shadow": "0 16px 34px rgba(36, 76, 60, 0.14)"
+      },
+      "dark": {
+        "background": "#0d1713",
+        "surface": "#15231d",
+        "text": "#e7f3ee",
+        "mutedText": "#a0bab0",
+        "primary": "#62daa2",
+        "primaryText": "#0d1713",
+        "border": "#294238",
+        "chip": "#21362d",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-charcoal-ember",
+    "name": "Charcoal Ember",
+    "description": "Charcoal neutrals lit by an ember accent for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1080,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f6f4f3",
+        "surface": "#ffffff",
+        "text": "#2e251f",
+        "mutedText": "#6e645e",
+        "primary": "#c7360a",
+        "primaryText": "#ffffff",
+        "border": "#dedbd8",
+        "chip": "#f0edeb",
+        "shadow": "0 16px 34px rgba(67, 54, 45, 0.14)"
+      },
+      "dark": {
+        "background": "#141110",
+        "surface": "#1e1c1a",
+        "text": "#f0edea",
+        "mutedText": "#b4aca7",
+        "primary": "#f96e43",
+        "primaryText": "#141110",
+        "border": "#3a3531",
+        "chip": "#2f2b28",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-bubblegum-pop",
+    "name": "Bubblegum Pop",
+    "description": "Playful bubblegum pink with pop energy for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1040,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f0f9",
+        "surface": "#ffffff",
+        "text": "#371537",
+        "mutedText": "#834983",
+        "primary": "#c51183",
+        "primaryText": "#ffffff",
+        "border": "#e8cee8",
+        "chip": "#f5e6f5",
+        "shadow": "0 16px 34px rgba(81, 31, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#190b19",
+        "surface": "#261226",
+        "text": "#f4e6f4",
+        "mutedText": "#c497c4",
+        "primary": "#f349b5",
+        "primaryText": "#190b19",
+        "border": "#492249",
+        "chip": "#3b1c3b",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-mocha-latte",
+    "name": "Mocha Latte",
+    "description": "Coffee browns with creamy, cozy surfaces for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 980,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f8f5f2",
+        "surface": "#ffffff",
+        "text": "#342518",
+        "mutedText": "#766556",
+        "primary": "#91603b",
+        "primaryText": "#ffffff",
+        "border": "#e4dbd3",
+        "chip": "#f3ede8",
+        "shadow": "0 16px 34px rgba(76, 55, 36, 0.14)"
+      },
+      "dark": {
+        "background": "#17120d",
+        "surface": "#231c15",
+        "text": "#f3ede7",
+        "mutedText": "#baada0",
+        "primary": "#cb9872",
+        "primaryText": "#17120d",
+        "border": "#423529",
+        "chip": "#362b21",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-aqua-marine",
+    "name": "Aqua Marine",
+    "description": "Clear aquamarine with tropical freshness for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1100,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f8f9",
+        "surface": "#ffffff",
+        "text": "#153537",
+        "mutedText": "#4c787b",
+        "primary": "#0d7770",
+        "primaryText": "#ffffff",
+        "border": "#d0e5e7",
+        "chip": "#e6f3f4",
+        "shadow": "0 16px 34px rgba(31, 77, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#0b1718",
+        "surface": "#132425",
+        "text": "#e6f3f4",
+        "mutedText": "#9abec1",
+        "primary": "#4defe5",
+        "primaryText": "#0b1718",
+        "border": "#244447",
+        "chip": "#1d3739",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-burgundy-velvet",
+    "name": "Burgundy Velvet",
+    "description": "Luxurious burgundy with velvet shadows for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1060,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f8f2f3",
+        "surface": "#ffffff",
+        "text": "#321a21",
+        "mutedText": "#725a60",
+        "primary": "#b9315f",
+        "primaryText": "#ffffff",
+        "border": "#e2d4d8",
+        "chip": "#f2e9eb",
+        "shadow": "0 16px 34px rgba(74, 38, 48, 0.14)"
+      },
+      "dark": {
+        "background": "#160e10",
+        "surface": "#221619",
+        "text": "#f3e8eb",
+        "mutedText": "#b7a4a9",
+        "primary": "#dc6a90",
+        "primaryText": "#160e10",
+        "border": "#402b31",
+        "chip": "#342327",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-honey-comb",
+    "name": "Honey Comb",
+    "description": "Honey yellow accents on warm, soft neutrals for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1020,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f7f0",
+        "surface": "#ffffff",
+        "text": "#372f15",
+        "mutedText": "#7e7044",
+        "primary": "#886a07",
+        "primaryText": "#ffffff",
+        "border": "#e9e3ce",
+        "chip": "#f5f1e5",
+        "shadow": "0 16px 34px rgba(81, 70, 31, 0.14)"
+      },
+      "dark": {
+        "background": "#19160a",
+        "surface": "#272211",
+        "text": "#f4f1e6",
+        "mutedText": "#c6ba95",
+        "primary": "#f9cf43",
+        "primaryText": "#19160a",
+        "border": "#4a4021",
+        "chip": "#3c341b",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-storm-cloud",
+    "name": "Storm Cloud",
+    "description": "Moody storm greys with a cool blue accent for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1120,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f2f3f8",
+        "surface": "#ffffff",
+        "text": "#1a2132",
+        "mutedText": "#5a6072",
+        "primary": "#4b5fa0",
+        "primaryText": "#ffffff",
+        "border": "#d4d8e2",
+        "chip": "#e9ebf2",
+        "shadow": "0 16px 34px rgba(38, 48, 74, 0.14)"
+      },
+      "dark": {
+        "background": "#0e1016",
+        "surface": "#161922",
+        "text": "#e8ebf3",
+        "mutedText": "#a4a9b7",
+        "primary": "#7b8dc6",
+        "primaryText": "#0e1016",
+        "border": "#2b3140",
+        "chip": "#232734",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-tangerine-dream",
+    "name": "Tangerine Dream",
+    "description": "Bright tangerine with a lively, modern look for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1080,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f2f0",
+        "surface": "#ffffff",
+        "text": "#371d15",
+        "mutedText": "#835749",
+        "primary": "#b74106",
+        "primaryText": "#ffffff",
+        "border": "#e8d4ce",
+        "chip": "#f5e9e6",
+        "shadow": "0 16px 34px rgba(81, 43, 31, 0.14)"
+      },
+      "dark": {
+        "background": "#190e0b",
+        "surface": "#261712",
+        "text": "#f4e9e6",
+        "mutedText": "#c4a197",
+        "primary": "#fb7f41",
+        "primaryText": "#190e0b",
+        "border": "#492b22",
+        "chip": "#3b231c",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-orchid-garden",
+    "name": "Orchid Garden",
+    "description": "Orchid magenta with floral softness for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1040,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f8f1f9",
+        "surface": "#ffffff",
+        "text": "#341636",
+        "mutedText": "#79507c",
+        "primary": "#af2cab",
+        "primaryText": "#ffffff",
+        "border": "#e5d1e6",
+        "chip": "#f3e7f4",
+        "shadow": "0 16px 34px rgba(77, 33, 80, 0.14)"
+      },
+      "dark": {
+        "background": "#170c18",
+        "surface": "#231424",
+        "text": "#f3e6f4",
+        "mutedText": "#bd9bbf",
+        "primary": "#dc60d8",
+        "primaryText": "#170c18",
+        "border": "#432546",
+        "chip": "#371e38",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-pine-ridge",
+    "name": "Pine Ridge",
+    "description": "Deep pine greens for an outdoor feel for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 980,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f2f8f5",
+        "surface": "#ffffff",
+        "text": "#1a3226",
+        "mutedText": "#5a7266",
+        "primary": "#2d7b4f",
+        "primaryText": "#ffffff",
+        "border": "#d4e2db",
+        "chip": "#e9f2ed",
+        "shadow": "0 16px 34px rgba(38, 74, 56, 0.14)"
+      },
+      "dark": {
+        "background": "#0e1612",
+        "surface": "#16221c",
+        "text": "#e8f3ed",
+        "mutedText": "#a4b7ad",
+        "primary": "#6ecf98",
+        "primaryText": "#0e1612",
+        "border": "#2b4036",
+        "chip": "#23342b",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-sunset-boulevard",
+    "name": "Sunset Boulevard",
+    "description": "Sunset red accent over golden dusk tones for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1100,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f4f0",
+        "surface": "#ffffff",
+        "text": "#372415",
+        "mutedText": "#836249",
+        "primary": "#d3121f",
+        "primaryText": "#ffffff",
+        "border": "#e8dace",
+        "chip": "#f5ece6",
+        "shadow": "0 16px 34px rgba(81, 53, 31, 0.14)"
+      },
+      "dark": {
+        "background": "#19110b",
+        "surface": "#261b12",
+        "text": "#f4ece6",
+        "mutedText": "#c4aa97",
+        "primary": "#f5666f",
+        "primaryText": "#19110b",
+        "border": "#493322",
+        "chip": "#3b291c",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-ice-crystal",
+    "name": "Ice Crystal",
+    "description": "Crystal cyan with bright, airy surfaces for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1060,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f0f6fa",
+        "surface": "#ffffff",
+        "text": "#152c37",
+        "mutedText": "#457187",
+        "primary": "#1d758c",
+        "primaryText": "#ffffff",
+        "border": "#cde0ea",
+        "chip": "#e5f0f5",
+        "shadow": "0 16px 34px rgba(31, 65, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#0a141a",
+        "surface": "#112027",
+        "text": "#e6f0f4",
+        "mutedText": "#93b6c8",
+        "primary": "#5ac7e2",
+        "primaryText": "#0a141a",
+        "border": "#203d4b",
+        "chip": "#1a313d",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-terracotta-clay",
+    "name": "Terracotta Clay",
+    "description": "Handmade terracotta with earthy warmth for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1020,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f8f4f1",
+        "surface": "#ffffff",
+        "text": "#362217",
+        "mutedText": "#7a6152",
+        "primary": "#ab5130",
+        "primaryText": "#ffffff",
+        "border": "#e5d9d1",
+        "chip": "#f3ece7",
+        "shadow": "0 16px 34px rgba(79, 50, 34, 0.14)"
+      },
+      "dark": {
+        "background": "#18100c",
+        "surface": "#241a14",
+        "text": "#f4ebe6",
+        "mutedText": "#bea99d",
+        "primary": "#d88364",
+        "primaryText": "#18100c",
+        "border": "#453227",
+        "chip": "#37281f",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-neon-grape",
+    "name": "Neon Grape",
+    "description": "Electric grape purple with a night club vibe for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1120,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f5f1f9",
+        "surface": "#ffffff",
+        "text": "#261537",
+        "mutedText": "#664b81",
+        "primary": "#8a0edd",
+        "primaryText": "#ffffff",
+        "border": "#dbcfe7",
+        "chip": "#ede6f4",
+        "shadow": "0 16px 34px rgba(56, 31, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#120b19",
+        "surface": "#1c1326",
+        "text": "#ede6f4",
+        "mutedText": "#ad98c3",
+        "primary": "#bc62f8",
+        "primaryText": "#120b19",
+        "border": "#362348",
+        "chip": "#2b1d3a",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-seafoam-breeze",
+    "name": "Seafoam Breeze",
+    "description": "Light seafoam green with a breezy mood for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1080,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f9f7",
+        "surface": "#ffffff",
+        "text": "#153731",
+        "mutedText": "#487a70",
+        "primary": "#247a5a",
+        "primaryText": "#ffffff",
+        "border": "#cfe7e3",
+        "chip": "#e6f4f1",
+        "shadow": "0 16px 34px rgba(31, 81, 71, 0.14)"
+      },
+      "dark": {
+        "background": "#0b1916",
+        "surface": "#132622",
+        "text": "#e6f4f1",
+        "mutedText": "#98c3ba",
+        "primary": "#66d6ad",
+        "primaryText": "#0b1916",
+        "border": "#234840",
+        "chip": "#1d3a34",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-graphite-pro",
+    "name": "Graphite Pro",
+    "description": "Neutral graphite for a focused, professional page for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1040,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f3f4f6",
+        "surface": "#ffffff",
+        "text": "#1f242e",
+        "mutedText": "#5e636e",
+        "primary": "#5c6c84",
+        "primaryText": "#ffffff",
+        "border": "#d8dade",
+        "chip": "#ebecf0",
+        "shadow": "0 16px 34px rgba(45, 52, 67, 0.14)"
+      },
+      "dark": {
+        "background": "#101114",
+        "surface": "#1a1b1e",
+        "text": "#eaecf0",
+        "mutedText": "#a7abb4",
+        "primary": "#899ab3",
+        "primaryText": "#101114",
+        "border": "#31343a",
+        "chip": "#282a2f",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-flamingo-sky",
+    "name": "Flamingo Sky",
+    "description": "Flamingo pink accent over sky blue neutrals for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 980,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f6f9",
+        "surface": "#ffffff",
+        "text": "#152a37",
+        "mutedText": "#4b6b81",
+        "primary": "#cf1767",
+        "primaryText": "#ffffff",
+        "border": "#cfdee7",
+        "chip": "#e6eff4",
+        "shadow": "0 16px 34px rgba(31, 61, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#0b1319",
+        "surface": "#131e26",
+        "text": "#e6eff4",
+        "mutedText": "#98b2c3",
+        "primary": "#f15f9f",
+        "primaryText": "#0b1319",
+        "border": "#233948",
+        "chip": "#1d2e3a",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-moss-stone",
+    "name": "Moss Stone",
+    "description": "Mossy green on stone grey surfaces for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1100,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f5f7f3",
+        "surface": "#ffffff",
+        "text": "#26301c",
+        "mutedText": "#666e5e",
+        "primary": "#507836",
+        "primaryText": "#ffffff",
+        "border": "#dbe0d6",
+        "chip": "#edf1ea",
+        "shadow": "0 16px 34px rgba(56, 71, 42, 0.14)"
+      },
+      "dark": {
+        "background": "#12150f",
+        "surface": "#1c2018",
+        "text": "#edf1e9",
+        "mutedText": "#adb4a7",
+        "primary": "#96c775",
+        "primaryText": "#12150f",
+        "border": "#363d2e",
+        "chip": "#2b3125",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-sapphire-crown",
+    "name": "Sapphire Crown",
+    "description": "Regal sapphire blue with strong presence for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1060,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f2f9",
+        "surface": "#ffffff",
+        "text": "#151a37",
+        "mutedText": "#4b5381",
+        "primary": "#1a38d1",
+        "primaryText": "#ffffff",
+        "border": "#cfd2e7",
+        "chip": "#e6e8f4",
+        "shadow": "0 16px 34px rgba(31, 38, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#0b0d19",
+        "surface": "#131526",
+        "text": "#e6e8f4",
+        "mutedText": "#989ec3",
+        "primary": "#6a81f0",
+        "primaryText": "#0b0d19",
+        "border": "#232848",
+        "chip": "#1d213a",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-apricot-cream",
+    "name": "Apricot Cream",
+    "description": "Apricot accent with soft cream backgrounds for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1020,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#faf6ef",
+        "surface": "#ffffff",
+        "text": "#372b15",
+        "mutedText": "#866b3c",
+        "primary": "#a05c0e",
+        "primaryText": "#ffffff",
+        "border": "#ece0cb",
+        "chip": "#f6f0e4",
+        "shadow": "0 16px 34px rgba(81, 63, 31, 0.14)"
+      },
+      "dark": {
+        "background": "#1b1409",
+        "surface": "#291f0f",
+        "text": "#f4efe6",
+        "mutedText": "#ccb68e",
+        "primary": "#f3a449",
+        "primaryText": "#1b1409",
+        "border": "#4e3c1d",
+        "chip": "#3f3117",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-twilight-rose",
+    "name": "Twilight Rose",
+    "description": "Dusky rose accent over twilight violet tones for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1120,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f3f1f9",
+        "surface": "#ffffff",
+        "text": "#1f1636",
+        "mutedText": "#5c507c",
+        "primary": "#ba2c77",
+        "primaryText": "#ffffff",
+        "border": "#d6d1e6",
+        "chip": "#eae7f4",
+        "shadow": "0 16px 34px rgba(45, 33, 80, 0.14)"
+      },
+      "dark": {
+        "background": "#0f0c18",
+        "surface": "#181424",
+        "text": "#eae6f4",
+        "mutedText": "#a59bbf",
+        "primary": "#de5ea2",
+        "primaryText": "#0f0c18",
+        "border": "#2e2546",
+        "chip": "#251e38",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-bamboo-zen",
+    "name": "Bamboo Zen",
+    "description": "Balanced bamboo greens with a zen calm for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1080,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f4f8f2",
+        "surface": "#ffffff",
+        "text": "#223319",
+        "mutedText": "#617458",
+        "primary": "#3e7b32",
+        "primaryText": "#ffffff",
+        "border": "#d9e3d3",
+        "chip": "#ebf2e8",
+        "shadow": "0 16px 34px rgba(50, 75, 37, 0.14)"
+      },
+      "dark": {
+        "background": "#10160d",
+        "surface": "#1a2216",
+        "text": "#ebf3e7",
+        "mutedText": "#aab9a2",
+        "primary": "#80cb72",
+        "primaryText": "#10160d",
+        "border": "#32412a",
+        "chip": "#283522",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-carbon-fiber",
+    "name": "Carbon Fiber",
+    "description": "Carbon neutrals with a sharp cyan accent for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1040,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f3f5f7",
+        "surface": "#ffffff",
+        "text": "#1e262f",
+        "mutedText": "#5e666e",
+        "primary": "#087096",
+        "primaryText": "#ffffff",
+        "border": "#d8dbdf",
+        "chip": "#eaedf0",
+        "shadow": "0 16px 34px rgba(44, 56, 68, 0.14)"
+      },
+      "dark": {
+        "background": "#0f1214",
+        "surface": "#191c1f",
+        "text": "#eaedf1",
+        "mutedText": "#a7adb4",
+        "primary": "#43c9f9",
+        "primaryText": "#0f1214",
+        "border": "#30363b",
+        "chip": "#272b30",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-papaya-punch",
+    "name": "Papaya Punch",
+    "description": "Tropical papaya red with punchy warmth for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 980,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#faf5f0",
+        "surface": "#ffffff",
+        "text": "#372615",
+        "mutedText": "#876645",
+        "primary": "#ce270d",
+        "primaryText": "#ffffff",
+        "border": "#eadbcd",
+        "chip": "#f5ede5",
+        "shadow": "0 16px 34px rgba(81, 56, 31, 0.14)"
+      },
+      "dark": {
+        "background": "#1a120a",
+        "surface": "#271c11",
+        "text": "#f4ede6",
+        "mutedText": "#c8ad93",
+        "primary": "#f86a54",
+        "primaryText": "#1a120a",
+        "border": "#4b3620",
+        "chip": "#3d2b1a",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-iris-field",
+    "name": "Iris Field",
+    "description": "Iris violet with open, luminous surfaces for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1100,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f2f1f9",
+        "surface": "#ffffff",
+        "text": "#1b1537",
+        "mutedText": "#564e7e",
+        "primary": "#4c28c3",
+        "primaryText": "#ffffff",
+        "border": "#d4d0e7",
+        "chip": "#e9e6f4",
+        "shadow": "0 16px 34px rgba(40, 31, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#0e0b18",
+        "surface": "#161325",
+        "text": "#e8e6f4",
+        "mutedText": "#a09ac1",
+        "primary": "#9279e7",
+        "primaryText": "#0e0b18",
+        "border": "#2a2447",
+        "chip": "#221d39",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-lagoon-night",
+    "name": "Lagoon Night",
+    "description": "Lagoon turquoise over deep night blues for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1060,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f0f5f9",
+        "surface": "#ffffff",
+        "text": "#152737",
+        "mutedText": "#496883",
+        "primary": "#127382",
+        "primaryText": "#ffffff",
+        "border": "#cedce8",
+        "chip": "#e6eef5",
+        "shadow": "0 16px 34px rgba(31, 58, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#0b1219",
+        "surface": "#121d26",
+        "text": "#e6eef4",
+        "mutedText": "#97afc4",
+        "primary": "#51d7ec",
+        "primaryText": "#0b1219",
+        "border": "#223749",
+        "chip": "#1c2c3b",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-saffron-spice",
+    "name": "Saffron Spice",
+    "description": "Saffron gold with spicy, warm neutrals for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1020,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f3f1",
+        "surface": "#ffffff",
+        "text": "#361f16",
+        "mutedText": "#7c5c50",
+        "primary": "#935f06",
+        "primaryText": "#ffffff",
+        "border": "#e6d6d1",
+        "chip": "#f4eae7",
+        "shadow": "0 16px 34px rgba(80, 45, 33, 0.14)"
+      },
+      "dark": {
+        "background": "#180f0c",
+        "surface": "#241814",
+        "text": "#f4eae6",
+        "mutedText": "#bfa59b",
+        "primary": "#fbb741",
+        "primaryText": "#180f0c",
+        "border": "#462e25",
+        "chip": "#38251e",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-pearl-white",
+    "name": "Pearl White",
+    "description": "Pearl neutrals with a soft blue accent for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1120,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f8f6f2",
+        "surface": "#ffffff",
+        "text": "#322a1a",
+        "mutedText": "#726a5a",
+        "primary": "#3870a8",
+        "primaryText": "#ffffff",
+        "border": "#e2ded4",
+        "chip": "#f2efe9",
+        "shadow": "0 16px 34px rgba(74, 62, 38, 0.14)"
+      },
+      "dark": {
+        "background": "#16130e",
+        "surface": "#221e16",
+        "text": "#f3efe8",
+        "mutedText": "#b7b1a4",
+        "primary": "#6a9ed2",
+        "primaryText": "#16130e",
+        "border": "#40392b",
+        "chip": "#342e23",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-obsidian-gold",
+    "name": "Obsidian Gold",
+    "description": "Obsidian neutrals with a refined gold accent for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1080,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f3f3f7",
+        "surface": "#ffffff",
+        "text": "#1d1d2f",
+        "mutedText": "#5e5e6e",
+        "primary": "#81620e",
+        "primaryText": "#ffffff",
+        "border": "#d7d7e0",
+        "chip": "#eaeaf0",
+        "shadow": "0 16px 34px rgba(43, 43, 70, 0.14)"
+      },
+      "dark": {
+        "background": "#0f0f15",
+        "surface": "#19191f",
+        "text": "#e9e9f1",
+        "mutedText": "#a7a7b4",
+        "primary": "#efc44d",
+        "primaryText": "#0f0f15",
+        "border": "#2f2f3c",
+        "chip": "#262631",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-meadow-spring",
+    "name": "Meadow Spring",
+    "description": "Spring meadow greens full of fresh energy for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1040,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f9f1",
+        "surface": "#ffffff",
+        "text": "#163616",
+        "mutedText": "#507c50",
+        "primary": "#237b2f",
+        "primaryText": "#ffffff",
+        "border": "#d1e6d1",
+        "chip": "#e7f4e7",
+        "shadow": "0 16px 34px rgba(33, 80, 33, 0.14)"
+      },
+      "dark": {
+        "background": "#0c180c",
+        "surface": "#142414",
+        "text": "#e6f4e6",
+        "mutedText": "#9bbf9b",
+        "primary": "#64d873",
+        "primaryText": "#0c180c",
+        "border": "#254625",
+        "chip": "#1e381e",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-polar-aurora",
+    "name": "Polar Aurora",
+    "description": "Aurora green accent over polar night blues for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 980,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f2f9",
+        "surface": "#ffffff",
+        "text": "#151a37",
+        "mutedText": "#4b5381",
+        "primary": "#117360",
+        "primaryText": "#ffffff",
+        "border": "#cfd2e7",
+        "chip": "#e6e8f4",
+        "shadow": "0 16px 34px rgba(31, 38, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#0b0d19",
+        "surface": "#131526",
+        "text": "#e6e8f4",
+        "mutedText": "#989ec3",
+        "primary": "#53eacb",
+        "primaryText": "#0b0d19",
+        "border": "#232848",
+        "chip": "#1d213a",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-velvet-night",
+    "name": "Velvet Night",
+    "description": "Velvet violet over deep night neutrals for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 980,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f2f1f9",
+        "surface": "#ffffff",
+        "text": "#1c1636",
+        "mutedText": "#57507c",
+        "primary": "#702dbe",
+        "primaryText": "#ffffff",
+        "border": "#d4d1e6",
+        "chip": "#e9e7f4",
+        "shadow": "0 16px 34px rgba(40, 33, 80, 0.14)"
+      },
+      "dark": {
+        "background": "#0e0c18",
+        "surface": "#161424",
+        "text": "#e8e6f4",
+        "mutedText": "#a19bbf",
+        "primary": "#a46fe2",
+        "primaryText": "#0e0c18",
+        "border": "#2b2546",
+        "chip": "#231e38",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-citrus-zest",
+    "name": "Citrus Zest",
+    "description": "Zesty citrus yellow with a bright, clean mood for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1100,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f9f1",
+        "surface": "#ffffff",
+        "text": "#363616",
+        "mutedText": "#73734a",
+        "primary": "#786d08",
+        "primaryText": "#ffffff",
+        "border": "#e6e6d1",
+        "chip": "#f4f4e7",
+        "shadow": "0 16px 34px rgba(80, 80, 33, 0.14)"
+      },
+      "dark": {
+        "background": "#18180c",
+        "surface": "#242414",
+        "text": "#f4f4e6",
+        "mutedText": "#bfbf9b",
+        "primary": "#f7e545",
+        "primaryText": "#18180c",
+        "border": "#464625",
+        "chip": "#38381e",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-harbor-fog",
+    "name": "Harbor Fog",
+    "description": "Foggy harbor greys with a muted blue accent for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1060,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f3f5f7",
+        "surface": "#ffffff",
+        "text": "#1c2630",
+        "mutedText": "#5e666e",
+        "primary": "#3d6e8f",
+        "primaryText": "#ffffff",
+        "border": "#d6dbe0",
+        "chip": "#eaedf1",
+        "shadow": "0 16px 34px rgba(42, 56, 71, 0.14)"
+      },
+      "dark": {
+        "background": "#0f1215",
+        "surface": "#181c20",
+        "text": "#e9edf1",
+        "mutedText": "#a7adb4",
+        "primary": "#73a7c9",
+        "primaryText": "#0f1215",
+        "border": "#2e363d",
+        "chip": "#252b31",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-wild-berry",
+    "name": "Wild Berry",
+    "description": "Wild berry magenta with juicy contrast for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1020,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f8f1f5",
+        "surface": "#ffffff",
+        "text": "#361726",
+        "mutedText": "#7a5266",
+        "primary": "#bf2290",
+        "primaryText": "#ffffff",
+        "border": "#e5d1db",
+        "chip": "#f3e7ed",
+        "shadow": "0 16px 34px rgba(79, 34, 56, 0.14)"
+      },
+      "dark": {
+        "background": "#180c12",
+        "surface": "#24141c",
+        "text": "#f4e6ed",
+        "mutedText": "#be9dad",
+        "primary": "#e656bb",
+        "primaryText": "#180c12",
+        "border": "#452736",
+        "chip": "#371f2b",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-sage-leaf",
+    "name": "Sage Leaf",
+    "description": "Soft sage green with a quiet, organic feel for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1120,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f3f7f2",
+        "surface": "#ffffff",
+        "text": "#1f311c",
+        "mutedText": "#616e5e",
+        "primary": "#4f7740",
+        "primaryText": "#ffffff",
+        "border": "#d7e1d6",
+        "chip": "#ebf1e9",
+        "shadow": "0 16px 34px rgba(46, 72, 40, 0.14)"
+      },
+      "dark": {
+        "background": "#0f150e",
+        "surface": "#192118",
+        "text": "#eaf2e9",
+        "mutedText": "#a9b4a7",
+        "primary": "#8fbf7d",
+        "primaryText": "#0f150e",
+        "border": "#303e2d",
+        "chip": "#273224",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-cherry-cola",
+    "name": "Cherry Cola",
+    "description": "Dark cherry red with fizzy warmth for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1080,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f8f3f2",
+        "surface": "#ffffff",
+        "text": "#331e19",
+        "mutedText": "#745c58",
+        "primary": "#ca2132",
+        "primaryText": "#ffffff",
+        "border": "#e3d6d3",
+        "chip": "#f2eae8",
+        "shadow": "0 16px 34px rgba(75, 43, 37, 0.14)"
+      },
+      "dark": {
+        "background": "#160f0d",
+        "surface": "#221816",
+        "text": "#f3e9e7",
+        "mutedText": "#b9a6a2",
+        "primary": "#ea6674",
+        "primaryText": "#160f0d",
+        "border": "#412e2a",
+        "chip": "#352522",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-blue-lagoon",
+    "name": "Blue Lagoon",
+    "description": "Lagoon blue with clear tropical water tones for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1040,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f6f9",
+        "surface": "#ffffff",
+        "text": "#152c37",
+        "mutedText": "#4e6e7e",
+        "primary": "#0d7291",
+        "primaryText": "#ffffff",
+        "border": "#d0dfe7",
+        "chip": "#e6eff4",
+        "shadow": "0 16px 34px rgba(31, 64, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#0b1418",
+        "surface": "#131f25",
+        "text": "#e6f0f4",
+        "mutedText": "#9ab4c1",
+        "primary": "#49ccf3",
+        "primaryText": "#0b1418",
+        "border": "#243b47",
+        "chip": "#1d3039",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-pumpkin-spice",
+    "name": "Pumpkin Spice",
+    "description": "Pumpkin orange with cozy autumn neutrals for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 980,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f5f1",
+        "surface": "#ffffff",
+        "text": "#362616",
+        "mutedText": "#7c6650",
+        "primary": "#ae5113",
+        "primaryText": "#ffffff",
+        "border": "#e6dbd1",
+        "chip": "#f4ede7",
+        "shadow": "0 16px 34px rgba(80, 56, 33, 0.14)"
+      },
+      "dark": {
+        "background": "#18120c",
+        "surface": "#241c14",
+        "text": "#f4ede6",
+        "mutedText": "#bfad9b",
+        "primary": "#ef8e4d",
+        "primaryText": "#18120c",
+        "border": "#463625",
+        "chip": "#382b1e",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-mystic-forest",
+    "name": "Mystic Forest",
+    "description": "Mystic green accent over misty teal neutrals for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1100,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f8f7",
+        "surface": "#ffffff",
+        "text": "#183530",
+        "mutedText": "#547872",
+        "primary": "#277c43",
+        "primaryText": "#ffffff",
+        "border": "#d2e5e1",
+        "chip": "#e7f3f1",
+        "shadow": "0 16px 34px rgba(35, 77, 70, 0.14)"
+      },
+      "dark": {
+        "background": "#0c1715",
+        "surface": "#152321",
+        "text": "#e7f4f1",
+        "mutedText": "#9fbcb7",
+        "primary": "#68d48c",
+        "primaryText": "#0c1715",
+        "border": "#28433f",
+        "chip": "#203733",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-cotton-candy",
+    "name": "Cotton Candy",
+    "description": "Candy pink accent over soft sky neutrals for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1060,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f0f6fa",
+        "surface": "#ffffff",
+        "text": "#152c37",
+        "mutedText": "#457187",
+        "primary": "#c11aa5",
+        "primaryText": "#ffffff",
+        "border": "#cde0ea",
+        "chip": "#e5f0f5",
+        "shadow": "0 16px 34px rgba(31, 65, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#0a141a",
+        "surface": "#112027",
+        "text": "#e6f0f4",
+        "mutedText": "#93b6c8",
+        "primary": "#ed5ad4",
+        "primaryText": "#0a141a",
+        "border": "#203d4b",
+        "chip": "#1a313d",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-steel-rose",
+    "name": "Steel Rose",
+    "description": "Rose accent on cool steel surfaces for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1020,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f3f4f7",
+        "surface": "#ffffff",
+        "text": "#1c2330",
+        "mutedText": "#5e636e",
+        "primary": "#b93156",
+        "primaryText": "#ffffff",
+        "border": "#d6dae0",
+        "chip": "#eaecf1",
+        "shadow": "0 16px 34px rgba(42, 51, 71, 0.14)"
+      },
+      "dark": {
+        "background": "#0f1115",
+        "surface": "#181b20",
+        "text": "#e9ecf1",
+        "mutedText": "#a7abb4",
+        "primary": "#dd6e8c",
+        "primaryText": "#0f1115",
+        "border": "#2e333d",
+        "chip": "#252931",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-electric-violet",
+    "name": "Electric Violet",
+    "description": "High-voltage violet with strong presence for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1120,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f3f1f9",
+        "surface": "#ffffff",
+        "text": "#1f1537",
+        "mutedText": "#5b4b81",
+        "primary": "#5909e1",
+        "primaryText": "#ffffff",
+        "border": "#d6cfe7",
+        "chip": "#eae6f4",
+        "shadow": "0 16px 34px rgba(46, 31, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#0f0b19",
+        "surface": "#181326",
+        "text": "#eae6f4",
+        "mutedText": "#a598c3",
+        "primary": "#a26efc",
+        "primaryText": "#0f0b19",
+        "border": "#2e2348",
+        "chip": "#251d3a",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-sand-castle",
+    "name": "Sand Castle",
+    "description": "Beach sand neutrals with a warm ochre accent for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1080,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f6f1",
+        "surface": "#ffffff",
+        "text": "#372c15",
+        "mutedText": "#816f4b",
+        "primary": "#8d6425",
+        "primaryText": "#ffffff",
+        "border": "#e7dfcf",
+        "chip": "#f4f0e6",
+        "shadow": "0 16px 34px rgba(81, 65, 31, 0.14)"
+      },
+      "dark": {
+        "background": "#19140b",
+        "surface": "#261f13",
+        "text": "#f4f0e6",
+        "mutedText": "#c3b498",
+        "primary": "#daaa62",
+        "primaryText": "#19140b",
+        "border": "#483c23",
+        "chip": "#3a301d",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-emerald-city",
+    "name": "Emerald City",
+    "description": "Gleaming emerald with urban polish for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1040,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f8f6",
+        "surface": "#ffffff",
+        "text": "#18352b",
+        "mutedText": "#54786c",
+        "primary": "#157947",
+        "primaryText": "#ffffff",
+        "border": "#d2e5de",
+        "chip": "#e7f3ef",
+        "shadow": "0 16px 34px rgba(35, 77, 63, 0.14)"
+      },
+      "dark": {
+        "background": "#0c1714",
+        "surface": "#15231e",
+        "text": "#e7f4ef",
+        "mutedText": "#9fbcb2",
+        "primary": "#56e69e",
+        "primaryText": "#0c1714",
+        "border": "#28433a",
+        "chip": "#20372f",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-midnight-ocean",
+    "name": "Midnight Ocean",
+    "description": "Ocean blue over deep midnight tones for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 980,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f0f3f9",
+        "surface": "#ffffff",
+        "text": "#151f37",
+        "mutedText": "#495b83",
+        "primary": "#2268c3",
+        "primaryText": "#ffffff",
+        "border": "#ced6e8",
+        "chip": "#e6eaf5",
+        "shadow": "0 16px 34px rgba(31, 46, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#0b0f19",
+        "surface": "#121826",
+        "text": "#e6eaf4",
+        "mutedText": "#97a4c4",
+        "primary": "#5695e6",
+        "primaryText": "#0b0f19",
+        "border": "#222e49",
+        "chip": "#1c253b",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-strawberry-milk",
+    "name": "Strawberry Milk",
+    "description": "Strawberry pink with creamy softness for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1100,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#faeff1",
+        "surface": "#ffffff",
+        "text": "#37151b",
+        "mutedText": "#8b414e",
+        "primary": "#cc1943",
+        "primaryText": "#ffffff",
+        "border": "#ebccd1",
+        "chip": "#f6e4e7",
+        "shadow": "0 16px 34px rgba(81, 31, 39, 0.14)"
+      },
+      "dark": {
+        "background": "#1a090c",
+        "surface": "#281014",
+        "text": "#f4e6e8",
+        "mutedText": "#cb909a",
+        "primary": "#ee5377",
+        "primaryText": "#1a090c",
+        "border": "#4d1e26",
+        "chip": "#3e181f",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-lime-soda",
+    "name": "Lime Soda",
+    "description": "Sparkling lime green with fresh energy for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1060,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f4f8f1",
+        "surface": "#ffffff",
+        "text": "#233617",
+        "mutedText": "#5f7750",
+        "primary": "#4b7915",
+        "primaryText": "#ffffff",
+        "border": "#d9e5d1",
+        "chip": "#ecf3e7",
+        "shadow": "0 16px 34px rgba(52, 79, 34, 0.14)"
+      },
+      "dark": {
+        "background": "#11180c",
+        "surface": "#1a2414",
+        "text": "#ecf4e6",
+        "mutedText": "#aabe9d",
+        "primary": "#a3e656",
+        "primaryText": "#11180c",
+        "border": "#334527",
+        "chip": "#29371f",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-cocoa-bean",
+    "name": "Cocoa Bean",
+    "description": "Roasted cocoa browns with rich depth for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1020,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f8f4f2",
+        "surface": "#ffffff",
+        "text": "#32211a",
+        "mutedText": "#72615a",
+        "primary": "#995938",
+        "primaryText": "#ffffff",
+        "border": "#e2d8d4",
+        "chip": "#f2ebe9",
+        "shadow": "0 16px 34px rgba(74, 49, 38, 0.14)"
+      },
+      "dark": {
+        "background": "#16100e",
+        "surface": "#221a16",
+        "text": "#f3ebe8",
+        "mutedText": "#b7a9a4",
+        "primary": "#cf8e6e",
+        "primaryText": "#16100e",
+        "border": "#40312b",
+        "chip": "#342823",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-frosted-lilac",
+    "name": "Frosted Lilac",
+    "description": "Frosted lilac with light, airy surfaces for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1120,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f6f1f9",
+        "surface": "#ffffff",
+        "text": "#2c1537",
+        "mutedText": "#6f4b81",
+        "primary": "#8138b2",
+        "primaryText": "#ffffff",
+        "border": "#dfcfe7",
+        "chip": "#f0e6f4",
+        "shadow": "0 16px 34px rgba(65, 31, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#140b19",
+        "surface": "#1f1326",
+        "text": "#f0e6f4",
+        "mutedText": "#b498c3",
+        "primary": "#b074d8",
+        "primaryText": "#140b19",
+        "border": "#3c2348",
+        "chip": "#301d3a",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-turquoise-bay",
+    "name": "Turquoise Bay",
+    "description": "Turquoise accent with calm coastal tones for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1080,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f8f9",
+        "surface": "#ffffff",
+        "text": "#163336",
+        "mutedText": "#50787c",
+        "primary": "#11796f",
+        "primaryText": "#ffffff",
+        "border": "#d1e4e6",
+        "chip": "#e7f2f4",
+        "shadow": "0 16px 34px rgba(33, 75, 80, 0.14)"
+      },
+      "dark": {
+        "background": "#0c1718",
+        "surface": "#142324",
+        "text": "#e6f3f4",
+        "mutedText": "#9bbcbf",
+        "primary": "#51ecdc",
+        "primaryText": "#0c1718",
+        "border": "#254246",
+        "chip": "#1e3638",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-red-velvet",
+    "name": "Red Velvet",
+    "description": "Classic red velvet with elegant shadows for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1040,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f7f2f2",
+        "surface": "#ffffff",
+        "text": "#311c1c",
+        "mutedText": "#6e5e5e",
+        "primary": "#c5262b",
+        "primaryText": "#ffffff",
+        "border": "#e1d6d6",
+        "chip": "#f1e9e9",
+        "shadow": "0 16px 34px rgba(72, 40, 40, 0.14)"
+      },
+      "dark": {
+        "background": "#150e0e",
+        "surface": "#211818",
+        "text": "#f2e9e9",
+        "mutedText": "#b4a7a7",
+        "primary": "#e6656a",
+        "primaryText": "#150e0e",
+        "border": "#3e2d2d",
+        "chip": "#322424",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-sunny-lemon",
+    "name": "Sunny Lemon",
+    "description": "Sunny lemon yellow with cheerful warmth for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 980,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#faf8f0",
+        "surface": "#ffffff",
+        "text": "#373115",
+        "mutedText": "#7d7040",
+        "primary": "#816c04",
+        "primaryText": "#ffffff",
+        "border": "#eae4cd",
+        "chip": "#f5f2e5",
+        "shadow": "0 16px 34px rgba(81, 71, 31, 0.14)"
+      },
+      "dark": {
+        "background": "#1a170a",
+        "surface": "#272311",
+        "text": "#f4f1e6",
+        "mutedText": "#c8bd93",
+        "primary": "#fbdc41",
+        "primaryText": "#1a170a",
+        "border": "#4b4220",
+        "chip": "#3d361a",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-cloud-nine",
+    "name": "Cloud Nine",
+    "description": "Light cloud blues with an uplifting feel for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1100,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f0f4f9",
+        "surface": "#ffffff",
+        "text": "#152537",
+        "mutedText": "#476485",
+        "primary": "#296ea3",
+        "primaryText": "#ffffff",
+        "border": "#cedae9",
+        "chip": "#e5edf5",
+        "shadow": "0 16px 34px rgba(31, 54, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#0a1119",
+        "surface": "#111b27",
+        "text": "#e6edf4",
+        "mutedText": "#95acc6",
+        "primary": "#60a6dc",
+        "primaryText": "#0a1119",
+        "border": "#21344a",
+        "chip": "#1b2a3c",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-magenta-rush",
+    "name": "Magenta Rush",
+    "description": "Rushing magenta with bold, modern energy for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1060,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f1f8",
+        "surface": "#ffffff",
+        "text": "#361632",
+        "mutedText": "#7c5076",
+        "primary": "#c20f99",
+        "primaryText": "#ffffff",
+        "border": "#e6d1e3",
+        "chip": "#f4e7f2",
+        "shadow": "0 16px 34px rgba(80, 33, 73, 0.14)"
+      },
+      "dark": {
+        "background": "#180c16",
+        "surface": "#241422",
+        "text": "#f4e6f2",
+        "mutedText": "#bf9bbb",
+        "primary": "#f547cd",
+        "primaryText": "#180c16",
+        "border": "#462541",
+        "chip": "#381e35",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-juniper-berry",
+    "name": "Juniper Berry",
+    "description": "Juniper blue accent over cool green-grey neutrals for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1020,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f2f6f8",
+        "surface": "#ffffff",
+        "text": "#182b34",
+        "mutedText": "#566b76",
+        "primary": "#3647b5",
+        "primaryText": "#ffffff",
+        "border": "#d3dee4",
+        "chip": "#e8eff3",
+        "shadow": "0 16px 34px rgba(36, 63, 76, 0.14)"
+      },
+      "dark": {
+        "background": "#0d1417",
+        "surface": "#151e23",
+        "text": "#e7eff3",
+        "mutedText": "#a0b2ba",
+        "primary": "#828ede",
+        "primaryText": "#0d1417",
+        "border": "#293a42",
+        "chip": "#212f36",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-autumn-maple",
+    "name": "Autumn Maple",
+    "description": "Maple red accent with golden autumn tones for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1120,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f5f1",
+        "surface": "#ffffff",
+        "text": "#372515",
+        "mutedText": "#7e644e",
+        "primary": "#bf421d",
+        "primaryText": "#ffffff",
+        "border": "#e7dbd0",
+        "chip": "#f4ede6",
+        "shadow": "0 16px 34px rgba(81, 54, 31, 0.14)"
+      },
+      "dark": {
+        "background": "#18110b",
+        "surface": "#251b13",
+        "text": "#f4ede6",
+        "mutedText": "#c1ac9a",
+        "primary": "#ea7653",
+        "primaryText": "#18110b",
+        "border": "#473424",
+        "chip": "#392a1d",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-northern-pine",
+    "name": "Northern Pine",
+    "description": "Northern pine green over cold lake neutrals for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1080,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f2f7f8",
+        "surface": "#ffffff",
+        "text": "#182f34",
+        "mutedText": "#567176",
+        "primary": "#297a5f",
+        "primaryText": "#ffffff",
+        "border": "#d3e1e4",
+        "chip": "#e8f1f3",
+        "shadow": "0 16px 34px rgba(36, 70, 76, 0.14)"
+      },
+      "dark": {
+        "background": "#0d1517",
+        "surface": "#152123",
+        "text": "#e7f1f3",
+        "mutedText": "#a0b6ba",
+        "primary": "#6ad2b0",
+        "primaryText": "#0d1517",
+        "border": "#293e42",
+        "chip": "#213236",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-violet-storm",
+    "name": "Violet Storm",
+    "description": "Violet lightning over stormy blue-greys for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1040,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f2f3f8",
+        "surface": "#ffffff",
+        "text": "#181e34",
+        "mutedText": "#565c76",
+        "primary": "#5526c5",
+        "primaryText": "#ffffff",
+        "border": "#d3d6e4",
+        "chip": "#e8eaf3",
+        "shadow": "0 16px 34px rgba(36, 44, 76, 0.14)"
+      },
+      "dark": {
+        "background": "#0d0f17",
+        "surface": "#151823",
+        "text": "#e7eaf3",
+        "mutedText": "#a0a6ba",
+        "primary": "#9c7bea",
+        "primaryText": "#0d0f17",
+        "border": "#292e42",
+        "chip": "#212536",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-caramel-drip",
+    "name": "Caramel Drip",
+    "description": "Caramel accent with sweet, warm surfaces for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 980,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f4f1",
+        "surface": "#ffffff",
+        "text": "#362416",
+        "mutedText": "#7c6350",
+        "primary": "#985c1f",
+        "primaryText": "#ffffff",
+        "border": "#e6dad1",
+        "chip": "#f4ece7",
+        "shadow": "0 16px 34px rgba(80, 53, 33, 0.14)"
+      },
+      "dark": {
+        "background": "#18110c",
+        "surface": "#241b14",
+        "text": "#f4ece6",
+        "mutedText": "#bfab9b",
+        "primary": "#e29e5a",
+        "primaryText": "#18110c",
+        "border": "#463325",
+        "chip": "#382a1e",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-azure-sky",
+    "name": "Azure Sky",
+    "description": "Pure azure blue with open sky brightness for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1100,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f0f5f9",
+        "surface": "#ffffff",
+        "text": "#152937",
+        "mutedText": "#496a83",
+        "primary": "#0c6cc0",
+        "primaryText": "#ffffff",
+        "border": "#cedde8",
+        "chip": "#e6eef5",
+        "shadow": "0 16px 34px rgba(31, 59, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#0b1319",
+        "surface": "#121d26",
+        "text": "#e6eef4",
+        "mutedText": "#97b0c4",
+        "primary": "#45a4f7",
+        "primaryText": "#0b1319",
+        "border": "#223849",
+        "chip": "#1c2d3b",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-poppy-field",
+    "name": "Poppy Field",
+    "description": "Poppy red accent over soft meadow neutrals for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1060,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f5f8f2",
+        "surface": "#ffffff",
+        "text": "#26321a",
+        "mutedText": "#66725a",
+        "primary": "#d52215",
+        "primaryText": "#ffffff",
+        "border": "#dbe2d4",
+        "chip": "#edf2e9",
+        "shadow": "0 16px 34px rgba(56, 74, 38, 0.14)"
+      },
+      "dark": {
+        "background": "#12160e",
+        "surface": "#1c2216",
+        "text": "#edf3e8",
+        "mutedText": "#adb7a4",
+        "primary": "#f47167",
+        "primaryText": "#12160e",
+        "border": "#36402b",
+        "chip": "#2b3423",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-mint-chocolate",
+    "name": "Mint Chocolate",
+    "description": "Mint accent on chocolate brown neutrals for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1020,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f8f4f2",
+        "surface": "#ffffff",
+        "text": "#32231a",
+        "mutedText": "#72635a",
+        "primary": "#1f7a56",
+        "primaryText": "#ffffff",
+        "border": "#e2d9d4",
+        "chip": "#f2ece9",
+        "shadow": "0 16px 34px rgba(74, 51, 38, 0.14)"
+      },
+      "dark": {
+        "background": "#16110e",
+        "surface": "#221b16",
+        "text": "#f3ece8",
+        "mutedText": "#b7aba4",
+        "primary": "#60dcab",
+        "primaryText": "#16110e",
+        "border": "#40332b",
+        "chip": "#342923",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-cosmic-dust",
+    "name": "Cosmic Dust",
+    "description": "Cosmic purple accent over dusty space blues for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1120,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f1f8",
+        "surface": "#ffffff",
+        "text": "#181835",
+        "mutedText": "#545478",
+        "primary": "#962fbc",
+        "primaryText": "#ffffff",
+        "border": "#d2d2e5",
+        "chip": "#e7e7f3",
+        "shadow": "0 16px 34px rgba(35, 35, 77, 0.14)"
+      },
+      "dark": {
+        "background": "#0c0c17",
+        "surface": "#151523",
+        "text": "#e7e7f4",
+        "mutedText": "#9f9fbc",
+        "primary": "#bd64dd",
+        "primaryText": "#0c0c17",
+        "border": "#282843",
+        "chip": "#202037",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-canyon-rock",
+    "name": "Canyon Rock",
+    "description": "Canyon rock reds with rugged warmth for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1080,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f8f4f2",
+        "surface": "#ffffff",
+        "text": "#342218",
+        "mutedText": "#766156",
+        "primary": "#ab4d36",
+        "primaryText": "#ffffff",
+        "border": "#e4d8d3",
+        "chip": "#f3ebe8",
+        "shadow": "0 16px 34px rgba(76, 49, 36, 0.14)"
+      },
+      "dark": {
+        "background": "#17100d",
+        "surface": "#231a15",
+        "text": "#f3ebe7",
+        "mutedText": "#baa9a0",
+        "primary": "#d47e68",
+        "primaryText": "#17100d",
+        "border": "#423129",
+        "chip": "#362821",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-tropical-palm",
+    "name": "Tropical Palm",
+    "description": "Palm green accent over sunny sand neutrals for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1040,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f7f1",
+        "surface": "#ffffff",
+        "text": "#363116",
+        "mutedText": "#79724e",
+        "primary": "#1d7c33",
+        "primaryText": "#ffffff",
+        "border": "#e6e2d1",
+        "chip": "#f4f1e7",
+        "shadow": "0 16px 34px rgba(80, 72, 33, 0.14)"
+      },
+      "dark": {
+        "background": "#18160c",
+        "surface": "#242214",
+        "text": "#f4f2e6",
+        "mutedText": "#bfb99b",
+        "primary": "#5ede7c",
+        "primaryText": "#18160c",
+        "border": "#464025",
+        "chip": "#38341e",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-silver-lining",
+    "name": "Silver Lining",
+    "description": "Silver neutrals with a subtle blue accent for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 980,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f3f4f7",
+        "surface": "#ffffff",
+        "text": "#1e252f",
+        "mutedText": "#5e646e",
+        "primary": "#576a8e",
+        "primaryText": "#ffffff",
+        "border": "#d8dbdf",
+        "chip": "#eaedf0",
+        "shadow": "0 16px 34px rgba(44, 54, 68, 0.14)"
+      },
+      "dark": {
+        "background": "#0f1114",
+        "surface": "#191b1f",
+        "text": "#eaecf1",
+        "mutedText": "#a7acb4",
+        "primary": "#8395b9",
+        "primaryText": "#0f1114",
+        "border": "#30343b",
+        "chip": "#272a30",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-blush-peony",
+    "name": "Blush Peony",
+    "description": "Peony pink accent with blushing warm neutrals for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1100,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f3f0",
+        "surface": "#ffffff",
+        "text": "#372115",
+        "mutedText": "#835c49",
+        "primary": "#c32866",
+        "primaryText": "#ffffff",
+        "border": "#e8d7ce",
+        "chip": "#f5ebe6",
+        "shadow": "0 16px 34px rgba(81, 48, 31, 0.14)"
+      },
+      "dark": {
+        "background": "#190f0b",
+        "surface": "#261912",
+        "text": "#f4ebe6",
+        "mutedText": "#c4a697",
+        "primary": "#e46799",
+        "primaryText": "#190f0b",
+        "border": "#492f22",
+        "chip": "#3b261c",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-deep-space",
+    "name": "Deep Space",
+    "description": "Deep space blue-violet with cosmic depth for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1060,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f2f0f9",
+        "surface": "#ffffff",
+        "text": "#1b1537",
+        "mutedText": "#534983",
+        "primary": "#1e1ecc",
+        "primaryText": "#ffffff",
+        "border": "#d3cee8",
+        "chip": "#e8e6f5",
+        "shadow": "0 16px 34px rgba(39, 31, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#0d0b19",
+        "surface": "#151226",
+        "text": "#e8e6f4",
+        "mutedText": "#9e97c4",
+        "primary": "#7b7bef",
+        "primaryText": "#0d0b19",
+        "border": "#292249",
+        "chip": "#211c3b",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-kiwi-splash",
+    "name": "Kiwi Splash",
+    "description": "Kiwi green accent with a splash of freshness for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1020,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f8f4",
+        "surface": "#ffffff",
+        "text": "#183521",
+        "mutedText": "#547860",
+        "primary": "#41781c",
+        "primaryText": "#ffffff",
+        "border": "#d2e5d8",
+        "chip": "#e7f3eb",
+        "shadow": "0 16px 34px rgba(35, 77, 49, 0.14)"
+      },
+      "dark": {
+        "background": "#0c1710",
+        "surface": "#15231a",
+        "text": "#e7f4eb",
+        "mutedText": "#9fbca9",
+        "primary": "#91de5e",
+        "primaryText": "#0c1710",
+        "border": "#284331",
+        "chip": "#203728",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-brick-lane",
+    "name": "Brick Lane",
+    "description": "Brick red with an urban, crafted look for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1120,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f7f3f2",
+        "surface": "#ffffff",
+        "text": "#32201b",
+        "mutedText": "#70615c",
+        "primary": "#b8402e",
+        "primaryText": "#ffffff",
+        "border": "#e2d8d5",
+        "chip": "#f1ebe9",
+        "shadow": "0 16px 34px rgba(73, 47, 39, 0.14)"
+      },
+      "dark": {
+        "background": "#16100e",
+        "surface": "#211917",
+        "text": "#f2eae8",
+        "mutedText": "#b6a9a5",
+        "primary": "#dc7160",
+        "primaryText": "#16100e",
+        "border": "#3f302c",
+        "chip": "#332724",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-ocean-pearl",
+    "name": "Ocean Pearl",
+    "description": "Pearly ocean teal with soft luminous surfaces for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1080,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f7f9",
+        "surface": "#ffffff",
+        "text": "#162e36",
+        "mutedText": "#50707c",
+        "primary": "#24767f",
+        "primaryText": "#ffffff",
+        "border": "#d1e0e6",
+        "chip": "#e7f0f4",
+        "shadow": "0 16px 34px rgba(33, 67, 80, 0.14)"
+      },
+      "dark": {
+        "background": "#0c1518",
+        "surface": "#142024",
+        "text": "#e6f0f4",
+        "mutedText": "#9bb6bf",
+        "primary": "#64cdd8",
+        "primaryText": "#0c1518",
+        "border": "#253d46",
+        "chip": "#1e3138",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-grape-soda",
+    "name": "Grape Soda",
+    "description": "Fizzy grape purple with playful contrast for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1040,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f6f1f9",
+        "surface": "#ffffff",
+        "text": "#2a1537",
+        "mutedText": "#6b4e7e",
+        "primary": "#921ecc",
+        "primaryText": "#ffffff",
+        "border": "#ded0e7",
+        "chip": "#efe6f4",
+        "shadow": "0 16px 34px rgba(61, 31, 81, 0.14)"
+      },
+      "dark": {
+        "background": "#130b18",
+        "surface": "#1e1325",
+        "text": "#efe6f4",
+        "mutedText": "#b19ac1",
+        "primary": "#bf65ec",
+        "primaryText": "#130b18",
+        "border": "#392447",
+        "chip": "#2e1d39",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-wheat-field",
+    "name": "Wheat Field",
+    "description": "Golden wheat tones with rural calm for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 980,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f7f1",
+        "surface": "#ffffff",
+        "text": "#372e15",
+        "mutedText": "#7d704a",
+        "primary": "#886620",
+        "primaryText": "#ffffff",
+        "border": "#e7e1cf",
+        "chip": "#f4f0e6",
+        "shadow": "0 16px 34px rgba(81, 68, 31, 0.14)"
+      },
+      "dark": {
+        "background": "#19150b",
+        "surface": "#262113",
+        "text": "#f4f0e6",
+        "mutedText": "#c3b798",
+        "primary": "#deb35e",
+        "primaryText": "#19150b",
+        "border": "#483e23",
+        "chip": "#3a321d",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-neon-coral",
+    "name": "Neon Coral",
+    "description": "Neon coral accent over deep violet neutrals for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1100,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f4f1f8",
+        "surface": "#ffffff",
+        "text": "#211736",
+        "mutedText": "#5f527a",
+        "primary": "#ce1c09",
+        "primaryText": "#ffffff",
+        "border": "#d8d1e5",
+        "chip": "#ebe7f3",
+        "shadow": "0 16px 34px rgba(49, 34, 79, 0.14)"
+      },
+      "dark": {
+        "background": "#100c18",
+        "surface": "#191424",
+        "text": "#ebe6f4",
+        "mutedText": "#a89dbe",
+        "primary": "#fb5441",
+        "primaryText": "#100c18",
+        "border": "#312745",
+        "chip": "#271f37",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-alpine-lake",
+    "name": "Alpine Lake",
+    "description": "Alpine lake blue over fresh mountain greens for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1060,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "grid",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f8f7",
+        "surface": "#ffffff",
+        "text": "#183530",
+        "mutedText": "#547872",
+        "primary": "#19739a",
+        "primaryText": "#ffffff",
+        "border": "#d2e5e1",
+        "chip": "#e7f3f1",
+        "shadow": "0 16px 34px rgba(35, 77, 70, 0.14)"
+      },
+      "dark": {
+        "background": "#0c1715",
+        "surface": "#152321",
+        "text": "#e7f4f1",
+        "mutedText": "#9fbcb7",
+        "primary": "#54bce8",
+        "primaryText": "#0c1715",
+        "border": "#28433f",
+        "chip": "#203733",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-dusty-mauve",
+    "name": "Dusty Mauve",
+    "description": "Dusty mauve with a vintage, gentle mood for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 1020,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "mesh",
+      "hoverEffect": "lift"
+    },
+    "modes": {
+      "light": {
+        "background": "#f7f2f7",
+        "surface": "#ffffff",
+        "text": "#311c31",
+        "mutedText": "#6e5e6e",
+        "primary": "#9d4d83",
+        "primaryText": "#ffffff",
+        "border": "#e1d6e1",
+        "chip": "#f1e9f1",
+        "shadow": "0 16px 34px rgba(72, 40, 72, 0.14)"
+      },
+      "dark": {
+        "background": "#150e15",
+        "surface": "#211821",
+        "text": "#f2e9f2",
+        "mutedText": "#b4a7b4",
+        "primary": "#c379aa",
+        "primaryText": "#150e15",
+        "border": "#3e2d3e",
+        "chip": "#322432",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-fern-gully",
+    "name": "Fern Gully",
+    "description": "Lush fern green with rainforest depth for a portfolio.",
+    "layout": {
+      "style": "stacked",
+      "containerMaxWidth": 1120,
+      "imageShape": "circle"
+    },
+    "effects": {
+      "backgroundEffect": "aurora",
+      "hoverEffect": "pulse"
+    },
+    "modes": {
+      "light": {
+        "background": "#f1f8f2",
+        "surface": "#ffffff",
+        "text": "#18351d",
+        "mutedText": "#54785a",
+        "primary": "#297a2c",
+        "primaryText": "#ffffff",
+        "border": "#d2e5d5",
+        "chip": "#e7f3e9",
+        "shadow": "0 16px 34px rgba(35, 77, 42, 0.14)"
+      },
+      "dark": {
+        "background": "#0c170e",
+        "surface": "#152317",
+        "text": "#e7f4e9",
+        "mutedText": "#9fbca4",
+        "primary": "#6ad26d",
+        "primaryText": "#0c170e",
+        "border": "#28432c",
+        "chip": "#203724",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-inkwell-blue",
+    "name": "Inkwell Blue",
+    "description": "Inkwell blue with a classic editorial feel for a portfolio.",
+    "layout": {
+      "style": "grid",
+      "containerMaxWidth": 1080,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "spotlight",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f2f3f8",
+        "surface": "#ffffff",
+        "text": "#191f33",
+        "mutedText": "#585e74",
+        "primary": "#2d53be",
+        "primaryText": "#ffffff",
+        "border": "#d3d7e3",
+        "chip": "#e8eaf2",
+        "shadow": "0 16px 34px rgba(37, 46, 75, 0.14)"
+      },
+      "dark": {
+        "background": "#0d0f16",
+        "surface": "#161922",
+        "text": "#e7eaf3",
+        "mutedText": "#a2a7b9",
+        "primary": "#6b8ae1",
+        "primaryText": "#0d0f16",
+        "border": "#2a2f41",
+        "chip": "#222635",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-marigold-sun",
+    "name": "Marigold Sun",
+    "description": "Marigold orange-gold with radiant warmth for a portfolio.",
+    "layout": {
+      "style": "minimal",
+      "containerMaxWidth": 1040,
+      "imageShape": "square"
+    },
+    "effects": {
+      "backgroundEffect": "waves",
+      "hoverEffect": "outline"
+    },
+    "modes": {
+      "light": {
+        "background": "#f9f8f0",
+        "surface": "#ffffff",
+        "text": "#373215",
+        "mutedText": "#797044",
+        "primary": "#9b5e03",
+        "primaryText": "#ffffff",
+        "border": "#e8e4ce",
+        "chip": "#f5f2e6",
+        "shadow": "0 16px 34px rgba(81, 73, 31, 0.14)"
+      },
+      "dark": {
+        "background": "#19170b",
+        "surface": "#262312",
+        "text": "#f4f2e6",
+        "mutedText": "#c4bd97",
+        "primary": "#fbb141",
+        "primaryText": "#19170b",
+        "border": "#494222",
+        "chip": "#3b361c",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  },
+  {
+    "id": "portfolio-quartz-smoke",
+    "name": "Quartz Smoke",
+    "description": "Smoky quartz neutrals with a soft violet accent for a portfolio.",
+    "layout": {
+      "style": "glass",
+      "containerMaxWidth": 980,
+      "imageShape": "rounded"
+    },
+    "effects": {
+      "backgroundEffect": "stars",
+      "hoverEffect": "glow"
+    },
+    "modes": {
+      "light": {
+        "background": "#f5f3f7",
+        "surface": "#ffffff",
+        "text": "#261d2f",
+        "mutedText": "#665e6e",
+        "primary": "#955095",
+        "primaryText": "#ffffff",
+        "border": "#dbd7e0",
+        "chip": "#edeaf0",
+        "shadow": "0 16px 34px rgba(56, 43, 70, 0.14)"
+      },
+      "dark": {
+        "background": "#120f15",
+        "surface": "#1c191f",
+        "text": "#ede9f1",
+        "mutedText": "#ada7b4",
+        "primary": "#bf7dbf",
+        "primaryText": "#120f15",
+        "border": "#362f3c",
+        "chip": "#2b2631",
+        "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+      }
+    }
+  }
+]
