@@ -1,0 +1,38 @@
+{
+  "id": "job-sakura-bloom",
+  "name": "Sakura Bloom",
+  "description": "Soft cherry blossom pinks with gentle contrast for a job post.",
+  "layout": {
+    "style": "minimal",
+    "containerMaxWidth": 900,
+    "imageShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "spotlight",
+    "hoverEffect": "glow"
+  },
+  "modes": {
+    "light": {
+      "background": "#f9f1f3",
+      "surface": "#ffffff",
+      "text": "#371521",
+      "mutedText": "#814b5d",
+      "primary": "#c81e5c",
+      "primaryText": "#ffffff",
+      "border": "#e7cfd7",
+      "chip": "#f4e6eb",
+      "shadow": "0 16px 34px rgba(81, 31, 48, 0.14)"
+    },
+    "dark": {
+      "background": "#190b10",
+      "surface": "#261319",
+      "text": "#f4e6eb",
+      "mutedText": "#c398a6",
+      "primary": "#ea578d",
+      "primaryText": "#190b10",
+      "border": "#48232f",
+      "chip": "#3a1d26",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

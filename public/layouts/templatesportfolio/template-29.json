@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-crimson-ink",
+  "name": "Crimson Ink",
+  "description": "Bold crimson accent on ink-like neutrals for a portfolio.",
+  "layout": {
+    "style": "glass",
+    "containerMaxWidth": 1100,
+    "imageShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "aurora",
+    "hoverEffect": "outline"
+  },
+  "modes": {
+    "light": {
+      "background": "#f7f3f3",
+      "surface": "#ffffff",
+      "text": "#301c20",
+      "mutedText": "#6e5e61",
+      "primary": "#ce1c3a",
+      "primaryText": "#ffffff",
+      "border": "#e0d6d8",
+      "chip": "#f1eaeb",
+      "shadow": "0 16px 34px rgba(71, 42, 46, 0.14)"
+    },
+    "dark": {
+      "background": "#150f10",
+      "surface": "#201819",
+      "text": "#f1e9ea",
+      "mutedText": "#b4a7a9",
+      "primary": "#ed5e76",
+      "primaryText": "#150f10",
+      "border": "#3d2e31",
+      "chip": "#312527",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

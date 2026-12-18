@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-glacier-blue",
+  "name": "Glacier Blue",
+  "description": "Bright glacier blue on frosted surfaces for a portfolio.",
+  "layout": {
+    "style": "stacked",
+    "containerMaxWidth": 1040,
+    "imageShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "mesh",
+    "hoverEffect": "outline"
+  },
+  "modes": {
+    "light": {
+      "background": "#f1f6f9",
+      "surface": "#ffffff",
+      "text": "#152a37",
+      "mutedText": "#4b6b81",
+      "primary": "#14709f",
+      "primaryText": "#ffffff",
+      "border": "#cfdee7",
+      "chip": "#e6eff4",
+      "shadow": "0 16px 34px rgba(31, 61, 81, 0.14)"
+    },
+    "dark": {
+      "background": "#0b1319",
+      "surface": "#131e26",
+      "text": "#e6eff4",
+      "mutedText": "#98b2c3",
+      "primary": "#4fb9ee",
+      "primaryText": "#0b1319",
+      "border": "#233948",
+      "chip": "#1d2e3a",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

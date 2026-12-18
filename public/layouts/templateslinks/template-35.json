@@ -1,0 +1,38 @@
+{
+  "id": "olive-grove",
+  "name": "Olive Grove",
+  "description": "Earthy olive greens with natural calm for a profile links page.",
+  "layout": {
+    "style": "grid",
+    "containerMaxWidth": 520,
+    "avatarShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "aurora",
+    "hoverEffect": "glow"
+  },
+  "modes": {
+    "light": {
+      "background": "#f7f8f2",
+      "surface": "#ffffff",
+      "text": "#2e3319",
+      "mutedText": "#6f7458",
+      "primary": "#5e7529",
+      "primaryText": "#ffffff",
+      "border": "#e0e3d3",
+      "chip": "#f0f2e8",
+      "shadow": "0 16px 34px rgba(68, 75, 37, 0.14)"
+    },
+    "dark": {
+      "background": "#15160d",
+      "surface": "#202216",
+      "text": "#f1f3e7",
+      "mutedText": "#b4b9a2",
+      "primary": "#b2d06c",
+      "primaryText": "#15160d",
+      "border": "#3d412a",
+      "chip": "#313522",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

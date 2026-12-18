@@ -1,0 +1,38 @@
+{
+  "id": "job-orchid-garden",
+  "name": "Orchid Garden",
+  "description": "Orchid magenta with floral softness for a job post.",
+  "layout": {
+    "style": "minimal",
+    "containerMaxWidth": 920,
+    "imageShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "spotlight",
+    "hoverEffect": "pulse"
+  },
+  "modes": {
+    "light": {
+      "background": "#f8f1f9",
+      "surface": "#ffffff",
+      "text": "#341636",
+      "mutedText": "#79507c",
+      "primary": "#af2cab",
+      "primaryText": "#ffffff",
+      "border": "#e5d1e6",
+      "chip": "#f3e7f4",
+      "shadow": "0 16px 34px rgba(77, 33, 80, 0.14)"
+    },
+    "dark": {
+      "background": "#170c18",
+      "surface": "#231424",
+      "text": "#f3e6f4",
+      "mutedText": "#bd9bbf",
+      "primary": "#dc60d8",
+      "primaryText": "#170c18",
+      "border": "#432546",
+      "chip": "#371e38",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

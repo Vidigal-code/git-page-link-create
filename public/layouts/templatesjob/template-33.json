@@ -1,0 +1,38 @@
+{
+  "id": "job-deep-plum",
+  "name": "Deep Plum",
+  "description": "Rich plum purple with velvet depth for a job post.",
+  "layout": {
+    "style": "glass",
+    "containerMaxWidth": 960,
+    "imageShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "grid",
+    "hoverEffect": "pulse"
+  },
+  "modes": {
+    "light": {
+      "background": "#f7f1f8",
+      "surface": "#ffffff",
+      "text": "#2f1835",
+      "mutedText": "#715478",
+      "primary": "#a238b2",
+      "primaryText": "#ffffff",
+      "border": "#e1d2e5",
+      "chip": "#f1e7f3",
+      "shadow": "0 16px 34px rgba(69, 35, 77, 0.14)"
+    },
+    "dark": {
+      "background": "#150c17",
+      "surface": "#201523",
+      "text": "#f1e7f4",
+      "mutedText": "#b69fbc",
+      "primary": "#c668d4",
+      "primaryText": "#150c17",
+      "border": "#3e2843",
+      "chip": "#322037",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

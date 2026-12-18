@@ -1,0 +1,38 @@
+{
+  "id": "lavender-mist",
+  "name": "Lavender Mist",
+  "description": "Light lavender tones with a dreamy mood for a profile links page.",
+  "layout": {
+    "style": "stacked",
+    "containerMaxWidth": 680,
+    "avatarShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "stars",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f4f1f9",
+      "surface": "#ffffff",
+      "text": "#221636",
+      "mutedText": "#60507c",
+      "primary": "#6c31b9",
+      "primaryText": "#ffffff",
+      "border": "#d8d1e6",
+      "chip": "#ebe7f4",
+      "shadow": "0 16px 34px rgba(50, 33, 80, 0.14)"
+    },
+    "dark": {
+      "background": "#100c18",
+      "surface": "#1a1424",
+      "text": "#ebe6f4",
+      "mutedText": "#a99bbf",
+      "primary": "#a173de",
+      "primaryText": "#100c18",
+      "border": "#312546",
+      "chip": "#281e38",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

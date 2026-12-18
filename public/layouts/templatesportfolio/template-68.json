@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-obsidian-gold",
+  "name": "Obsidian Gold",
+  "description": "Obsidian neutrals with a refined gold accent for a portfolio.",
+  "layout": {
+    "style": "minimal",
+    "containerMaxWidth": 1080,
+    "imageShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "stars",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f3f3f7",
+      "surface": "#ffffff",
+      "text": "#1d1d2f",
+      "mutedText": "#5e5e6e",
+      "primary": "#81620e",
+      "primaryText": "#ffffff",
+      "border": "#d7d7e0",
+      "chip": "#eaeaf0",
+      "shadow": "0 16px 34px rgba(43, 43, 70, 0.14)"
+    },
+    "dark": {
+      "background": "#0f0f15",
+      "surface": "#19191f",
+      "text": "#e9e9f1",
+      "mutedText": "#a7a7b4",
+      "primary": "#efc44d",
+      "primaryText": "#0f0f15",
+      "border": "#2f2f3c",
+      "chip": "#262631",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

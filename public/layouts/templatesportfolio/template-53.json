@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-neon-grape",
+  "name": "Neon Grape",
+  "description": "Electric grape purple with a night club vibe for a portfolio.",
+  "layout": {
+    "style": "glass",
+    "containerMaxWidth": 1120,
+    "imageShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "aurora",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f5f1f9",
+      "surface": "#ffffff",
+      "text": "#261537",
+      "mutedText": "#664b81",
+      "primary": "#8a0edd",
+      "primaryText": "#ffffff",
+      "border": "#dbcfe7",
+      "chip": "#ede6f4",
+      "shadow": "0 16px 34px rgba(56, 31, 81, 0.14)"
+    },
+    "dark": {
+      "background": "#120b19",
+      "surface": "#1c1326",
+      "text": "#ede6f4",
+      "mutedText": "#ad98c3",
+      "primary": "#bc62f8",
+      "primaryText": "#120b19",
+      "border": "#362348",
+      "chip": "#2b1d3a",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

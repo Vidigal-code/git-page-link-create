@@ -1,0 +1,38 @@
+{
+  "id": "cobalt-wave",
+  "name": "Cobalt Wave",
+  "description": "Vivid cobalt blue with energetic contrast for a profile links page.",
+  "layout": {
+    "style": "glass",
+    "containerMaxWidth": 640,
+    "avatarShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "waves",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f1f3f9",
+      "surface": "#ffffff",
+      "text": "#152137",
+      "mutedText": "#4e5e7e",
+      "primary": "#134ed8",
+      "primaryText": "#ffffff",
+      "border": "#d0d7e7",
+      "chip": "#e6ebf4",
+      "shadow": "0 16px 34px rgba(31, 48, 81, 0.14)"
+    },
+    "dark": {
+      "background": "#0b1018",
+      "surface": "#131925",
+      "text": "#e6ebf4",
+      "mutedText": "#9aa7c1",
+      "primary": "#5c8af5",
+      "primaryText": "#0b1018",
+      "border": "#243047",
+      "chip": "#1d2739",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

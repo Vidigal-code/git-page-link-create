@@ -1,0 +1,38 @@
+{
+  "id": "storm-cloud",
+  "name": "Storm Cloud",
+  "description": "Moody storm greys with a cool blue accent for a profile links page.",
+  "layout": {
+    "style": "stacked",
+    "containerMaxWidth": 760,
+    "avatarShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "mesh",
+    "hoverEffect": "glow"
+  },
+  "modes": {
+    "light": {
+      "background": "#f2f3f8",
+      "surface": "#ffffff",
+      "text": "#1a2132",
+      "mutedText": "#5a6072",
+      "primary": "#4b5fa0",
+      "primaryText": "#ffffff",
+      "border": "#d4d8e2",
+      "chip": "#e9ebf2",
+      "shadow": "0 16px 34px rgba(38, 48, 74, 0.14)"
+    },
+    "dark": {
+      "background": "#0e1016",
+      "surface": "#161922",
+      "text": "#e8ebf3",
+      "mutedText": "#a4a9b7",
+      "primary": "#7b8dc6",
+      "primaryText": "#0e1016",
+      "border": "#2b3140",
+      "chip": "#232734",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

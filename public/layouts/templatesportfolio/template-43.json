@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-aqua-marine",
+  "name": "Aqua Marine",
+  "description": "Clear aquamarine with tropical freshness for a portfolio.",
+  "layout": {
+    "style": "grid",
+    "containerMaxWidth": 1100,
+    "imageShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "waves",
+    "hoverEffect": "pulse"
+  },
+  "modes": {
+    "light": {
+      "background": "#f1f8f9",
+      "surface": "#ffffff",
+      "text": "#153537",
+      "mutedText": "#4c787b",
+      "primary": "#0d7770",
+      "primaryText": "#ffffff",
+      "border": "#d0e5e7",
+      "chip": "#e6f3f4",
+      "shadow": "0 16px 34px rgba(31, 77, 81, 0.14)"
+    },
+    "dark": {
+      "background": "#0b1718",
+      "surface": "#132425",
+      "text": "#e6f3f4",
+      "mutedText": "#9abec1",
+      "primary": "#4defe5",
+      "primaryText": "#0b1718",
+      "border": "#244447",
+      "chip": "#1d3739",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

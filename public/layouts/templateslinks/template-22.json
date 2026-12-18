@@ -1,0 +1,38 @@
+{
+  "id": "arctic-mint",
+  "name": "Arctic Mint",
+  "description": "Fresh mint highlights on icy neutrals for a profile links page.",
+  "layout": {
+    "style": "stacked",
+    "containerMaxWidth": 720,
+    "avatarShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "mesh",
+    "hoverEffect": "pulse"
+  },
+  "modes": {
+    "light": {
+      "background": "#f1f8f8",
+      "surface": "#ffffff",
+      "text": "#183535",
+      "mutedText": "#547878",
+      "primary": "#1d7c5f",
+      "primaryText": "#ffffff",
+      "border": "#d2e5e5",
+      "chip": "#e7f3f3",
+      "shadow": "0 16px 34px rgba(35, 77, 77, 0.14)"
+    },
+    "dark": {
+      "background": "#0c1717",
+      "surface": "#152323",
+      "text": "#e7f4f4",
+      "mutedText": "#9fbcbc",
+      "primary": "#5edeb8",
+      "primaryText": "#0c1717",
+      "border": "#284343",
+      "chip": "#203737",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

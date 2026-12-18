@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-saffron-spice",
+  "name": "Saffron Spice",
+  "description": "Saffron gold with spicy, warm neutrals for a portfolio.",
+  "layout": {
+    "style": "stacked",
+    "containerMaxWidth": 1020,
+    "imageShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "spotlight",
+    "hoverEffect": "outline"
+  },
+  "modes": {
+    "light": {
+      "background": "#f9f3f1",
+      "surface": "#ffffff",
+      "text": "#361f16",
+      "mutedText": "#7c5c50",
+      "primary": "#935f06",
+      "primaryText": "#ffffff",
+      "border": "#e6d6d1",
+      "chip": "#f4eae7",
+      "shadow": "0 16px 34px rgba(80, 45, 33, 0.14)"
+    },
+    "dark": {
+      "background": "#180f0c",
+      "surface": "#241814",
+      "text": "#f4eae6",
+      "mutedText": "#bfa59b",
+      "primary": "#fbb741",
+      "primaryText": "#180f0c",
+      "border": "#462e25",
+      "chip": "#38251e",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

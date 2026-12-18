@@ -1,0 +1,38 @@
+{
+  "id": "job-terracotta-clay",
+  "name": "Terracotta Clay",
+  "description": "Handmade terracotta with earthy warmth for a job post.",
+  "layout": {
+    "style": "minimal",
+    "containerMaxWidth": 900,
+    "imageShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "mesh",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f8f4f1",
+      "surface": "#ffffff",
+      "text": "#362217",
+      "mutedText": "#7a6152",
+      "primary": "#ab5130",
+      "primaryText": "#ffffff",
+      "border": "#e5d9d1",
+      "chip": "#f3ece7",
+      "shadow": "0 16px 34px rgba(79, 50, 34, 0.14)"
+    },
+    "dark": {
+      "background": "#18100c",
+      "surface": "#241a14",
+      "text": "#f4ebe6",
+      "mutedText": "#bea99d",
+      "primary": "#d88364",
+      "primaryText": "#18100c",
+      "border": "#453227",
+      "chip": "#37281f",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

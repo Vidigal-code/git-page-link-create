@@ -1,0 +1,38 @@
+{
+  "id": "job-mocha-latte",
+  "name": "Mocha Latte",
+  "description": "Coffee browns with creamy, cozy surfaces for a job post.",
+  "layout": {
+    "style": "stacked",
+    "containerMaxWidth": 880,
+    "imageShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "spotlight",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f8f5f2",
+      "surface": "#ffffff",
+      "text": "#342518",
+      "mutedText": "#766556",
+      "primary": "#91603b",
+      "primaryText": "#ffffff",
+      "border": "#e4dbd3",
+      "chip": "#f3ede8",
+      "shadow": "0 16px 34px rgba(76, 55, 36, 0.14)"
+    },
+    "dark": {
+      "background": "#17120d",
+      "surface": "#231c15",
+      "text": "#f3ede7",
+      "mutedText": "#baada0",
+      "primary": "#cb9872",
+      "primaryText": "#17120d",
+      "border": "#423529",
+      "chip": "#362b21",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

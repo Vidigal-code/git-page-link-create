@@ -1,0 +1,38 @@
+{
+  "id": "burgundy-velvet",
+  "name": "Burgundy Velvet",
+  "description": "Luxurious burgundy with velvet shadows for a profile links page.",
+  "layout": {
+    "style": "minimal",
+    "containerMaxWidth": 640,
+    "avatarShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "stars",
+    "hoverEffect": "outline"
+  },
+  "modes": {
+    "light": {
+      "background": "#f8f2f3",
+      "surface": "#ffffff",
+      "text": "#321a21",
+      "mutedText": "#725a60",
+      "primary": "#b9315f",
+      "primaryText": "#ffffff",
+      "border": "#e2d4d8",
+      "chip": "#f2e9eb",
+      "shadow": "0 16px 34px rgba(74, 38, 48, 0.14)"
+    },
+    "dark": {
+      "background": "#160e10",
+      "surface": "#221619",
+      "text": "#f3e8eb",
+      "mutedText": "#b7a4a9",
+      "primary": "#dc6a90",
+      "primaryText": "#160e10",
+      "border": "#402b31",
+      "chip": "#342327",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

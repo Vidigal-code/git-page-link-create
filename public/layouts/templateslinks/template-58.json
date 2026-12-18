@@ -1,0 +1,38 @@
+{
+  "id": "sapphire-crown",
+  "name": "Sapphire Crown",
+  "description": "Regal sapphire blue with strong presence for a profile links page.",
+  "layout": {
+    "style": "stacked",
+    "containerMaxWidth": 640,
+    "avatarShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "mesh",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f1f2f9",
+      "surface": "#ffffff",
+      "text": "#151a37",
+      "mutedText": "#4b5381",
+      "primary": "#1a38d1",
+      "primaryText": "#ffffff",
+      "border": "#cfd2e7",
+      "chip": "#e6e8f4",
+      "shadow": "0 16px 34px rgba(31, 38, 81, 0.14)"
+    },
+    "dark": {
+      "background": "#0b0d19",
+      "surface": "#131526",
+      "text": "#e6e8f4",
+      "mutedText": "#989ec3",
+      "primary": "#6a81f0",
+      "primaryText": "#0b0d19",
+      "border": "#232848",
+      "chip": "#1d213a",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

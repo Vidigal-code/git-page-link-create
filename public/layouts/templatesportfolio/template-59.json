@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-apricot-cream",
+  "name": "Apricot Cream",
+  "description": "Apricot accent with soft cream backgrounds for a portfolio.",
+  "layout": {
+    "style": "grid",
+    "containerMaxWidth": 1020,
+    "imageShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "aurora",
+    "hoverEffect": "pulse"
+  },
+  "modes": {
+    "light": {
+      "background": "#faf6ef",
+      "surface": "#ffffff",
+      "text": "#372b15",
+      "mutedText": "#866b3c",
+      "primary": "#a05c0e",
+      "primaryText": "#ffffff",
+      "border": "#ece0cb",
+      "chip": "#f6f0e4",
+      "shadow": "0 16px 34px rgba(81, 63, 31, 0.14)"
+    },
+    "dark": {
+      "background": "#1b1409",
+      "surface": "#291f0f",
+      "text": "#f4efe6",
+      "mutedText": "#ccb68e",
+      "primary": "#f3a449",
+      "primaryText": "#1b1409",
+      "border": "#4e3c1d",
+      "chip": "#3f3117",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

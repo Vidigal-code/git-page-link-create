@@ -1,0 +1,38 @@
+{
+  "id": "job-desert-dune",
+  "name": "Desert Dune",
+  "description": "Sandy neutrals with a burnt orange accent for a job post.",
+  "layout": {
+    "style": "glass",
+    "containerMaxWidth": 1000,
+    "imageShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "waves",
+    "hoverEffect": "glow"
+  },
+  "modes": {
+    "light": {
+      "background": "#f9f6f1",
+      "surface": "#ffffff",
+      "text": "#372a15",
+      "mutedText": "#7e6b4e",
+      "primary": "#9c5c1c",
+      "primaryText": "#ffffff",
+      "border": "#e7ded0",
+      "chip": "#f4efe6",
+      "shadow": "0 16px 34px rgba(81, 61, 31, 0.14)"
+    },
+    "dark": {
+      "background": "#18130b",
+      "surface": "#251e13",
+      "text": "#f4efe6",
+      "mutedText": "#c1b19a",
+      "primary": "#e69e56",
+      "primaryText": "#18130b",
+      "border": "#473924",
+      "chip": "#392e1d",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

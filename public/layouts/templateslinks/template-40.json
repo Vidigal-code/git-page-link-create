@@ -1,0 +1,38 @@
+{
+  "id": "charcoal-ember",
+  "name": "Charcoal Ember",
+  "description": "Charcoal neutrals lit by an ember accent for a profile links page.",
+  "layout": {
+    "style": "minimal",
+    "containerMaxWidth": 680,
+    "avatarShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "mesh",
+    "hoverEffect": "glow"
+  },
+  "modes": {
+    "light": {
+      "background": "#f6f4f3",
+      "surface": "#ffffff",
+      "text": "#2e251f",
+      "mutedText": "#6e645e",
+      "primary": "#c7360a",
+      "primaryText": "#ffffff",
+      "border": "#dedbd8",
+      "chip": "#f0edeb",
+      "shadow": "0 16px 34px rgba(67, 54, 45, 0.14)"
+    },
+    "dark": {
+      "background": "#141110",
+      "surface": "#1e1c1a",
+      "text": "#f0edea",
+      "mutedText": "#b4aca7",
+      "primary": "#f96e43",
+      "primaryText": "#141110",
+      "border": "#3a3531",
+      "chip": "#2f2b28",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

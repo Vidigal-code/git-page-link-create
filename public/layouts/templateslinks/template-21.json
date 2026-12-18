@@ -1,0 +1,38 @@
+{
+  "id": "coral-reef",
+  "name": "Coral Reef",
+  "description": "Warm coral accents over calm sea tones for a profile links page.",
+  "layout": {
+    "style": "glass",
+    "containerMaxWidth": 520,
+    "avatarShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "grid",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f1f7f9",
+      "surface": "#ffffff",
+      "text": "#163136",
+      "mutedText": "#50757c",
+      "primary": "#c83814",
+      "primaryText": "#ffffff",
+      "border": "#d1e2e6",
+      "chip": "#e7f1f4",
+      "shadow": "0 16px 34px rgba(33, 72, 80, 0.14)"
+    },
+    "dark": {
+      "background": "#0c1618",
+      "surface": "#142224",
+      "text": "#e6f2f4",
+      "mutedText": "#9bb9bf",
+      "primary": "#f27454",
+      "primaryText": "#0c1618",
+      "border": "#254046",
+      "chip": "#1e3438",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}
