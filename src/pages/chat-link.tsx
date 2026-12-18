@@ -279,6 +279,8 @@ export default function ChatLinkPage() {
                                     label={t('chatLink.messageLabel')}
                                     value={message}
                                     onChange={setMessage}
+                                    onSubmit={handleSend}
+                                    autoFocus={composerVersion > 0}
                                 />
                                 <div style={{ display: 'flex', alignItems: 'flex-end' }}>
                                     <Button onClick={handleSend} disabled={!canSend}>

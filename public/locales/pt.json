@@ -107,7 +107,7 @@
         "nameLabel": "Seu nome",
         "namePlaceholder": "Ex: Kauan Vidigal",
         "messageLabel": "Mensagem",
-        "richTextHelp": "Selecione o texto e use a barra acima para aplicar negrito, itálico, fonte, tamanho, cor, alinhamento, listas e títulos.",
+        "richTextHelp": "Selecione o texto e use a barra acima para aplicar negrito, itálico, fonte, tamanho, cor, alinhamento, listas e títulos. Pressione Enter para enviar e Shift+Enter para uma nova linha.",
         "send": "Enviar",
         "reply": "Responder",
         "replyingTo": "Respondendo a",

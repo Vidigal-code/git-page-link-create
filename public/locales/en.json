@@ -107,7 +107,7 @@
         "nameLabel": "Your name",
         "namePlaceholder": "e.g., Kauan Vidigal",
         "messageLabel": "Message",
-        "richTextHelp": "Select text and use the toolbar above to apply bold, italic, font, size, color, alignment, lists and headings.",
+        "richTextHelp": "Select text and use the toolbar above to apply bold, italic, font, size, color, alignment, lists and headings. Press Enter to send and Shift+Enter for a new line.",
         "send": "Send",
         "reply": "Reply",
         "replyingTo": "Replying to",
