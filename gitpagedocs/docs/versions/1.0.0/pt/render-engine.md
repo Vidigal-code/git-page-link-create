@@ -10,7 +10,7 @@ Falhas possíveis: token malformado, tipo não reconhecido, arquivo inválido, U
 
 Markdown e DOCX convertido passam por uma política compartilhada de sanitize-html antes da inserção de HTML. Marcações ativas e esquemas de URL inseguros são removidos, preservando a formatação de documento suportada. HTML bruto continua em um iframe com sandbox, scripts permitidos e sem `allow-same-origin`; ele não consegue ler o DOM da página principal nem seu armazenamento de mesma origem. Esse isolamento pode impedir HTML que espera acessar a página hospedeira. Recursos remotos ainda dependem de disponibilidade de rede e CORS, e a compressão não criptografa o conteúdo compartilhado.
 
-Links aceitam os esquemas HTTP, HTTPS, mailto e tel, além de URLs relativas. Imagens preservam fontes HTTP/HTTPS e relativas; imagens data inline ficam limitadas a PNG, JPEG, GIF, WebP, AVIF e BMP em base64. Imagens data de SVG e HTML são removidas. As prévias de templates são exibidas em um sandbox que não executa scripts, então o botão de tema só funciona na página gerada.
+Links aceitam os esquemas HTTP, HTTPS, mailto e tel, além de URLs relativas. Imagens preservam fontes HTTP/HTTPS e relativas; imagens data inline ficam limitadas a PNG, JPEG, GIF, WebP, AVIF e BMP em base64. Imagens data de SVG e HTML são removidas. As prévias de templates também usam sandbox sem acesso de mesma origem.
 
 ## Navegação e prévias de mídia acessíveis
 

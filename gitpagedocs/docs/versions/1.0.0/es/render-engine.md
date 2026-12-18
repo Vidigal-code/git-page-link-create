@@ -10,7 +10,7 @@ Fallos: tokens malformados, tipos desconocidos, archivos inválidos, URLs largas
 
 Markdown y DOCX convertido pasan por una política compartida de sanitize-html antes de insertar HTML. Se eliminan el marcado activo y los esquemas de URL inseguros, conservando el formato de documento admitido. El HTML sin procesar sigue en un iframe con sandbox, scripts permitidos y sin `allow-same-origin`; no puede leer el DOM de la página principal ni su almacenamiento del mismo origen. Este aislamiento puede impedir HTML que espera acceder a la página anfitriona. Los recursos remotos siguen dependiendo de la disponibilidad de red y CORS, y la compresión no cifra el contenido compartido.
 
-Los enlaces admiten los esquemas HTTP, HTTPS, mailto y tel, además de URLs relativas. Las imágenes conservan fuentes HTTP/HTTPS y relativas; las imágenes data inline se limitan a PNG, JPEG, GIF, WebP, AVIF y BMP en base64. Se eliminan imágenes data de SVG y HTML. Las vistas previas de plantillas se muestran en un sandbox que no ejecuta scripts, por lo que su botón de tema solo funciona en la página generada.
+Los enlaces admiten los esquemas HTTP, HTTPS, mailto y tel, además de URLs relativas. Las imágenes conservan fuentes HTTP/HTTPS y relativas; las imágenes data inline se limitan a PNG, JPEG, GIF, WebP, AVIF y BMP en base64. Se eliminan imágenes data de SVG y HTML. Las vistas previas de plantillas también usan sandbox sin acceso del mismo origen.
 
 ## Navegación y vistas previas accesibles
 
