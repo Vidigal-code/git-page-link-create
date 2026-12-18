@@ -2,7 +2,7 @@
 
 This folder contains JSON templates used by the custom links page (`/create-links`).
 
-Current pack size: **70 templates** (`template-01.json` to `template-70.json`). The loader reads exactly `TEMPLATE_PACK_SIZE` files (`src/shared/lib/templateLoader.ts`), so update that constant when adding one.
+Current pack size: **120 templates** (`template-01.json` to `template-120.json`). The loader reads exactly `TEMPLATE_PACK_SIZE` files (`src/shared/lib/templateLoader.ts`), so update that constant when adding one.
 
 ## Goal
 

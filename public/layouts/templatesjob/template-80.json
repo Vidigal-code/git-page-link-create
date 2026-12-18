@@ -1,0 +1,38 @@
+{
+  "id": "job-cotton-candy",
+  "name": "Cotton Candy",
+  "description": "Candy pink accent over soft sky neutrals for a job post.",
+  "layout": {
+    "style": "glass",
+    "containerMaxWidth": 940,
+    "imageShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "mesh",
+    "hoverEffect": "pulse"
+  },
+  "modes": {
+    "light": {
+      "background": "#f0f6fa",
+      "surface": "#ffffff",
+      "text": "#152c37",
+      "mutedText": "#457187",
+      "primary": "#c11aa5",
+      "primaryText": "#ffffff",
+      "border": "#cde0ea",
+      "chip": "#e5f0f5",
+      "shadow": "0 16px 34px rgba(31, 65, 81, 0.14)"
+    },
+    "dark": {
+      "background": "#0a141a",
+      "surface": "#112027",
+      "text": "#e6f0f4",
+      "mutedText": "#93b6c8",
+      "primary": "#ed5ad4",
+      "primaryText": "#0a141a",
+      "border": "#203d4b",
+      "chip": "#1a313d",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-ocean-pearl",
+  "name": "Ocean Pearl",
+  "description": "Pearly ocean teal with soft luminous surfaces for a portfolio.",
+  "layout": {
+    "style": "minimal",
+    "containerMaxWidth": 1080,
+    "imageShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "aurora",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f1f7f9",
+      "surface": "#ffffff",
+      "text": "#162e36",
+      "mutedText": "#50707c",
+      "primary": "#24767f",
+      "primaryText": "#ffffff",
+      "border": "#d1e0e6",
+      "chip": "#e7f0f4",
+      "shadow": "0 16px 34px rgba(33, 67, 80, 0.14)"
+    },
+    "dark": {
+      "background": "#0c1518",
+      "surface": "#142024",
+      "text": "#e6f0f4",
+      "mutedText": "#9bb6bf",
+      "primary": "#64cdd8",
+      "primaryText": "#0c1518",
+      "border": "#253d46",
+      "chip": "#1e3138",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+    "id": "emerald-dark",
+    "name": "Emerald Dark",
+    "author": "Kauan Vidigal",
+    "version": "1.0.0",
+    "mode": "dark",
+    "supportsLightAndDarkModes": true,
+    "colors": {
+        "background": "#0A1411",
+        "primary": "#58E4A3",
+        "secondary": "#68CADE",
+        "text": "#E3EDEA",
+        "textSecondary": "#A3C2B8",
+        "cardBackground": "#15231E",
+        "cardBorder": "#2D4D43",
+        "error": "#F76E85",
+        "success": "#47D7A2"
+    },
+    "typography": {
+        "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": {
+            "small": "0.875rem",
+            "base": "1rem",
+            "medium": "1.125rem",
+            "large": "1.25rem",
+            "xlarge": "2rem"
+        }
+    },
+    "components": {
+        "header": {
+            "height": "80px",
+            "backgroundColor": "#0E1B16",
+            "borderBottom": "1px solid #2D4D43"
+        },
+        "footer": {
+            "height": "60px",
+            "backgroundColor": "#0E1B16",
+            "borderTop": "1px solid #2D4D43"
+        },
+        "card": {
+            "borderRadius": "16px",
+            "padding": "24px",
+            "boxShadow": "0 18px 60px rgba(0, 0, 0, 0.45)"
+        },
+        "button": {
+            "borderRadius": "12px",
+            "padding": "10px 18px",
+            "border": "1px solid #2D4D43",
+            "hoverGlow": "0 0 0 3px rgba(88, 228, 163, 0.18)"
+        },
+        "select": {
+            "borderRadius": "12px",
+            "padding": "10px 40px 10px 16px",
+            "border": "1px solid #2D4D43",
+            "backgroundColor": "#13201C",
+            "textAlign": "center",
+            "iconColor": "#68CADE",
+            "hoverBorderColor": "rgba(104, 202, 222, 0.7)",
+            "focusBorderColor": "rgba(88, 228, 163, 0.8)",
+            "focusGlow": "0 0 0 4px rgba(88, 228, 163, 0.18)"
+        },
+        "checkbox": {
+            "width": "20px",
+            "height": "20px",
+            "accentColor": "#58E4A3",
+            "borderColor": "#406D5E",
+            "hoverBorderColor": "rgba(104, 202, 222, 0.7)",
+            "checkMarkColor": "#0A1411",
+            "borderRadius": "6px"
+        },
+        "headerControls": {
+            "common": {
+                "height": "42px",
+                "padding": "0 16px",
+                "borderRadius": "12px",
+                "border": "1px solid #2D4D43",
+                "backgroundColor": "#13201C",
+                "fontSize": "0.9rem",
+                "fontWeight": "600",
+                "hoverBorderColor": "rgba(104, 202, 222, 0.7)",
+                "focusBorderColor": "rgba(88, 228, 163, 0.8)"
+            },
+            "homeButton": {
+                "width": "80px"
+            },
+            "createButton": {
+                "width": "80px"
+            },
+            "languageSelect": {
+                "width": "130px"
+            },
+            "themeSelect": {
+                "width": "170px"
+            },
+            "modeToggle": {
+                "width": "42px"
+            }
+        }
+    },
+    "animations": {
+        "enableTypingEffect": false,
+        "enableGlow": true,
+        "transitionDuration": "0.22s"
+    }
+}

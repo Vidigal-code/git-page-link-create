@@ -1,0 +1,38 @@
+{
+  "id": "job-violet-storm",
+  "name": "Violet Storm",
+  "description": "Violet lightning over stormy blue-greys for a job post.",
+  "layout": {
+    "style": "grid",
+    "containerMaxWidth": 920,
+    "imageShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "mesh",
+    "hoverEffect": "glow"
+  },
+  "modes": {
+    "light": {
+      "background": "#f2f3f8",
+      "surface": "#ffffff",
+      "text": "#181e34",
+      "mutedText": "#565c76",
+      "primary": "#5526c5",
+      "primaryText": "#ffffff",
+      "border": "#d3d6e4",
+      "chip": "#e8eaf3",
+      "shadow": "0 16px 34px rgba(36, 44, 76, 0.14)"
+    },
+    "dark": {
+      "background": "#0d0f17",
+      "surface": "#151823",
+      "text": "#e7eaf3",
+      "mutedText": "#a0a6ba",
+      "primary": "#9c7bea",
+      "primaryText": "#0d0f17",
+      "border": "#292e42",
+      "chip": "#212536",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

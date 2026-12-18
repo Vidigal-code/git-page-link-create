@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-cosmic-dust",
+  "name": "Cosmic Dust",
+  "description": "Cosmic purple accent over dusty space blues for a portfolio.",
+  "layout": {
+    "style": "minimal",
+    "containerMaxWidth": 1120,
+    "imageShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "grid",
+    "hoverEffect": "outline"
+  },
+  "modes": {
+    "light": {
+      "background": "#f1f1f8",
+      "surface": "#ffffff",
+      "text": "#181835",
+      "mutedText": "#545478",
+      "primary": "#962fbc",
+      "primaryText": "#ffffff",
+      "border": "#d2d2e5",
+      "chip": "#e7e7f3",
+      "shadow": "0 16px 34px rgba(35, 35, 77, 0.14)"
+    },
+    "dark": {
+      "background": "#0c0c17",
+      "surface": "#151523",
+      "text": "#e7e7f4",
+      "mutedText": "#9f9fbc",
+      "primary": "#bd64dd",
+      "primaryText": "#0c0c17",
+      "border": "#282843",
+      "chip": "#202037",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

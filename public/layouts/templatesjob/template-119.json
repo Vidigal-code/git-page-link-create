@@ -1,0 +1,38 @@
+{
+  "id": "job-marigold-sun",
+  "name": "Marigold Sun",
+  "description": "Marigold orange-gold with radiant warmth for a job post.",
+  "layout": {
+    "style": "minimal",
+    "containerMaxWidth": 920,
+    "imageShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "waves",
+    "hoverEffect": "outline"
+  },
+  "modes": {
+    "light": {
+      "background": "#f9f8f0",
+      "surface": "#ffffff",
+      "text": "#373215",
+      "mutedText": "#797044",
+      "primary": "#9b5e03",
+      "primaryText": "#ffffff",
+      "border": "#e8e4ce",
+      "chip": "#f5f2e6",
+      "shadow": "0 16px 34px rgba(81, 73, 31, 0.14)"
+    },
+    "dark": {
+      "background": "#19170b",
+      "surface": "#262312",
+      "text": "#f4f2e6",
+      "mutedText": "#c4bd97",
+      "primary": "#fbb141",
+      "primaryText": "#19170b",
+      "border": "#494222",
+      "chip": "#3b361c",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

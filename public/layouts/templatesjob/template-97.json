@@ -1,0 +1,38 @@
+{
+  "id": "job-northern-pine",
+  "name": "Northern Pine",
+  "description": "Northern pine green over cold lake neutrals for a job post.",
+  "layout": {
+    "style": "stacked",
+    "containerMaxWidth": 960,
+    "imageShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "grid",
+    "hoverEffect": "outline"
+  },
+  "modes": {
+    "light": {
+      "background": "#f2f7f8",
+      "surface": "#ffffff",
+      "text": "#182f34",
+      "mutedText": "#567176",
+      "primary": "#297a5f",
+      "primaryText": "#ffffff",
+      "border": "#d3e1e4",
+      "chip": "#e8f1f3",
+      "shadow": "0 16px 34px rgba(36, 70, 76, 0.14)"
+    },
+    "dark": {
+      "background": "#0d1517",
+      "surface": "#152123",
+      "text": "#e7f1f3",
+      "mutedText": "#a0b6ba",
+      "primary": "#6ad2b0",
+      "primaryText": "#0d1517",
+      "border": "#293e42",
+      "chip": "#213236",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

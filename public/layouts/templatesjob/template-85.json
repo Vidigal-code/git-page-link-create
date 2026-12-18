@@ -1,0 +1,38 @@
+{
+  "id": "job-midnight-ocean",
+  "name": "Midnight Ocean",
+  "description": "Ocean blue over deep midnight tones for a job post.",
+  "layout": {
+    "style": "stacked",
+    "containerMaxWidth": 880,
+    "imageShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "grid",
+    "hoverEffect": "pulse"
+  },
+  "modes": {
+    "light": {
+      "background": "#f0f3f9",
+      "surface": "#ffffff",
+      "text": "#151f37",
+      "mutedText": "#495b83",
+      "primary": "#2268c3",
+      "primaryText": "#ffffff",
+      "border": "#ced6e8",
+      "chip": "#e6eaf5",
+      "shadow": "0 16px 34px rgba(31, 46, 81, 0.14)"
+    },
+    "dark": {
+      "background": "#0b0f19",
+      "surface": "#121826",
+      "text": "#e6eaf4",
+      "mutedText": "#97a4c4",
+      "primary": "#5695e6",
+      "primaryText": "#0b0f19",
+      "border": "#222e49",
+      "chip": "#1c253b",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

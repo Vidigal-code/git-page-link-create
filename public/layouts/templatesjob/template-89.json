@@ -1,0 +1,38 @@
+{
+  "id": "job-frosted-lilac",
+  "name": "Frosted Lilac",
+  "description": "Frosted lilac with light, airy surfaces for a job post.",
+  "layout": {
+    "style": "stacked",
+    "containerMaxWidth": 1000,
+    "imageShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "waves",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f6f1f9",
+      "surface": "#ffffff",
+      "text": "#2c1537",
+      "mutedText": "#6f4b81",
+      "primary": "#8138b2",
+      "primaryText": "#ffffff",
+      "border": "#dfcfe7",
+      "chip": "#f0e6f4",
+      "shadow": "0 16px 34px rgba(65, 31, 81, 0.14)"
+    },
+    "dark": {
+      "background": "#140b19",
+      "surface": "#1f1326",
+      "text": "#f0e6f4",
+      "mutedText": "#b498c3",
+      "primary": "#b074d8",
+      "primaryText": "#140b19",
+      "border": "#3c2348",
+      "chip": "#301d3a",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

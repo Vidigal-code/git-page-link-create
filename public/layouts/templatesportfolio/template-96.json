@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-autumn-maple",
+  "name": "Autumn Maple",
+  "description": "Maple red accent with golden autumn tones for a portfolio.",
+  "layout": {
+    "style": "glass",
+    "containerMaxWidth": 1120,
+    "imageShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "stars",
+    "hoverEffect": "pulse"
+  },
+  "modes": {
+    "light": {
+      "background": "#f9f5f1",
+      "surface": "#ffffff",
+      "text": "#372515",
+      "mutedText": "#7e644e",
+      "primary": "#bf421d",
+      "primaryText": "#ffffff",
+      "border": "#e7dbd0",
+      "chip": "#f4ede6",
+      "shadow": "0 16px 34px rgba(81, 54, 31, 0.14)"
+    },
+    "dark": {
+      "background": "#18110b",
+      "surface": "#251b13",
+      "text": "#f4ede6",
+      "mutedText": "#c1ac9a",
+      "primary": "#ea7653",
+      "primaryText": "#18110b",
+      "border": "#473424",
+      "chip": "#392a1d",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

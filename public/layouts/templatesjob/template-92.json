@@ -1,0 +1,38 @@
+{
+  "id": "job-sunny-lemon",
+  "name": "Sunny Lemon",
+  "description": "Sunny lemon yellow with cheerful warmth for a job post.",
+  "layout": {
+    "style": "glass",
+    "containerMaxWidth": 880,
+    "imageShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "mesh",
+    "hoverEffect": "outline"
+  },
+  "modes": {
+    "light": {
+      "background": "#faf8f0",
+      "surface": "#ffffff",
+      "text": "#373115",
+      "mutedText": "#7d7040",
+      "primary": "#816c04",
+      "primaryText": "#ffffff",
+      "border": "#eae4cd",
+      "chip": "#f5f2e5",
+      "shadow": "0 16px 34px rgba(81, 71, 31, 0.14)"
+    },
+    "dark": {
+      "background": "#1a170a",
+      "surface": "#272311",
+      "text": "#f4f1e6",
+      "mutedText": "#c8bd93",
+      "primary": "#fbdc41",
+      "primaryText": "#1a170a",
+      "border": "#4b4220",
+      "chip": "#3d361a",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "dusty-mauve",
+  "name": "Dusty Mauve",
+  "description": "Dusty mauve with a vintage, gentle mood for a profile links page.",
+  "layout": {
+    "style": "glass",
+    "containerMaxWidth": 560,
+    "avatarShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "mesh",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f7f2f7",
+      "surface": "#ffffff",
+      "text": "#311c31",
+      "mutedText": "#6e5e6e",
+      "primary": "#9d4d83",
+      "primaryText": "#ffffff",
+      "border": "#e1d6e1",
+      "chip": "#f1e9f1",
+      "shadow": "0 16px 34px rgba(72, 40, 72, 0.14)"
+    },
+    "dark": {
+      "background": "#150e15",
+      "surface": "#211821",
+      "text": "#f2e9f2",
+      "mutedText": "#b4a7b4",
+      "primary": "#c379aa",
+      "primaryText": "#150e15",
+      "border": "#3e2d3e",
+      "chip": "#322432",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

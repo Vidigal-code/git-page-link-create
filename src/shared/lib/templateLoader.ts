@@ -1,13 +1,13 @@
 import { withBasePath } from '@/shared/lib/basePath';
 
 /** Number of `template-NN.json` files in each template pack under `public/layouts`. */
-export const TEMPLATE_PACK_SIZE = 70;
+export const TEMPLATE_PACK_SIZE = 120;
 
-const FILE_NUMBER_DIGITS = 2;
+const FILE_NUMBER_MIN_DIGITS = 2;
 
 export function getTemplatePackPaths(directory: string): string[] {
     return Array.from({ length: TEMPLATE_PACK_SIZE }, (_, index) => {
-        const number = String(index + 1).padStart(FILE_NUMBER_DIGITS, '0');
+        const number = String(index + 1).padStart(FILE_NUMBER_MIN_DIGITS, '0');
         return `/layouts/${directory}/template-${number}.json`;
     });
 }

@@ -1,0 +1,38 @@
+{
+  "id": "velvet-night",
+  "name": "Velvet Night",
+  "description": "Velvet violet over deep night neutrals for a profile links page.",
+  "layout": {
+    "style": "minimal",
+    "containerMaxWidth": 520,
+    "avatarShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "waves",
+    "hoverEffect": "outline"
+  },
+  "modes": {
+    "light": {
+      "background": "#f2f1f9",
+      "surface": "#ffffff",
+      "text": "#1c1636",
+      "mutedText": "#57507c",
+      "primary": "#702dbe",
+      "primaryText": "#ffffff",
+      "border": "#d4d1e6",
+      "chip": "#e9e7f4",
+      "shadow": "0 16px 34px rgba(40, 33, 80, 0.14)"
+    },
+    "dark": {
+      "background": "#0e0c18",
+      "surface": "#161424",
+      "text": "#e8e6f4",
+      "mutedText": "#a19bbf",
+      "primary": "#a46fe2",
+      "primaryText": "#0e0c18",
+      "border": "#2b2546",
+      "chip": "#231e38",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

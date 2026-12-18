@@ -140,6 +140,726 @@
             "description": "Minimal light theme with lime accent and clean surfaces",
             "mode": "light",
             "family": "mono"
+        },
+        {
+            "id": "ocean-dark",
+            "name": "Ocean Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/ocean-dark.json",
+            "description": "Dark theme with deep sea blues and teal highlights",
+            "mode": "dark",
+            "family": "ocean"
+        },
+        {
+            "id": "ocean-light",
+            "name": "Ocean Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/ocean-light.json",
+            "description": "Light theme with deep sea blues and teal highlights",
+            "mode": "light",
+            "family": "ocean"
+        },
+        {
+            "id": "forest-dark",
+            "name": "Forest Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/forest-dark.json",
+            "description": "Dark theme with woodland greens and moss highlights",
+            "mode": "dark",
+            "family": "forest"
+        },
+        {
+            "id": "forest-light",
+            "name": "Forest Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/forest-light.json",
+            "description": "Light theme with woodland greens and moss highlights",
+            "mode": "light",
+            "family": "forest"
+        },
+        {
+            "id": "rose-dark",
+            "name": "Rose Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/rose-dark.json",
+            "description": "Dark theme with rose pinks and warm coral highlights",
+            "mode": "dark",
+            "family": "rose"
+        },
+        {
+            "id": "rose-light",
+            "name": "Rose Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/rose-light.json",
+            "description": "Light theme with rose pinks and warm coral highlights",
+            "mode": "light",
+            "family": "rose"
+        },
+        {
+            "id": "amber-dark",
+            "name": "Amber Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/amber-dark.json",
+            "description": "Dark theme with amber gold and burnt orange highlights",
+            "mode": "dark",
+            "family": "amber"
+        },
+        {
+            "id": "amber-light",
+            "name": "Amber Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/amber-light.json",
+            "description": "Light theme with amber gold and burnt orange highlights",
+            "mode": "light",
+            "family": "amber"
+        },
+        {
+            "id": "violet-dark",
+            "name": "Violet Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/violet-dark.json",
+            "description": "Dark theme with violet purples and orchid highlights",
+            "mode": "dark",
+            "family": "violet"
+        },
+        {
+            "id": "violet-light",
+            "name": "Violet Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/violet-light.json",
+            "description": "Light theme with violet purples and orchid highlights",
+            "mode": "light",
+            "family": "violet"
+        },
+        {
+            "id": "crimson-dark",
+            "name": "Crimson Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/crimson-dark.json",
+            "description": "Dark theme with crimson reds and amber highlights",
+            "mode": "dark",
+            "family": "crimson"
+        },
+        {
+            "id": "crimson-light",
+            "name": "Crimson Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/crimson-light.json",
+            "description": "Light theme with crimson reds and amber highlights",
+            "mode": "light",
+            "family": "crimson"
+        },
+        {
+            "id": "teal-dark",
+            "name": "Teal Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/teal-dark.json",
+            "description": "Dark theme with teal greens and cyan highlights",
+            "mode": "dark",
+            "family": "teal"
+        },
+        {
+            "id": "teal-light",
+            "name": "Teal Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/teal-light.json",
+            "description": "Light theme with teal greens and cyan highlights",
+            "mode": "light",
+            "family": "teal"
+        },
+        {
+            "id": "indigo-dark",
+            "name": "Indigo Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/indigo-dark.json",
+            "description": "Dark theme with indigo blues and purple highlights",
+            "mode": "dark",
+            "family": "indigo"
+        },
+        {
+            "id": "indigo-light",
+            "name": "Indigo Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/indigo-light.json",
+            "description": "Light theme with indigo blues and purple highlights",
+            "mode": "light",
+            "family": "indigo"
+        },
+        {
+            "id": "coral-dark",
+            "name": "Coral Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/coral-dark.json",
+            "description": "Dark theme with coral oranges and pink highlights",
+            "mode": "dark",
+            "family": "coral"
+        },
+        {
+            "id": "coral-light",
+            "name": "Coral Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/coral-light.json",
+            "description": "Light theme with coral oranges and pink highlights",
+            "mode": "light",
+            "family": "coral"
+        },
+        {
+            "id": "emerald-dark",
+            "name": "Emerald Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/emerald-dark.json",
+            "description": "Dark theme with emerald greens and aqua highlights",
+            "mode": "dark",
+            "family": "emerald"
+        },
+        {
+            "id": "emerald-light",
+            "name": "Emerald Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/emerald-light.json",
+            "description": "Light theme with emerald greens and aqua highlights",
+            "mode": "light",
+            "family": "emerald"
+        },
+        {
+            "id": "sapphire-dark",
+            "name": "Sapphire Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/sapphire-dark.json",
+            "description": "Dark theme with sapphire blues and cyan highlights",
+            "mode": "dark",
+            "family": "sapphire"
+        },
+        {
+            "id": "sapphire-light",
+            "name": "Sapphire Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/sapphire-light.json",
+            "description": "Light theme with sapphire blues and cyan highlights",
+            "mode": "light",
+            "family": "sapphire"
+        },
+        {
+            "id": "lavender-dark",
+            "name": "Lavender Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/lavender-dark.json",
+            "description": "Dark theme with lavender purples and sky highlights",
+            "mode": "dark",
+            "family": "lavender"
+        },
+        {
+            "id": "lavender-light",
+            "name": "Lavender Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/lavender-light.json",
+            "description": "Light theme with lavender purples and sky highlights",
+            "mode": "light",
+            "family": "lavender"
+        },
+        {
+            "id": "copper-dark",
+            "name": "Copper Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/copper-dark.json",
+            "description": "Dark theme with copper browns and gold highlights",
+            "mode": "dark",
+            "family": "copper"
+        },
+        {
+            "id": "copper-light",
+            "name": "Copper Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/copper-light.json",
+            "description": "Light theme with copper browns and gold highlights",
+            "mode": "light",
+            "family": "copper"
+        },
+        {
+            "id": "mint-dark",
+            "name": "Mint Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/mint-dark.json",
+            "description": "Dark theme with mint greens and ice blue highlights",
+            "mode": "dark",
+            "family": "mint"
+        },
+        {
+            "id": "mint-light",
+            "name": "Mint Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/mint-light.json",
+            "description": "Light theme with mint greens and ice blue highlights",
+            "mode": "light",
+            "family": "mint"
+        },
+        {
+            "id": "plum-dark",
+            "name": "Plum Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/plum-dark.json",
+            "description": "Dark theme with plum purples and berry highlights",
+            "mode": "dark",
+            "family": "plum"
+        },
+        {
+            "id": "plum-light",
+            "name": "Plum Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/plum-light.json",
+            "description": "Light theme with plum purples and berry highlights",
+            "mode": "light",
+            "family": "plum"
+        },
+        {
+            "id": "gold-dark",
+            "name": "Gold Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/gold-dark.json",
+            "description": "Dark theme with rich gold and copper highlights",
+            "mode": "dark",
+            "family": "gold"
+        },
+        {
+            "id": "gold-light",
+            "name": "Gold Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/gold-light.json",
+            "description": "Light theme with rich gold and copper highlights",
+            "mode": "light",
+            "family": "gold"
+        },
+        {
+            "id": "slate-dark",
+            "name": "Slate Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/slate-dark.json",
+            "description": "Dark theme with slate blues and soft teal highlights",
+            "mode": "dark",
+            "family": "slate"
+        },
+        {
+            "id": "slate-light",
+            "name": "Slate Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/slate-light.json",
+            "description": "Light theme with slate blues and soft teal highlights",
+            "mode": "light",
+            "family": "slate"
+        },
+        {
+            "id": "magenta-dark",
+            "name": "Magenta Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/magenta-dark.json",
+            "description": "Dark theme with magenta pinks and violet highlights",
+            "mode": "dark",
+            "family": "magenta"
+        },
+        {
+            "id": "magenta-light",
+            "name": "Magenta Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/magenta-light.json",
+            "description": "Light theme with magenta pinks and violet highlights",
+            "mode": "light",
+            "family": "magenta"
+        },
+        {
+            "id": "lime-dark",
+            "name": "Lime Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/lime-dark.json",
+            "description": "Dark theme with lime greens and mint highlights",
+            "mode": "dark",
+            "family": "lime"
+        },
+        {
+            "id": "lime-light",
+            "name": "Lime Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/lime-light.json",
+            "description": "Light theme with lime greens and mint highlights",
+            "mode": "light",
+            "family": "lime"
+        },
+        {
+            "id": "ruby-dark",
+            "name": "Ruby Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/ruby-dark.json",
+            "description": "Dark theme with ruby reds and magenta highlights",
+            "mode": "dark",
+            "family": "ruby"
+        },
+        {
+            "id": "ruby-light",
+            "name": "Ruby Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/ruby-light.json",
+            "description": "Light theme with ruby reds and magenta highlights",
+            "mode": "light",
+            "family": "ruby"
+        },
+        {
+            "id": "cobalt-dark",
+            "name": "Cobalt Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/cobalt-dark.json",
+            "description": "Dark theme with cobalt blues and violet highlights",
+            "mode": "dark",
+            "family": "cobalt"
+        },
+        {
+            "id": "cobalt-light",
+            "name": "Cobalt Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/cobalt-light.json",
+            "description": "Light theme with cobalt blues and violet highlights",
+            "mode": "light",
+            "family": "cobalt"
+        },
+        {
+            "id": "peach-dark",
+            "name": "Peach Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/peach-dark.json",
+            "description": "Dark theme with peach oranges and rose highlights",
+            "mode": "dark",
+            "family": "peach"
+        },
+        {
+            "id": "peach-light",
+            "name": "Peach Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/peach-light.json",
+            "description": "Light theme with peach oranges and rose highlights",
+            "mode": "light",
+            "family": "peach"
+        },
+        {
+            "id": "jade-dark",
+            "name": "Jade Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/jade-dark.json",
+            "description": "Dark theme with jade greens and gold highlights",
+            "mode": "dark",
+            "family": "jade"
+        },
+        {
+            "id": "jade-light",
+            "name": "Jade Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/jade-light.json",
+            "description": "Light theme with jade greens and gold highlights",
+            "mode": "light",
+            "family": "jade"
+        },
+        {
+            "id": "orchid-dark",
+            "name": "Orchid Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/orchid-dark.json",
+            "description": "Dark theme with orchid magentas and iris highlights",
+            "mode": "dark",
+            "family": "orchid"
+        },
+        {
+            "id": "orchid-light",
+            "name": "Orchid Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/orchid-light.json",
+            "description": "Light theme with orchid magentas and iris highlights",
+            "mode": "light",
+            "family": "orchid"
+        },
+        {
+            "id": "sky-dark",
+            "name": "Sky Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/sky-dark.json",
+            "description": "Dark theme with sky blues and indigo highlights",
+            "mode": "dark",
+            "family": "sky"
+        },
+        {
+            "id": "sky-light",
+            "name": "Sky Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/sky-light.json",
+            "description": "Light theme with sky blues and indigo highlights",
+            "mode": "light",
+            "family": "sky"
+        },
+        {
+            "id": "mocha-dark",
+            "name": "Mocha Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/mocha-dark.json",
+            "description": "Dark theme with coffee browns and caramel highlights",
+            "mode": "dark",
+            "family": "mocha"
+        },
+        {
+            "id": "mocha-light",
+            "name": "Mocha Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/mocha-light.json",
+            "description": "Light theme with coffee browns and caramel highlights",
+            "mode": "light",
+            "family": "mocha"
+        },
+        {
+            "id": "lagoon-dark",
+            "name": "Lagoon Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/lagoon-dark.json",
+            "description": "Dark theme with lagoon turquoise and green highlights",
+            "mode": "dark",
+            "family": "lagoon"
+        },
+        {
+            "id": "lagoon-light",
+            "name": "Lagoon Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/lagoon-light.json",
+            "description": "Light theme with lagoon turquoise and green highlights",
+            "mode": "light",
+            "family": "lagoon"
+        },
+        {
+            "id": "berry-dark",
+            "name": "Berry Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/berry-dark.json",
+            "description": "Dark theme with berry pinks and grape highlights",
+            "mode": "dark",
+            "family": "berry"
+        },
+        {
+            "id": "berry-light",
+            "name": "Berry Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/berry-light.json",
+            "description": "Light theme with berry pinks and grape highlights",
+            "mode": "light",
+            "family": "berry"
+        },
+        {
+            "id": "olive-dark",
+            "name": "Olive Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/olive-dark.json",
+            "description": "Dark theme with olive greens and ochre highlights",
+            "mode": "dark",
+            "family": "olive"
+        },
+        {
+            "id": "olive-light",
+            "name": "Olive Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/olive-light.json",
+            "description": "Light theme with olive greens and ochre highlights",
+            "mode": "light",
+            "family": "olive"
+        },
+        {
+            "id": "storm-dark",
+            "name": "Storm Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/storm-dark.json",
+            "description": "Dark theme with storm blues and steel cyan highlights",
+            "mode": "dark",
+            "family": "storm"
+        },
+        {
+            "id": "storm-light",
+            "name": "Storm Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/storm-light.json",
+            "description": "Light theme with storm blues and steel cyan highlights",
+            "mode": "light",
+            "family": "storm"
+        },
+        {
+            "id": "tangerine-dark",
+            "name": "Tangerine Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/tangerine-dark.json",
+            "description": "Dark theme with tangerine oranges and yellow highlights",
+            "mode": "dark",
+            "family": "tangerine"
+        },
+        {
+            "id": "tangerine-light",
+            "name": "Tangerine Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/tangerine-light.json",
+            "description": "Light theme with tangerine oranges and yellow highlights",
+            "mode": "light",
+            "family": "tangerine"
+        },
+        {
+            "id": "iris-dark",
+            "name": "Iris Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/iris-dark.json",
+            "description": "Dark theme with iris violets and orchid highlights",
+            "mode": "dark",
+            "family": "iris"
+        },
+        {
+            "id": "iris-light",
+            "name": "Iris Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/iris-light.json",
+            "description": "Light theme with iris violets and orchid highlights",
+            "mode": "light",
+            "family": "iris"
+        },
+        {
+            "id": "pine-dark",
+            "name": "Pine Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/pine-dark.json",
+            "description": "Dark theme with pine greens and fern highlights",
+            "mode": "dark",
+            "family": "pine"
+        },
+        {
+            "id": "pine-light",
+            "name": "Pine Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/pine-light.json",
+            "description": "Light theme with pine greens and fern highlights",
+            "mode": "light",
+            "family": "pine"
+        },
+        {
+            "id": "flamingo-dark",
+            "name": "Flamingo Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/flamingo-dark.json",
+            "description": "Dark theme with flamingo pinks and peach highlights",
+            "mode": "dark",
+            "family": "flamingo"
+        },
+        {
+            "id": "flamingo-light",
+            "name": "Flamingo Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/flamingo-light.json",
+            "description": "Light theme with flamingo pinks and peach highlights",
+            "mode": "light",
+            "family": "flamingo"
+        },
+        {
+            "id": "glacier-dark",
+            "name": "Glacier Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/glacier-dark.json",
+            "description": "Dark theme with glacier cyans and blue highlights",
+            "mode": "dark",
+            "family": "glacier"
+        },
+        {
+            "id": "glacier-light",
+            "name": "Glacier Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/glacier-light.json",
+            "description": "Light theme with glacier cyans and blue highlights",
+            "mode": "light",
+            "family": "glacier"
+        },
+        {
+            "id": "saffron-dark",
+            "name": "Saffron Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/saffron-dark.json",
+            "description": "Dark theme with saffron gold and spicy red highlights",
+            "mode": "dark",
+            "family": "saffron"
+        },
+        {
+            "id": "saffron-light",
+            "name": "Saffron Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/saffron-light.json",
+            "description": "Light theme with saffron gold and spicy red highlights",
+            "mode": "light",
+            "family": "saffron"
+        },
+        {
+            "id": "graphite-dark",
+            "name": "Graphite Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/graphite-dark.json",
+            "description": "Dark theme with graphite greys and cool blue highlights",
+            "mode": "dark",
+            "family": "graphite"
+        },
+        {
+            "id": "graphite-light",
+            "name": "Graphite Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/graphite-light.json",
+            "description": "Light theme with graphite greys and cool blue highlights",
+            "mode": "light",
+            "family": "graphite"
+        },
+        {
+            "id": "cherry-dark",
+            "name": "Cherry Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/cherry-dark.json",
+            "description": "Dark theme with cherry reds and coral highlights",
+            "mode": "dark",
+            "family": "cherry"
+        },
+        {
+            "id": "cherry-light",
+            "name": "Cherry Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/cherry-light.json",
+            "description": "Light theme with cherry reds and coral highlights",
+            "mode": "light",
+            "family": "cherry"
+        },
+        {
+            "id": "meadow-dark",
+            "name": "Meadow Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/meadow-dark.json",
+            "description": "Dark theme with meadow greens and teal highlights",
+            "mode": "dark",
+            "family": "meadow"
+        },
+        {
+            "id": "meadow-light",
+            "name": "Meadow Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/meadow-light.json",
+            "description": "Light theme with meadow greens and teal highlights",
+            "mode": "light",
+            "family": "meadow"
+        },
+        {
+            "id": "twilight-dark",
+            "name": "Twilight Dark",
+            "author": "Kauan Vidigal",
+            "file": "templates/twilight-dark.json",
+            "description": "Dark theme with twilight indigos and rose highlights",
+            "mode": "dark",
+            "family": "twilight"
+        },
+        {
+            "id": "twilight-light",
+            "name": "Twilight Light",
+            "author": "Kauan Vidigal",
+            "file": "templates/twilight-light.json",
+            "description": "Light theme with twilight indigos and rose highlights",
+            "mode": "light",
+            "family": "twilight"
         }
     ]
 }

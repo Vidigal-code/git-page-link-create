@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-kiwi-splash",
+  "name": "Kiwi Splash",
+  "description": "Kiwi green accent with a splash of freshness for a portfolio.",
+  "layout": {
+    "style": "stacked",
+    "containerMaxWidth": 1020,
+    "imageShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "grid",
+    "hoverEffect": "glow"
+  },
+  "modes": {
+    "light": {
+      "background": "#f1f8f4",
+      "surface": "#ffffff",
+      "text": "#183521",
+      "mutedText": "#547860",
+      "primary": "#41781c",
+      "primaryText": "#ffffff",
+      "border": "#d2e5d8",
+      "chip": "#e7f3eb",
+      "shadow": "0 16px 34px rgba(35, 77, 49, 0.14)"
+    },
+    "dark": {
+      "background": "#0c1710",
+      "surface": "#15231a",
+      "text": "#e7f4eb",
+      "mutedText": "#9fbca9",
+      "primary": "#91de5e",
+      "primaryText": "#0c1710",
+      "border": "#284331",
+      "chip": "#203728",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

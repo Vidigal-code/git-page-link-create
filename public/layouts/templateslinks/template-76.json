@@ -1,0 +1,38 @@
+{
+  "id": "cherry-cola",
+  "name": "Cherry Cola",
+  "description": "Dark cherry red with fizzy warmth for a profile links page.",
+  "layout": {
+    "style": "glass",
+    "containerMaxWidth": 680,
+    "avatarShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "spotlight",
+    "hoverEffect": "outline"
+  },
+  "modes": {
+    "light": {
+      "background": "#f8f3f2",
+      "surface": "#ffffff",
+      "text": "#331e19",
+      "mutedText": "#745c58",
+      "primary": "#ca2132",
+      "primaryText": "#ffffff",
+      "border": "#e3d6d3",
+      "chip": "#f2eae8",
+      "shadow": "0 16px 34px rgba(75, 43, 37, 0.14)"
+    },
+    "dark": {
+      "background": "#160f0d",
+      "surface": "#221816",
+      "text": "#f3e9e7",
+      "mutedText": "#b9a6a2",
+      "primary": "#ea6674",
+      "primaryText": "#160f0d",
+      "border": "#412e2a",
+      "chip": "#352522",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

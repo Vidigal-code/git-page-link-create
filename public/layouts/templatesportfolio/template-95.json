@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-juniper-berry",
+  "name": "Juniper Berry",
+  "description": "Juniper blue accent over cool green-grey neutrals for a portfolio.",
+  "layout": {
+    "style": "minimal",
+    "containerMaxWidth": 1020,
+    "imageShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "waves",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f2f6f8",
+      "surface": "#ffffff",
+      "text": "#182b34",
+      "mutedText": "#566b76",
+      "primary": "#3647b5",
+      "primaryText": "#ffffff",
+      "border": "#d3dee4",
+      "chip": "#e8eff3",
+      "shadow": "0 16px 34px rgba(36, 63, 76, 0.14)"
+    },
+    "dark": {
+      "background": "#0d1417",
+      "surface": "#151e23",
+      "text": "#e7eff3",
+      "mutedText": "#a0b2ba",
+      "primary": "#828ede",
+      "primaryText": "#0d1417",
+      "border": "#293a42",
+      "chip": "#212f36",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "mint-chocolate",
+  "name": "Mint Chocolate",
+  "description": "Mint accent on chocolate brown neutrals for a profile links page.",
+  "layout": {
+    "style": "grid",
+    "containerMaxWidth": 560,
+    "avatarShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "stars",
+    "hoverEffect": "outline"
+  },
+  "modes": {
+    "light": {
+      "background": "#f8f4f2",
+      "surface": "#ffffff",
+      "text": "#32231a",
+      "mutedText": "#72635a",
+      "primary": "#1f7a56",
+      "primaryText": "#ffffff",
+      "border": "#e2d9d4",
+      "chip": "#f2ece9",
+      "shadow": "0 16px 34px rgba(74, 51, 38, 0.14)"
+    },
+    "dark": {
+      "background": "#16110e",
+      "surface": "#221b16",
+      "text": "#f3ece8",
+      "mutedText": "#b7aba4",
+      "primary": "#60dcab",
+      "primaryText": "#16110e",
+      "border": "#40332b",
+      "chip": "#342923",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

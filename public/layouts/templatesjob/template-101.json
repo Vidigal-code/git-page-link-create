@@ -1,0 +1,38 @@
+{
+  "id": "job-poppy-field",
+  "name": "Poppy Field",
+  "description": "Poppy red accent over soft meadow neutrals for a job post.",
+  "layout": {
+    "style": "stacked",
+    "containerMaxWidth": 940,
+    "imageShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "waves",
+    "hoverEffect": "pulse"
+  },
+  "modes": {
+    "light": {
+      "background": "#f5f8f2",
+      "surface": "#ffffff",
+      "text": "#26321a",
+      "mutedText": "#66725a",
+      "primary": "#d52215",
+      "primaryText": "#ffffff",
+      "border": "#dbe2d4",
+      "chip": "#edf2e9",
+      "shadow": "0 16px 34px rgba(56, 74, 38, 0.14)"
+    },
+    "dark": {
+      "background": "#12160e",
+      "surface": "#1c2216",
+      "text": "#edf3e8",
+      "mutedText": "#adb7a4",
+      "primary": "#f47167",
+      "primaryText": "#12160e",
+      "border": "#36402b",
+      "chip": "#2b3423",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

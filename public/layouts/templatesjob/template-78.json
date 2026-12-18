@@ -1,0 +1,38 @@
+{
+  "id": "job-pumpkin-spice",
+  "name": "Pumpkin Spice",
+  "description": "Pumpkin orange with cozy autumn neutrals for a job post.",
+  "layout": {
+    "style": "grid",
+    "containerMaxWidth": 880,
+    "imageShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "stars",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f9f5f1",
+      "surface": "#ffffff",
+      "text": "#362616",
+      "mutedText": "#7c6650",
+      "primary": "#ae5113",
+      "primaryText": "#ffffff",
+      "border": "#e6dbd1",
+      "chip": "#f4ede7",
+      "shadow": "0 16px 34px rgba(80, 56, 33, 0.14)"
+    },
+    "dark": {
+      "background": "#18120c",
+      "surface": "#241c14",
+      "text": "#f4ede6",
+      "mutedText": "#bfad9b",
+      "primary": "#ef8e4d",
+      "primaryText": "#18120c",
+      "border": "#463625",
+      "chip": "#382b1e",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

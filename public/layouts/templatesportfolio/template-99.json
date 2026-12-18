@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-caramel-drip",
+  "name": "Caramel Drip",
+  "description": "Caramel accent with sweet, warm surfaces for a portfolio.",
+  "layout": {
+    "style": "minimal",
+    "containerMaxWidth": 980,
+    "imageShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "aurora",
+    "hoverEffect": "glow"
+  },
+  "modes": {
+    "light": {
+      "background": "#f9f4f1",
+      "surface": "#ffffff",
+      "text": "#362416",
+      "mutedText": "#7c6350",
+      "primary": "#985c1f",
+      "primaryText": "#ffffff",
+      "border": "#e6dad1",
+      "chip": "#f4ece7",
+      "shadow": "0 16px 34px rgba(80, 53, 33, 0.14)"
+    },
+    "dark": {
+      "background": "#18110c",
+      "surface": "#241b14",
+      "text": "#f4ece6",
+      "mutedText": "#bfab9b",
+      "primary": "#e29e5a",
+      "primaryText": "#18110c",
+      "border": "#463325",
+      "chip": "#382a1e",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

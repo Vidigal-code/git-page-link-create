@@ -22,7 +22,7 @@ Use:
 - `template-01.json`
 - `template-02.json`
 - ...
-- `template-70.json`
+- `template-120.json`
 
 ## Required JSON structure
 

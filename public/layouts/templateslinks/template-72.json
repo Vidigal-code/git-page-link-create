@@ -1,0 +1,38 @@
+{
+  "id": "citrus-zest",
+  "name": "Citrus Zest",
+  "description": "Zesty citrus yellow with a bright, clean mood for a profile links page.",
+  "layout": {
+    "style": "glass",
+    "containerMaxWidth": 720,
+    "avatarShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "stars",
+    "hoverEffect": "glow"
+  },
+  "modes": {
+    "light": {
+      "background": "#f9f9f1",
+      "surface": "#ffffff",
+      "text": "#363616",
+      "mutedText": "#73734a",
+      "primary": "#786d08",
+      "primaryText": "#ffffff",
+      "border": "#e6e6d1",
+      "chip": "#f4f4e7",
+      "shadow": "0 16px 34px rgba(80, 80, 33, 0.14)"
+    },
+    "dark": {
+      "background": "#18180c",
+      "surface": "#242414",
+      "text": "#f4f4e6",
+      "mutedText": "#bfbf9b",
+      "primary": "#f7e545",
+      "primaryText": "#18180c",
+      "border": "#464625",
+      "chip": "#38381e",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

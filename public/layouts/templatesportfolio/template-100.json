@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-azure-sky",
+  "name": "Azure Sky",
+  "description": "Pure azure blue with open sky brightness for a portfolio.",
+  "layout": {
+    "style": "glass",
+    "containerMaxWidth": 1100,
+    "imageShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "spotlight",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f0f5f9",
+      "surface": "#ffffff",
+      "text": "#152937",
+      "mutedText": "#496a83",
+      "primary": "#0c6cc0",
+      "primaryText": "#ffffff",
+      "border": "#cedde8",
+      "chip": "#e6eef5",
+      "shadow": "0 16px 34px rgba(31, 59, 81, 0.14)"
+    },
+    "dark": {
+      "background": "#0b1319",
+      "surface": "#121d26",
+      "text": "#e6eef4",
+      "mutedText": "#97b0c4",
+      "primary": "#45a4f7",
+      "primaryText": "#0b1319",
+      "border": "#223849",
+      "chip": "#1c2d3b",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "job-brick-lane",
+  "name": "Brick Lane",
+  "description": "Brick red with an urban, crafted look for a job post.",
+  "layout": {
+    "style": "grid",
+    "containerMaxWidth": 1000,
+    "imageShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "mesh",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f7f3f2",
+      "surface": "#ffffff",
+      "text": "#32201b",
+      "mutedText": "#70615c",
+      "primary": "#b8402e",
+      "primaryText": "#ffffff",
+      "border": "#e2d8d5",
+      "chip": "#f1ebe9",
+      "shadow": "0 16px 34px rgba(73, 47, 39, 0.14)"
+    },
+    "dark": {
+      "background": "#16100e",
+      "surface": "#211917",
+      "text": "#f2eae8",
+      "mutedText": "#b6a9a5",
+      "primary": "#dc7160",
+      "primaryText": "#16100e",
+      "border": "#3f302c",
+      "chip": "#332724",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

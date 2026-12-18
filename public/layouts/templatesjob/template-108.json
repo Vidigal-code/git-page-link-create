@@ -1,0 +1,38 @@
+{
+  "id": "job-deep-space",
+  "name": "Deep Space",
+  "description": "Deep space blue-violet with cosmic depth for a job post.",
+  "layout": {
+    "style": "glass",
+    "containerMaxWidth": 940,
+    "imageShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "stars",
+    "hoverEffect": "outline"
+  },
+  "modes": {
+    "light": {
+      "background": "#f2f0f9",
+      "surface": "#ffffff",
+      "text": "#1b1537",
+      "mutedText": "#534983",
+      "primary": "#1e1ecc",
+      "primaryText": "#ffffff",
+      "border": "#d3cee8",
+      "chip": "#e8e6f5",
+      "shadow": "0 16px 34px rgba(39, 31, 81, 0.14)"
+    },
+    "dark": {
+      "background": "#0d0b19",
+      "surface": "#151226",
+      "text": "#e8e6f4",
+      "mutedText": "#9e97c4",
+      "primary": "#7b7bef",
+      "primaryText": "#0d0b19",
+      "border": "#292249",
+      "chip": "#211c3b",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

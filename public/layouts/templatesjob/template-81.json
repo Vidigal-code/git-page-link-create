@@ -1,0 +1,38 @@
+{
+  "id": "job-steel-rose",
+  "name": "Steel Rose",
+  "description": "Rose accent on cool steel surfaces for a job post.",
+  "layout": {
+    "style": "stacked",
+    "containerMaxWidth": 900,
+    "imageShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "aurora",
+    "hoverEffect": "outline"
+  },
+  "modes": {
+    "light": {
+      "background": "#f3f4f7",
+      "surface": "#ffffff",
+      "text": "#1c2330",
+      "mutedText": "#5e636e",
+      "primary": "#b93156",
+      "primaryText": "#ffffff",
+      "border": "#d6dae0",
+      "chip": "#eaecf1",
+      "shadow": "0 16px 34px rgba(42, 51, 71, 0.14)"
+    },
+    "dark": {
+      "background": "#0f1115",
+      "surface": "#181b20",
+      "text": "#e9ecf1",
+      "mutedText": "#a7abb4",
+      "primary": "#dd6e8c",
+      "primaryText": "#0f1115",
+      "border": "#2e333d",
+      "chip": "#252931",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

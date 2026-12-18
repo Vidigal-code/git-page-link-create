@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-harbor-fog",
+  "name": "Harbor Fog",
+  "description": "Foggy harbor greys with a muted blue accent for a portfolio.",
+  "layout": {
+    "style": "stacked",
+    "containerMaxWidth": 1060,
+    "imageShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "grid",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f3f5f7",
+      "surface": "#ffffff",
+      "text": "#1c2630",
+      "mutedText": "#5e666e",
+      "primary": "#3d6e8f",
+      "primaryText": "#ffffff",
+      "border": "#d6dbe0",
+      "chip": "#eaedf1",
+      "shadow": "0 16px 34px rgba(42, 56, 71, 0.14)"
+    },
+    "dark": {
+      "background": "#0f1215",
+      "surface": "#181c20",
+      "text": "#e9edf1",
+      "mutedText": "#a7adb4",
+      "primary": "#73a7c9",
+      "primaryText": "#0f1215",
+      "border": "#2e363d",
+      "chip": "#252b31",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

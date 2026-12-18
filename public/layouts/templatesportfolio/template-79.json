@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-mystic-forest",
+  "name": "Mystic Forest",
+  "description": "Mystic green accent over misty teal neutrals for a portfolio.",
+  "layout": {
+    "style": "minimal",
+    "containerMaxWidth": 1100,
+    "imageShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "grid",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f1f8f7",
+      "surface": "#ffffff",
+      "text": "#183530",
+      "mutedText": "#547872",
+      "primary": "#277c43",
+      "primaryText": "#ffffff",
+      "border": "#d2e5e1",
+      "chip": "#e7f3f1",
+      "shadow": "0 16px 34px rgba(35, 77, 70, 0.14)"
+    },
+    "dark": {
+      "background": "#0c1715",
+      "surface": "#152321",
+      "text": "#e7f4f1",
+      "mutedText": "#9fbcb7",
+      "primary": "#68d48c",
+      "primaryText": "#0c1715",
+      "border": "#28433f",
+      "chip": "#203733",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

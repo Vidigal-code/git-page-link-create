@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-inkwell-blue",
+  "name": "Inkwell Blue",
+  "description": "Inkwell blue with a classic editorial feel for a portfolio.",
+  "layout": {
+    "style": "grid",
+    "containerMaxWidth": 1080,
+    "imageShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "spotlight",
+    "hoverEffect": "outline"
+  },
+  "modes": {
+    "light": {
+      "background": "#f2f3f8",
+      "surface": "#ffffff",
+      "text": "#191f33",
+      "mutedText": "#585e74",
+      "primary": "#2d53be",
+      "primaryText": "#ffffff",
+      "border": "#d3d7e3",
+      "chip": "#e8eaf2",
+      "shadow": "0 16px 34px rgba(37, 46, 75, 0.14)"
+    },
+    "dark": {
+      "background": "#0d0f16",
+      "surface": "#161922",
+      "text": "#e7eaf3",
+      "mutedText": "#a2a7b9",
+      "primary": "#6b8ae1",
+      "primaryText": "#0d0f16",
+      "border": "#2a2f41",
+      "chip": "#222635",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

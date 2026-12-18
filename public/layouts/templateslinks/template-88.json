@@ -1,0 +1,38 @@
+{
+  "id": "cocoa-bean",
+  "name": "Cocoa Bean",
+  "description": "Roasted cocoa browns with rich depth for a profile links page.",
+  "layout": {
+    "style": "glass",
+    "containerMaxWidth": 560,
+    "avatarShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "spotlight",
+    "hoverEffect": "glow"
+  },
+  "modes": {
+    "light": {
+      "background": "#f8f4f2",
+      "surface": "#ffffff",
+      "text": "#32211a",
+      "mutedText": "#72615a",
+      "primary": "#995938",
+      "primaryText": "#ffffff",
+      "border": "#e2d8d4",
+      "chip": "#f2ebe9",
+      "shadow": "0 16px 34px rgba(74, 49, 38, 0.14)"
+    },
+    "dark": {
+      "background": "#16100e",
+      "surface": "#221a16",
+      "text": "#f3ebe8",
+      "mutedText": "#b7a9a4",
+      "primary": "#cf8e6e",
+      "primaryText": "#16100e",
+      "border": "#40312b",
+      "chip": "#342823",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-electric-violet",
+  "name": "Electric Violet",
+  "description": "High-voltage violet with strong presence for a portfolio.",
+  "layout": {
+    "style": "grid",
+    "containerMaxWidth": 1120,
+    "imageShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "spotlight",
+    "hoverEffect": "glow"
+  },
+  "modes": {
+    "light": {
+      "background": "#f3f1f9",
+      "surface": "#ffffff",
+      "text": "#1f1537",
+      "mutedText": "#5b4b81",
+      "primary": "#5909e1",
+      "primaryText": "#ffffff",
+      "border": "#d6cfe7",
+      "chip": "#eae6f4",
+      "shadow": "0 16px 34px rgba(46, 31, 81, 0.14)"
+    },
+    "dark": {
+      "background": "#0f0b19",
+      "surface": "#181326",
+      "text": "#eae6f4",
+      "mutedText": "#a598c3",
+      "primary": "#a26efc",
+      "primaryText": "#0f0b19",
+      "border": "#2e2348",
+      "chip": "#251d3a",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

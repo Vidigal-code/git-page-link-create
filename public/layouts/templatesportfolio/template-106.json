@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-silver-lining",
+  "name": "Silver Lining",
+  "description": "Silver neutrals with a subtle blue accent for a portfolio.",
+  "layout": {
+    "style": "grid",
+    "containerMaxWidth": 980,
+    "imageShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "spotlight",
+    "hoverEffect": "pulse"
+  },
+  "modes": {
+    "light": {
+      "background": "#f3f4f7",
+      "surface": "#ffffff",
+      "text": "#1e252f",
+      "mutedText": "#5e646e",
+      "primary": "#576a8e",
+      "primaryText": "#ffffff",
+      "border": "#d8dbdf",
+      "chip": "#eaedf0",
+      "shadow": "0 16px 34px rgba(44, 54, 68, 0.14)"
+    },
+    "dark": {
+      "background": "#0f1114",
+      "surface": "#191b1f",
+      "text": "#eaecf1",
+      "mutedText": "#a7acb4",
+      "primary": "#8395b9",
+      "primaryText": "#0f1114",
+      "border": "#30343b",
+      "chip": "#272a30",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "portfolio-lime-soda",
+  "name": "Lime Soda",
+  "description": "Sparkling lime green with fresh energy for a portfolio.",
+  "layout": {
+    "style": "minimal",
+    "containerMaxWidth": 1060,
+    "imageShape": "square"
+  },
+  "effects": {
+    "backgroundEffect": "aurora",
+    "hoverEffect": "outline"
+  },
+  "modes": {
+    "light": {
+      "background": "#f4f8f1",
+      "surface": "#ffffff",
+      "text": "#233617",
+      "mutedText": "#5f7750",
+      "primary": "#4b7915",
+      "primaryText": "#ffffff",
+      "border": "#d9e5d1",
+      "chip": "#ecf3e7",
+      "shadow": "0 16px 34px rgba(52, 79, 34, 0.14)"
+    },
+    "dark": {
+      "background": "#11180c",
+      "surface": "#1a2414",
+      "text": "#ecf4e6",
+      "mutedText": "#aabe9d",
+      "primary": "#a3e656",
+      "primaryText": "#11180c",
+      "border": "#334527",
+      "chip": "#29371f",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

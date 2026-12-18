@@ -1,0 +1,38 @@
+{
+  "id": "turquoise-bay",
+  "name": "Turquoise Bay",
+  "description": "Turquoise accent with calm coastal tones for a profile links page.",
+  "layout": {
+    "style": "grid",
+    "containerMaxWidth": 680,
+    "avatarShape": "circle"
+  },
+  "effects": {
+    "backgroundEffect": "stars",
+    "hoverEffect": "pulse"
+  },
+  "modes": {
+    "light": {
+      "background": "#f1f8f9",
+      "surface": "#ffffff",
+      "text": "#163336",
+      "mutedText": "#50787c",
+      "primary": "#11796f",
+      "primaryText": "#ffffff",
+      "border": "#d1e4e6",
+      "chip": "#e7f2f4",
+      "shadow": "0 16px 34px rgba(33, 75, 80, 0.14)"
+    },
+    "dark": {
+      "background": "#0c1718",
+      "surface": "#142324",
+      "text": "#e6f3f4",
+      "mutedText": "#9bbcbf",
+      "primary": "#51ecdc",
+      "primaryText": "#0c1718",
+      "border": "#254246",
+      "chip": "#1e3638",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

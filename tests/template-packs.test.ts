@@ -41,7 +41,7 @@ function readPack(directory: string): { file: string; template: PackTemplate }[]
     const folder = join(LAYOUTS_DIRECTORY, directory);
     return readdirSync(folder)
         .filter((file) => file.endsWith('.json'))
-        .sort((first, second) => first.localeCompare(second))
+        .sort((first, second) => first.localeCompare(second, undefined, { numeric: true }))
         .map((file) => ({ file, template: JSON.parse(readFileSync(join(folder, file), 'utf8')) as PackTemplate }));
 }
 
@@ -166,7 +166,7 @@ describe('template pack loader', () => {
         stubFetch(() => new Response(null, { status: 404 }));
         const load = createTemplatePackLoader<{ id: string }>('templateslinks');
 
-        await assert.rejects(load(), /Failed to load template: \/layouts\/templateslinks\/template-\d{2}\.json/);
+        await assert.rejects(load(), /Failed to load template: \/layouts\/templateslinks\/template-\d{2,3}\.json/);
 
         stubFetch((url) => Response.json({ id: url }));
         assert.equal((await load()).length, TEMPLATE_PACK_SIZE);

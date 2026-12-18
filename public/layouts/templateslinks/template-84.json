@@ -1,0 +1,38 @@
+{
+  "id": "emerald-city",
+  "name": "Emerald City",
+  "description": "Gleaming emerald with urban polish for a profile links page.",
+  "layout": {
+    "style": "glass",
+    "containerMaxWidth": 600,
+    "avatarShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "stars",
+    "hoverEffect": "lift"
+  },
+  "modes": {
+    "light": {
+      "background": "#f1f8f6",
+      "surface": "#ffffff",
+      "text": "#18352b",
+      "mutedText": "#54786c",
+      "primary": "#157947",
+      "primaryText": "#ffffff",
+      "border": "#d2e5de",
+      "chip": "#e7f3ef",
+      "shadow": "0 16px 34px rgba(35, 77, 63, 0.14)"
+    },
+    "dark": {
+      "background": "#0c1714",
+      "surface": "#15231e",
+      "text": "#e7f4ef",
+      "mutedText": "#9fbcb2",
+      "primary": "#56e69e",
+      "primaryText": "#0c1714",
+      "border": "#28433a",
+      "chip": "#20372f",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}

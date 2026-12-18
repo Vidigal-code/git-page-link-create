@@ -1,0 +1,38 @@
+{
+  "id": "job-cloud-nine",
+  "name": "Cloud Nine",
+  "description": "Light cloud blues with an uplifting feel for a job post.",
+  "layout": {
+    "style": "stacked",
+    "containerMaxWidth": 980,
+    "imageShape": "rounded"
+  },
+  "effects": {
+    "backgroundEffect": "aurora",
+    "hoverEffect": "glow"
+  },
+  "modes": {
+    "light": {
+      "background": "#f0f4f9",
+      "surface": "#ffffff",
+      "text": "#152537",
+      "mutedText": "#476485",
+      "primary": "#296ea3",
+      "primaryText": "#ffffff",
+      "border": "#cedae9",
+      "chip": "#e5edf5",
+      "shadow": "0 16px 34px rgba(31, 54, 81, 0.14)"
+    },
+    "dark": {
+      "background": "#0a1119",
+      "surface": "#111b27",
+      "text": "#e6edf4",
+      "mutedText": "#95acc6",
+      "primary": "#60a6dc",
+      "primaryText": "#0a1119",
+      "border": "#21344a",
+      "chip": "#1b2a3c",
+      "shadow": "0 16px 34px rgba(0, 0, 0, 0.5)"
+    }
+  }
+}
